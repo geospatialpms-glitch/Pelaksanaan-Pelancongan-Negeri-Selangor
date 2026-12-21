@@ -64,7 +64,7 @@ function initLeaflet(){
  host.hidden=false;
  let map;
  try{
-  map=L.map(host,{zoomControl:true,scrollWheelZoom:false,minZoom:6,maxZoom:19,fadeAnimation:true,zoomAnimation:true,preferCanvas:true});
+  map=L.map(host,{zoomControl:true,scrollWheelZoom:false,minZoom:6,maxZoom:19,zoomSnap:.25,zoomDelta:.5,fadeAnimation:true,zoomAnimation:true,preferCanvas:true});
   const sat=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{attribution:"Tiles © Esri — Maxar, Earthstar Geographics and the GIS User Community",maxZoom:19,maxNativeZoom:18});
   const road=L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',maxZoom:19});
   const topo=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",{attribution:"Tiles © Esri — Esri, HERE, Garmin, USGS, NGA and contributors",maxZoom:19,maxNativeZoom:18});
