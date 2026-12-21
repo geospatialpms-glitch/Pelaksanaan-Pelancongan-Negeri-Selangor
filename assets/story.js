@@ -5,25 +5,80 @@ const sum=a=>a.reduce((x,y)=>x+y,0);
 const fmt=x=>new Intl.NumberFormat("ms-MY").format(x);
 const pos=i=>((i%3)*50)+"% "+(Math.floor(i/3)*50)+"%";
 const ref=t=>"Muka surat "+esc(t);
-const chaptersNav=C.map(c=>'<a href="#bab-'+c.n+'" data-nav="'+c.n+'">Bab '+c.n+' · '+esc(c.title)+'</a>').join("");
-$("#chapterNav").innerHTML='<a href="#utama" data-nav="0" class="active">Utama</a>'+chaptersNav;
-$("#mobileLinks").innerHTML='<a href="#utama">Utama</a><a href="#bab-list">Senarai Bab</a><a href="#peta">Terokai Peta</a>'+chaptersNav;
-$("#mobileLinks").addEventListener("click",()=>$(".mobile-menu").removeAttribute("open"));document.addEventListener("click",e=>{if(!e.target.closest(".mobile-menu"))$(".mobile-menu").removeAttribute("open")});
-$("#cards").innerHTML=C.map(c=>'<a class="chapter-card" href="#bab-'+c.n+'" style="--accent:'+c.color+';--position:'+pos(c.image)+'"><span class="number">BAB '+String(c.n).padStart(2,"0")+'</span><div class="content"><h3>'+esc(c.title)+'</h3><div class="meta"><span>'+(c.count!=null?(c.n===9?'17 program homestay MOTAC':c.count+' '+(c.n===6?'produk kesihatan':'produk')):'Muka surat '+esc(c.pages))+'</span><span class="arr" aria-hidden="true">→</span></div></div></a>').join("");
+const currentChapter=Number(document.body.dataset.chapter)||0;
+const chapterUrl=n=>"bab-"+String(n).padStart(2,"0")+".html";
+const homeUrl="./index.html";
+const DETAIL=window.CHAPTER_DETAILS||{};
+const chaptersNav=C.map(c=>'<a href="'+chapterUrl(c.n)+'" data-nav="'+c.n+'">Bab '+c.n+' · '+esc(c.title)+'</a>').join("");
+$("#chapterNav").innerHTML='<a href="'+homeUrl+'" data-nav="0">Utama</a>'+chaptersNav;
+$("#mobileLinks").innerHTML='<a href="'+homeUrl+'">Utama</a><a href="'+homeUrl+'#bab-list">Senarai Bab</a><a href="'+chapterUrl(2)+'#peta">Terokai Peta</a>'+chaptersNav;
+$("#mobileLinks").addEventListener("click",()=>$(".mobile-menu").removeAttribute("open"));
+document.addEventListener("click",e=>{if(!e.target.closest(".mobile-menu"))$(".mobile-menu").removeAttribute("open")});
+if($("#cards"))$("#cards").innerHTML=C.map(c=>'<a class="chapter-card" href="'+chapterUrl(c.n)+'" style="--accent:'+c.color+';--position:'+pos(c.image)+'"><span class="number">BAB '+String(c.n).padStart(2,"0")+'</span><div class="content"><h3>'+esc(c.title)+'</h3><div class="meta"><span>'+(c.count!=null?(c.n===9?'17 program homestay MOTAC':c.count+' '+(c.n===6?'produk kesihatan':'produk')):'Muka surat '+esc(c.pages))+'</span><span class="arr" aria-hidden="true">→</span></div></div></a>').join("");
+const navActive=$('#chapterNav a[data-nav="'+currentChapter+'"]');
+if(navActive){navActive.classList.add("active");navActive.setAttribute("aria-current","page");const rail=$("#chapterNav");rail.scrollLeft=Math.max(0,navActive.offsetLeft-rail.offsetLeft-rail.clientWidth/2+navActive.offsetWidth/2);}
 function makeDataPanel(){return '<section class="data-panel" id="peta" aria-labelledby="data-title"><h3 id="data-title">Peta &amp; inventori produk mengikut PBT</h3><p class="tiny">Klik kawasan PBT pada peta atau gunakan penapis. Inventori selepas penyesuaian kategori dalam Jadual 2.14, muka surat 2-36 (PPPNS, Ogos 2025).</p><div class="filters"><label>Pihak Berkuasa Tempatan<select id="pbtFilter"><option value="">Semua PBT</option>'+D.pbt.map(r=>'<option value="'+r[0]+'">'+r[0]+' · '+esc(r[1])+'</option>').join("")+'</select></label><label>Kategori peta<select id="catFilter"><option value="-1">Semua kategori</option>'+D.categories.map((x,i)=>'<option value="'+i+'">'+esc(x)+'</option>').join("")+'</select></label><button id="resetMap" type="button">Tetapkan Semula</button></div><div class="map-grid"><div class="map-card"><div class="map-panel-title"><h4>Taburan produk pelancongan</h4><span>Sempadan PBT Negeri Selangor</span></div><div class="map-body"><div class="map-surface" id="mapSurface"><canvas id="pbtMap" role="img" aria-label="Peta sempadan PBT Selangor. Gunakan pilihan PBT untuk memilih kawasan.">Peta interaktif memerlukan pelayar yang menyokong Canvas.</canvas><div id="leafletPbtMap" hidden aria-label="Peta interaktif PBT Negeri Selangor"></div></div><div class="map-toolbar"><div class="map-legend" id="mapLegend" aria-label="Skala warna jumlah produk"></div><button type="button" id="fitMap" hidden title="Kembali ke paparan seluruh Selangor">⌂ Papar semua</button></div><div id="mapInfo" class="map-info" aria-live="polite"></div><p class="tiny" id="mapBaseNote" hidden></p><p class="tiny map-source">Sempadan rujukan daripada dashboard Kemudahan Kesihatan Selangor; bukan sempadan ukur rasmi. Tiada titik lokasi produk dipetakan.</p></div></div><div class="chart-card"><h4 id="chartTitle">Inventori semua kategori</h4><strong class="chart-total" id="chartTotal">711</strong><span class="chart-total-label" id="chartTotalLabel"> produk dalam inventori 2025</span><div id="bars" class="chart-lines"></div><h4 style="margin-top:15px">Kedatangan pelancong negeri (juta orang)</h4><div class="trend" id="trend" aria-label="Kedatangan pelancong Selangor 2019–2024"></div><p class="tiny">Sumber: Carta 2.15, muka surat 2-37. Trend negeri tidak berubah mengikut penapis PBT.</p></div></div><details><summary>Lihat jadual inventori penuh (12 PBT)</summary><div class="table-scroll"><table id="inventory"><thead><tr><th>PBT</th>'+D.categories.map(c=>'<th>'+esc(c)+'</th>').join("")+'<th>Jumlah</th></tr></thead><tbody>'+D.pbt.map(r=>'<tr><td>'+esc(r[0])+'</td>'+r[2].map(n=>'<td>'+n+'</td>').join("")+'<td>'+sum(r[2])+'</td></tr>').join("")+'</tbody><tfoot><tr><td>Jumlah</td>'+D.categories.map((_,i)=>'<td>'+sum(D.pbt.map(r=>r[2][i]))+'</td>').join("")+'<td>'+sum(D.pbt.map(r=>sum(r[2])))+'</td></tr></tfoot></table></div></details><p class="tiny" style="margin-top:10px">Nota kategori: 59 ialah produk kesihatan termasuk perubatan moden; 17 ialah Program Pengalaman Homestay MOTAC, bukan jumlah inap desa atau inap dusun. Rujuk Bab 6 dan Bab 9 untuk perincian skop.</p></section>'}
+function topicId(t){return "topik-"+t[0].replaceAll(".","-")}
+function figureMarkup(f,cover=false,c=null){
+ const credit=esc(f.credit)+" · "+(cover?esc(f.page):"Muka surat "+esc(f.page));
+ const label=esc(f.caption);
+ return '<figure class="'+(cover?"chapter-photo":"topic-figure")+'"><button type="button" class="zoom-figure" data-src="'+esc(f.src)+'" data-caption="'+label+' · '+credit+'" aria-label="Besarkan gambar: '+label+'"><img src="'+esc(f.src)+'" alt="'+label+'" width="'+f.w+'" height="'+f.h+'" '+(cover?'fetchpriority="high"':'loading="lazy" decoding="async"')+'>'+
+ (cover&&c.count!=null?'<span class="scene-stat"><strong>'+c.count+'</strong><span>'+esc(c.countNote||"Produk dalam inventori Ogos 2025")+'</span></span>':'')+
+ '<span class="photo-expand">↗ Besarkan</span></button><figcaption><strong>'+label+'</strong> '+credit+'</figcaption></figure>';
+}
+function topicHtml(c,t,i,info){
+ const detail=info.topics[i]||{};
+ const items=detail.items||t[4]||[];
+ const figures=(detail.figs||[]).map(slug=>info.figures.find(f=>f.src.endsWith("-"+slug+".webp"))).filter(Boolean);
+ const metrics=detail.metrics||[];
+ const no=c.n===11?String(i+1):c.n===10&&i>0?String(i+1).padStart(2,"0"):t[0];
+ return '<section class="detail-topic" id="'+topicId(t)+'" aria-labelledby="heading-'+topicId(t)+'"><div class="topic-heading"><span class="topic-index">'+esc(no)+'</span><h2 id="heading-'+topicId(t)+'">'+esc(t[1])+'</h2></div><p>'+esc(t[3])+'</p>'+
+ (detail.add||[]).map(x=>'<p>'+esc(x)+'</p>').join("")+
+ (metrics.length?'<div class="detail-metrics">'+metrics.map(([v,l])=>'<div class="metric-tile"><strong>'+esc(v)+'</strong><span>'+esc(l)+'</span></div>').join("")+'</div>':'')+
+ (items.length||detail.extraItems?.length?'<ul class="detail-items">'+[...items,...(detail.extraItems||[])].map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>':'')+
+ (figures.length?'<div class="topic-visuals">'+figures.map(f=>figureMarkup(f)).join("")+'</div>':'')+
+ '<p class="source-line">Rujukan PPPNS · '+ref(t[2])+(c.n===10&&i>0?' · Ringkasan tematik, bukan tajuk rasmi dokumen.':'')+'</p></section>';
+}
 function chapterHtml(c){
-const title=c.n===11?"Ringkasan Kesimpulan":"Kandungan bab";
-return '<article class="story-section" id="bab-'+c.n+'" style="--accent:'+c.color+'"><div class="wrap"><div class="chapter-head"><div><span class="eyebrow">Bab '+String(c.n).padStart(2,"0")+'</span><h2>'+esc(c.title)+'</h2><p>'+esc(c.desc)+'</p></div><div class="scene" style="--position:'+pos(c.image)+'" role="img" aria-label="Ilustrasi konsep untuk '+esc(c.title)+'">'+(c.count!=null?'<div class="scene-stat"><strong>'+c.count+'</strong><span>'+esc(c.countNote||"Produk dalam inventori Ogos 2025")+'</span></div>':'')+'<small>Ilustrasi AI</small></div></div>'+
-(c.n===2?makeDataPanel():"")+
-'<div class="chapter-layout"><div><h3 style="font-size:15px;color:var(--accent);margin:0 0 12px">'+title+'</h3><div class="topic-list">'+c.topics.map((t,i)=>'<details id="topik-'+t[0].replaceAll(".","-")+'" '+(i===0?"open":"")+'><summary><span class="topic-no">'+esc(c.n===11?"•":t[0])+'</span><span>'+esc(t[1])+'</span></summary><div class="topic-body"><p>'+esc(t[3])+'</p>'+(t[4]?'<ul>'+t[4].map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>':"")+'<p class="source-line">Rujukan PPPNS · '+ref(t[2])+'</p></div></details>').join("")+'</div></div><aside class="aside"><h3>Rujukan Bab '+c.n+'</h3><p>PPPNS · '+ref(c.pages)+'. Pilih subtopik untuk membaca ringkasan.</p>'+
-(c.examples?'<h3 style="margin-top:16px">Contoh tarikan dalam panduan</h3><ul>'+c.examples.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul><p>Contoh berdasarkan dokumen, bukan pengesahan status operasi terkini.</p>':"")+
-'<h3 style="margin-top:16px">Keperluan rasmi</h3><p>Semak dokumen asal dan agensi berkuasa bagi syarat teknikal terperinci.</p></aside></div><div class="chapter-end"><a href="'+(c.n>1?"#bab-"+(c.n-1):"#bab-list")+'">← '+(c.n>1?"Bab "+(c.n-1):"Senarai bab")+'</a><a href="'+(c.n<11?"#bab-"+(c.n+1):"#utama")+'">'+(c.n<11?"Bab "+(c.n+1):"Halaman utama")+' →</a></div></div></article>'}
-$("#stories").innerHTML=C.map(chapterHtml).join("");
-// Navigation: current chapter and progress without hijacking anchors.
-const sections=$$(".story-section");let ticking=false,active=-1;
-function updateNav(){const y=window.scrollY+document.querySelector("header").offsetHeight+60;let n=0;for(const s of sections){if(s.offsetTop<=y)n=Number(s.id.slice(4));}if(n!==active){active=n;$$('#chapterNav a').forEach(a=>{const hit=Number(a.dataset.nav)===n;a.classList.toggle("active",hit);if(hit){a.setAttribute("aria-current","location");const rail=$("#chapterNav");const left=a.offsetLeft-rail.offsetLeft-rail.clientWidth/2+a.offsetWidth/2;if(!rail.matches(":hover"))rail.scrollTo({left:Math.max(0,left),behavior:"instant"});}else a.removeAttribute("aria-current");});}const max=document.documentElement.scrollHeight-innerHeight;$("#progress").style.width=(max>0?Math.min(100,window.scrollY/max*100):0)+"%";$("#backtop").hidden=window.scrollY<600;ticking=false}
-window.addEventListener("scroll",()=>{if(!ticking){requestAnimationFrame(updateNav);ticking=true;}},{passive:true});$("#backtop").onclick=()=>window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});updateNav();
-const stats=$("#ringkasan");if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const io=new IntersectionObserver(entries=>{if(!entries[0].isIntersecting)return;io.disconnect();const start=performance.now();const run=t=>{let f=Math.min((t-start)/900,1);stats.querySelectorAll("[data-count]").forEach(e=>{const n=Number(e.dataset.count);e.textContent=(n*(1-Math.pow(1-f,3))).toFixed(Number(e.dataset.decimals||0));});if(f<1)requestAnimationFrame(run);};requestAnimationFrame(run);},{threshold:.3});io.observe(stats)}
+ const info=DETAIL[c.n];if(!info)return '<article class="wrap" style="padding:40px 0"><h1>Bab '+c.n+' · '+esc(c.title)+'</h1>'+c.topics.map(t=>'<section><h2>'+esc(t[1])+'</h2><p>'+esc(t[3])+'</p></section>').join("")+'</article>';
+ const prev=c.n>1?C[c.n-2]:null,next=c.n<C.length?C[c.n]:null;
+ return '<article class="story-section" id="bab-'+c.n+'" style="--accent:'+c.color+'"><div class="chapter-hero"><div class="wrap"><div class="breadcrumb"><a href="'+homeUrl+'">Utama</a><span>›</span><a href="'+homeUrl+'#bab-list">Terokai Bab</a><span>›</span><span>Bab '+c.n+'</span></div><div class="chapter-hero-grid"><div><span class="eyebrow">Bab '+String(c.n).padStart(2,"0")+' · PPPNS</span><h1>'+esc(c.title)+'</h1><p>'+esc(c.desc)+'</p><div class="hero-meta"><span>'+esc(ref(c.pages))+'</span><span>'+c.topics.length+' subtopik</span></div></div>'+figureMarkup(info.cover,true,c)+'</div></div></div>'+
+ '<div class="wrap chapter-reading"><aside class="chapter-toc"><h2>Kandungan Bab '+c.n+'</h2><nav aria-label="Subtopik bab">'+c.topics.map((t,i)=>'<a href="#'+topicId(t)+'"><span>'+esc(c.n===11||c.n===10&&i>0?String(i+1).padStart(2,"0"):t[0])+'</span><span>'+esc(t[1])+'</span></a>').join("")+
+ (c.n===2?'<a href="#peta"><span>↗</span><span>Peta interaktif & inventori</span></a>':'')+
+ '</nav><p class="toc-note">Ringkasan berpandukan dokumen PPPNS. Klik visual untuk paparan lebih besar.'+(c.n===10?' Subtopik selepas Pendahuluan disusun secara tematik.':'')+'</p></aside><div class="chapter-content">'+c.topics.map((t,i)=>topicHtml(c,t,i,info)).join("")+'</div></div>'+
+ (c.n===2?'<div class="wrap">'+makeDataPanel()+'</div>':'')+
+ '<div class="wrap chapter-nav-bottom"><a href="'+(prev?chapterUrl(prev.n):homeUrl+'#bab-list')+'"><span aria-hidden="true">←</span><span><small>'+(prev?'Bab '+prev.n:'Utama')+'</small>'+esc(prev?prev.title:"Senarai semua bab")+'</span></a><a href="'+(next?chapterUrl(next.n):homeUrl+'#bab-list')+'"><span><small>'+(next?'Bab '+next.n:'Utama')+'</small>'+esc(next?next.title:"Senarai semua bab")+'</span><span aria-hidden="true">→</span></a></div></article>';
+}
+if(currentChapter&&$("#stories"))$("#stories").innerHTML=chapterHtml(C.find(c=>c.n===currentChapter));
+let ticking=false;
+function updateNav(){
+ const max=document.documentElement.scrollHeight-innerHeight;
+ $("#progress").style.width=(max>0?Math.min(100,window.scrollY/max*100):0)+"%";
+ $("#backtop").hidden=window.scrollY<600;
+ const links=$$(".chapter-toc nav a");
+ if(links.length){
+  let current=links[0]; const headerBottom=$("header").getBoundingClientRect().bottom+90;
+  for(const a of links){let el=document.getElementById(a.hash.slice(1));if(el&&el.getBoundingClientRect().top<=headerBottom)current=a}
+  for(const a of links){a.classList.toggle("current",a===current);if(a===current)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current")}
+ }
+ ticking=false;
+}
+window.addEventListener("scroll",()=>{if(!ticking){requestAnimationFrame(updateNav);ticking=true;}},{passive:true});
+$("#backtop").onclick=()=>window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});updateNav();
+const stats=$("#ringkasan");
+if(stats&&"IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+ const io=new IntersectionObserver(entries=>{if(!entries[0].isIntersecting)return;io.disconnect();const start=performance.now();const run=t=>{let f=Math.min((t-start)/900,1);stats.querySelectorAll("[data-count]").forEach(e=>{const n=Number(e.dataset.count);e.textContent=(n*(1-Math.pow(1-f,3))).toFixed(Number(e.dataset.decimals||0));});if(f<1)requestAnimationFrame(run);};requestAnimationFrame(run);},{threshold:.3});io.observe(stats);
+}
+const dlg=$("#imageDialog");
+if(dlg){
+ let trigger=null;
+ document.addEventListener("click",e=>{const b=e.target.closest(".zoom-figure");if(!b)return;trigger=b;$("#zoomImage").src=b.dataset.src;$("#zoomImage").alt=b.querySelector("img")?.alt||"";$("#zoomCaption").textContent=b.dataset.caption;if(typeof dlg.showModal==="function")dlg.showModal();else window.open(b.dataset.src,"_blank","noopener");});
+ $("#imageClose").onclick=()=>dlg.close();
+ dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+ dlg.addEventListener("close",()=>{if(trigger)trigger.focus({preventScroll:true});$("#zoomImage").removeAttribute("src")});
+}
+
+if($("#peta")){
 // Chart and map. Real geographic boundary outlines from existing Selangor GIS dashboard.
 function decodePolyline(s){let i=0,lat=0,lng=0,out=[];while(i<s.length){let b,shift=0,res=0;do{b=s.charCodeAt(i++)-63;res|=(b&31)<<shift;shift+=5}while(b>=32);lat+=(res&1)?~(res>>1):(res>>1);shift=0;res=0;do{b=s.charCodeAt(i++)-63;res|=(b&31)<<shift;shift+=5}while(b>=32);lng+=(res&1)?~(res>>1):(res>>1);out.push([lat/1e5,lng/1e5]);}return out}
 const lookup=new Map(D.pbt.map(r=>[r[1].toLowerCase(),r]));
@@ -124,5 +179,7 @@ const resizeMap=()=>{if(geoMap)geoMap.invalidateSize({pan:false});else mapDraw()
 if("ResizeObserver" in window)new ResizeObserver(resizeMap).observe($("#mapSurface"));else window.addEventListener("resize",resizeMap);
 chartRender();
 if("IntersectionObserver" in window){const mapIO=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){mapIO.disconnect();loadLeaflet();}},{rootMargin:"600px"});mapIO.observe($("#mapSurface"));}else loadLeaflet();
-// Direct hashes into chapters work after content is inserted.
-if(location.hash){const target=document.getElementById(location.hash.slice(1));if(target)setTimeout(()=>target.scrollIntoView(),80)}
+
+}
+// Preserve deep links and scroll anchors, including map and chapter subtopics.
+if(location.hash){const target=document.getElementById(location.hash.slice(1));if(target)setTimeout(()=>target.scrollIntoView(),100)}
