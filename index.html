@@ -44,6 +44,56 @@ header .mobile-menu{display:none}
   .hero-content{padding:60px 0 80px}
 }
 @media(max-width:380px){header .head-links>a .nav-arrow{display:none}}
+
+/* Full chapter titles and a map workspace modelled on the project's Geopark dashboard. */
+.chapter-card h3{font-size:clamp(18px,1.65vw,24px);line-height:1.2;max-width:100%;overflow-wrap:break-word}
+.chapter-card{min-height:255px}
+.chapter-card:nth-child(10),.chapter-card:nth-child(11){min-height:255px}
+.mobile-menu .dropdown a{white-space:normal;line-height:1.45}
+.data-panel{background:#f3f7f0;border-color:#dde7d8}
+.data-panel .filters{padding:13px;background:#fff;border:1px solid #dfe7db;border-radius:10px;gap:12px}
+.data-panel .filters label{flex:1 1 185px}
+.map-grid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.map-card{padding:0;overflow:hidden;box-shadow:0 3px 12px #183e320c;border-radius:12px}
+.map-panel-title{background:linear-gradient(100deg,#185737 0%,#427c43 60%,#789a45 100%);color:#fff;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 12px;padding:11px 15px}
+.map-panel-title h4{color:#fff;margin:0;font-size:14px;line-height:1.4}
+.map-panel-title h4::before{content:"";display:inline-block;width:3px;height:13px;background:#e4cb82;border-radius:2px;vertical-align:-2px;margin-right:7px}
+.map-panel-title span{font-size:10px;color:#fff}
+.map-body{padding:10px 12px 12px}
+.map-surface{height:480px;width:100%;border-radius:8px;overflow:hidden;position:relative;isolation:isolate;background:#dde8d8;border:1px solid #dce5d7}
+.map-surface.is-leaflet{background:#d6dfcf}
+.map-surface canvas#pbtMap,.map-surface #leafletPbtMap{display:block;width:100%;height:100%;border-radius:0}
+.map-surface canvas#pbtMap[hidden],.map-surface #leafletPbtMap[hidden],#fitMap[hidden],#mapBaseNote[hidden]{display:none}
+#leafletPbtMap{font-family:inherit}
+#leafletPbtMap .leaflet-control-zoom,#leafletPbtMap .leaflet-control-layers{border:1px solid #ffffffaa;box-shadow:0 3px 12px #0003;border-radius:8px}
+#leafletPbtMap .leaflet-control-zoom a{color:#183e32}
+#leafletPbtMap .leaflet-control-layers-expanded{font-size:12px;line-height:1.5;padding:9px 11px;background:#ffffffed}
+#leafletPbtMap .leaflet-control-layers label{white-space:nowrap}
+#leafletPbtMap .pbt-label{background:#204b38e8;color:#fff;border:1px solid #ffffffaa;box-shadow:0 2px 7px #0003;border-radius:5px;padding:2px 5px;font-weight:800;font-size:10px;pointer-events:none}
+#leafletPbtMap .pbt-label::before{display:none}
+#leafletPbtMap .tour-popup .leaflet-popup-content-wrapper{border-radius:10px}
+#leafletPbtMap .pbt-popup{display:grid;gap:3px;line-height:1.4;color:#244835}
+#leafletPbtMap .pbt-popup small{font-size:10px;color:#6a7a69}
+#leafletPbtMap .pbt-popup strong{font-size:13px}
+#leafletPbtMap .pbt-popup b{font-size:25px;color:#245c35;margin-top:4px}
+#leafletPbtMap .pbt-popup span{font-size:11px}
+.map-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:9px}
+.map-toolbar .map-legend{margin-top:0;flex-wrap:wrap}
+#fitMap{border:1px solid #cfdccd;border-radius:7px;padding:5px 10px;background:#fff;color:var(--forest);font-size:11px;font-weight:750}
+#fitMap:hover{background:#eaf2e6}
+.map-source,#mapBaseNote{margin-top:8px}
+.chart-card{box-shadow:0 3px 12px #183e320c;padding:16px}
+@media(max-width:1000px){.map-grid{grid-template-columns:1fr}.map-surface{height:450px}}
+@media(max-width:600px){
+  .chapter-card,.chapter-card:nth-child(10),.chapter-card:nth-child(11){min-height:235px}
+  .chapter-card h3{font-size:16px}
+  .map-surface{height:385px}
+  .data-panel .filters{padding:9px;gap:8px}.data-panel .filters label{flex-basis:130px}
+  .map-panel-title{padding:10px 12px}.map-panel-title span{font-size:10px}
+  .map-body{padding:8px}.chart-card{padding:12px}
+}
+@media(max-width:380px){.map-surface{height:340px}.chapter-card h3{font-size:15px}}
+
 </style>
 </head>
 <body>
@@ -62,5 +112,5 @@ header .mobile-menu{display:none}
 <footer class="footer"><div class="wrap"><div><strong>Panduan Pelaksanaan Pelancongan Negeri Selangor</strong><br>Ringkasan interaktif berdasarkan PPPNS (Cetakan 2025, dokumen dibekalkan).</div><div>Rujukan: PLANMalaysia Selangor · muka surat 1-1 hingga 11-2<br><a href="#utama">Ke atas ↑</a></div></div></footer>
 <button class="backtop" id="backtop" aria-label="Kembali ke atas" hidden>↑</button>
 <noscript><div class="wrap" style="padding:20px">Sila aktifkan JavaScript untuk membaca bab interaktif dan menggunakan peta.</div></noscript>
-<script src="assets/chapters.js"></script><script src="assets/boundaries.js"></script><script src="assets/story.js"></script>
+<script src="assets/chapters.js"></script><script src="assets/boundaries.js"></script><script src="assets/story.js?v=20261221-map"></script>
 </body></html>
