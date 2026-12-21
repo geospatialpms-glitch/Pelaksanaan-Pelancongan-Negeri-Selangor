@@ -65,6 +65,8 @@ header .mobile-menu{display:none}
 .map-surface canvas#pbtMap,.map-surface #leafletPbtMap{display:block;width:100%;height:100%;border-radius:0}
 .map-surface canvas#pbtMap[hidden],.map-surface #leafletPbtMap[hidden],#fitMap[hidden],#mapBaseNote[hidden]{display:none}
 #leafletPbtMap{font-family:inherit}
+/* Keep legacy canvas styling off the Leaflet vector overlay. */
+#leafletPbtMap canvas{background:transparent;border-radius:0;touch-action:none;cursor:inherit}
 #leafletPbtMap .leaflet-control-zoom,#leafletPbtMap .leaflet-control-layers{border:1px solid #ffffffaa;box-shadow:0 3px 12px #0003;border-radius:8px}
 #leafletPbtMap .leaflet-control-zoom a{color:#183e32}
 #leafletPbtMap .leaflet-control-layers-expanded{font-size:12px;line-height:1.5;padding:9px 11px;background:#ffffffed}
@@ -112,5 +114,5 @@ header .mobile-menu{display:none}
 <footer class="footer"><div class="wrap"><div><strong>Panduan Pelaksanaan Pelancongan Negeri Selangor</strong><br>Ringkasan interaktif berdasarkan PPPNS (Cetakan 2025, dokumen dibekalkan).</div><div>Rujukan: PLANMalaysia Selangor · muka surat 1-1 hingga 11-2<br><a href="#utama">Ke atas ↑</a></div></div></footer>
 <button class="backtop" id="backtop" aria-label="Kembali ke atas" hidden>↑</button>
 <noscript><div class="wrap" style="padding:20px">Sila aktifkan JavaScript untuk membaca bab interaktif dan menggunakan peta.</div></noscript>
-<script src="assets/chapters.js"></script><script src="assets/boundaries.js"></script><script src="assets/story.js?v=20261221-map"></script>
+<script src="assets/chapters.js"></script><script src="assets/boundaries.js"></script><script src="assets/story.js?v=20261221-map2"></script>
 </body></html>
