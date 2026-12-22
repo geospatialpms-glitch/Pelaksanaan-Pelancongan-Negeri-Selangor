@@ -217,14 +217,40 @@ window.CHAPTER_DETAILS = {
     ],
     "topics": [
       {
-        "add": [
-          "PPPNS menilai sektor ini melalui lima elemen yang saling berkait: dasar perancangan, segmen produk, infrastruktur, sumber manusia terlatih serta promosi dan pemasaran. Pelaksanaan melibatkan kerjasama agensi di peringkat persekutuan, negeri dan tempatan; kekuatan produk sahaja tidak mencukupi tanpa kemudahsampaian serta perkhidmatan yang baik."
+        "orderedItems": true,
+        "afterItems": [
+          "Bagi melaksanakan elemen-elemen pembangunan sektor pelancongan ini, ia melibatkan beberapa agensi pelaksanaan dan pengurusan di peringkat persekutuan, negeri dan tempatan."
         ]
       },
       {
-        "add": [
-          "Di peringkat antarabangsa, SDG 8 khususnya sasaran 8.9 menekankan peluang pekerjaan dan promosi budaya serta produk tempatan. Agenda Perbandaran Baharu menekankan ekonomi bandar bernilai tambah, inovasi dan pemuliharaan warisan.",
-          "Di peringkat negara, dokumen merujuk RMK13 (2026–2030), RFN4, Draf RFN5, Dasar Pelancongan Negara 2020–2030 dan Pelan Ekopelancongan Kebangsaan 2016–2025. RS Negeri Selangor 2035 (Pengubahan) pula menggariskan BM7 bagi pembangunan produk bersepadu dan mampan serta BM8 bagi kemudahan sokongan dan akses. RS-1 dan Kajian Separuh Penggalnya memberi penekanan terhadap pemasaran, teknologi dan perkongsian awam-swasta."
+        "framework": [
+          {
+            "name": "Antarabangsa",
+            "lines": [
+              "SDGs, NUA"
+            ],
+            "target": "topik-2-2-1",
+            "icon": "global"
+          },
+          {
+            "name": "Malaysia",
+            "lines": [
+              "RMK13, Kajian RFN5,",
+              "RFN4, DPN 2020-2030,",
+              "NEP 2016-2025"
+            ],
+            "target": "topik-2-2-2",
+            "icon": "national"
+          },
+          {
+            "name": "Selangor",
+            "lines": [
+              "RS-1, KSP RS-1,",
+              "RS Negeri Selangor 2035"
+            ],
+            "target": "topik-2-2-3",
+            "icon": "state"
+          }
         ]
       },
       {},

@@ -49,19 +49,20 @@ window.CHAPTERS = [
         "2.1",
         "Pendahuluan",
         "2-1",
-        "Sektor pelancongan Selangor berkembang melalui kepelbagaian produk, jaringan destinasi dan kemudahan sokongan. Perancangan memerlukan pemahaman terhadap dasar, jenis produk, taburan geografi, prestasi kedatangan dan keupayaan perkhidmatan."
+        "Perancangan pembangunan sektor pelancongan boleh diteliti menerusi beberapa elemen utama iaitu:",
+        [
+          "Rangka kerja dasar perancangan pelancongan",
+          "Kategori dan segmen pelancongan yang ditawarkan",
+          "Kesediaan infrastruktur dan kemudahan pelancongan yang baik dan menyeluruh",
+          "Sumber manusia yang terlatih",
+          "Promosi dan pemasaran yang berkesan."
+        ]
       ],
       [
         "2.2",
         "Rangka Kerja Dasar Perancangan Pelancongan",
         "2-1 – 2-7",
-        "Dasar pelancongan di pelbagai peringkat membentuk asas penyelarasan pembangunan destinasi, pengurusan sumber dan perancangan kluster.",
-        [
-          "Peringkat antarabangsa: prinsip pembangunan mampan dan hala tuju pelancongan.",
-          "Peringkat negara: dasar dan rancangan nasional termasuk Rancangan Fizikal Negara Keempat (RFN4).",
-          "Peringkat negeri: dasar, rancangan pembangunan dan perancangan spatial Selangor.",
-          "Kluster pelancongan: penyelarasan produk, akses dan hubungan antara destinasi."
-        ]
+        "Rangka kerja dasar dan konsep perancangan pelancongan merupakan asas pembentukan hala tuju sektor pelancongan yang mampan, inklusif dan berdaya saing. Ia merangkumi prinsip, dasar, strategi serta pendekatan pelaksanaan yang memastikan pembangunan pelancongan bukan sahaja menjana manfaat ekonomi, malah memelihara nilai budaya dan kemampanan alam sekitar. Untuk itu, beberapa dokumen dasar perancangan berkaitan sektor pelancongan di peringkat antarabangsa, negara dan negeri telah dirujuk sebagai asas penyediaan PPPNS."
       ],
       [
         "2.2.1",
