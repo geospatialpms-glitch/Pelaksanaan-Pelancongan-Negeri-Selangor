@@ -88,7 +88,7 @@ const lookup=new Map(D.pbt.map(r=>[r[1].toLowerCase(),r]));
 const polygons=(window.B?.pbt||[]).map(([name,rings])=>({name,row:lookup.get(name.toLowerCase()),rings:rings.map(decodePolyline)})).filter(p=>p.row);
 const districts=(window.B?.daerah||[]).map(([name,rings])=>({name,rings:rings.map(decodePolyline)}));
 const canvas=$("#pbtMap"), ctx=canvas.getContext("2d");let shapes=[],hov=null,geoMap=null,geoLayers=[],geoBounds=null;
-const cols=["#e3ebd7","#afc7a5","#78a780","#447e59","#24533e"];
+const cols=["#e2ecf8","#b0cbe5","#7aa8d1","#3e78ae","#143f6a"];
 let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
 for(const p of polygons)for(const ring of p.rings)for(const [lat,lng] of ring){minX=Math.min(minX,lng);maxX=Math.max(maxX,lng);minY=Math.min(minY,lat);maxY=Math.max(maxY,lat);}
 const metric=r=>Number($("#catFilter").value)===-1?sum(r[2]):r[2][Number($("#catFilter").value)];
@@ -96,23 +96,23 @@ const selected=()=>$("#pbtFilter").value;
 function mapDraw(){
  if(geoMap){updateLeaflet();drawLegend();return;}
  if(!ctx)return;const w=canvas.clientWidth||300,h=canvas.clientHeight||300,dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);shapes=[];
- if(!polygons.length){ctx.fillStyle="#586b5c";ctx.font="13px system-ui";ctx.fillText("Peta sempadan tidak tersedia.",16,35);return;}
+ if(!polygons.length){ctx.fillStyle="#526b82";ctx.font="13px system-ui";ctx.fillText("Peta sempadan tidak tersedia.",16,35);return;}
  const pad=20,s=Math.min((w-pad*2)/(maxX-minX),(h-pad*2)/(maxY-minY));const offX=(w-(maxX-minX)*s)/2,offY=(h-(maxY-minY)*s)/2;
  const proj=([lat,lng])=>[offX+(lng-minX)*s,offY+(maxY-lat)*s];
  const max=Math.max(...D.pbt.map(metric),1),focus=selected();
  for(const p of polygons){const path=new Path2D();let big=null,bigLen=0;for(const ring of p.rings){if(!ring.length)continue;ring.forEach((point,i)=>{const [x,y]=proj(point);if(i===0)path.moveTo(x,y);else path.lineTo(x,y)});path.closePath();if(ring.length>bigLen){big=ring;bigLen=ring.length;}}
-  ctx.fillStyle=cols[Math.min(4,Math.floor(metric(p.row)/max*4.999))];ctx.globalAlpha=focus&&focus!==p.row[0]?.45:1;ctx.fill(path);ctx.globalAlpha=1;ctx.strokeStyle=focus===p.row[0]||hov===p.row[0]?"#bc8d36":"#f8faf4";ctx.lineWidth=focus===p.row[0]||hov===p.row[0]?2.8:1.3;ctx.stroke(path);
+  ctx.fillStyle=cols[Math.min(4,Math.floor(metric(p.row)/max*4.999))];ctx.globalAlpha=focus&&focus!==p.row[0]?.45:1;ctx.fill(path);ctx.globalAlpha=1;ctx.strokeStyle=focus===p.row[0]||hov===p.row[0]?"#e0ad1b":"#f8fbff";ctx.lineWidth=focus===p.row[0]||hov===p.row[0]?2.8:1.3;ctx.stroke(path);
   let center=null;if(big){const points=big.map(proj);center=[sum(points.map(q=>q[0]))/points.length,sum(points.map(q=>q[1]))/points.length];}shapes.push({path,row:p.row,center});
  }
  // District dashed references; no fake site pins.
- ctx.setLineDash([3,4]);ctx.strokeStyle="#2e514c55";ctx.lineWidth=.8;for(const d of districts)for(const r of d.rings){ctx.beginPath();r.forEach((v,i)=>{const [x,y]=proj(v);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y)});ctx.closePath();ctx.stroke()}ctx.setLineDash([]);
- ctx.textAlign="center";ctx.textBaseline="middle";ctx.font="bold 10px system-ui";for(const shape of shapes){if(!shape.center)continue;let [x,y]=shape.center;const [cx,cy]=shape.center;if(shape.row[0]==="MBSA"){x-=20;y-=12}else if(shape.row[0]==="MBPJ"){x+=10;y-=13}if(x!==cx||y!==cy){ctx.strokeStyle="#496c52";ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(x,y+3);ctx.stroke();}ctx.lineWidth=3;ctx.strokeStyle="#f8fbf4";ctx.strokeText(shape.row[0],x,y);ctx.fillStyle="#244c38";ctx.fillText(shape.row[0],x,y);}
- ctx.textAlign="left";ctx.font="11px system-ui";ctx.fillStyle="#36594a";ctx.fillText("N ↑",w-34,15);
+ ctx.setLineDash([3,4]);ctx.strokeStyle="#244b7355";ctx.lineWidth=.8;for(const d of districts)for(const r of d.rings){ctx.beginPath();r.forEach((v,i)=>{const [x,y]=proj(v);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y)});ctx.closePath();ctx.stroke()}ctx.setLineDash([]);
+ ctx.textAlign="center";ctx.textBaseline="middle";ctx.font="bold 10px system-ui";for(const shape of shapes){if(!shape.center)continue;let [x,y]=shape.center;const [cx,cy]=shape.center;if(shape.row[0]==="MBSA"){x-=20;y-=12}else if(shape.row[0]==="MBPJ"){x+=10;y-=13}if(x!==cx||y!==cy){ctx.strokeStyle="#466d91";ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(x,y+3);ctx.stroke();}ctx.lineWidth=3;ctx.strokeStyle="#f8fbff";ctx.strokeText(shape.row[0],x,y);ctx.fillStyle="#123a5c";ctx.fillText(shape.row[0],x,y);}
+ ctx.textAlign="left";ctx.font="11px system-ui";ctx.fillStyle="#315577";ctx.fillText("N ↑",w-34,15);
  drawLegend();
 }
 
 function drawLegend(){const max=Math.max(...D.pbt.map(metric),1);$("#mapLegend").innerHTML='<span>0</span>'+cols.map(v=>'<i style="background:'+v+'"></i>').join("")+'<span>'+max+' produk</span>';}
-function layerStyle(row){const max=Math.max(...D.pbt.map(metric),1),focus=selected(),active=focus===row[0],hover=hov===row[0];return{color:active||hover?"#f4cc66":"#f5fff1",weight:active||hover?3:1.6,opacity:focus&&!active&&!hover?.67:1,fillColor:cols[Math.min(4,Math.floor(metric(row)/max*4.999))],fillOpacity:focus&&!active&&!hover?.20:active||hover?.70:.49};}
+function layerStyle(row){const max=Math.max(...D.pbt.map(metric),1),focus=selected(),active=focus===row[0],hover=hov===row[0];return{color:active||hover?"#f4d44e":"#f5faff",weight:active||hover?3:1.6,opacity:focus&&!active&&!hover?.67:1,fillColor:cols[Math.min(4,Math.floor(metric(row)/max*4.999))],fillOpacity:focus&&!active&&!hover?.20:active||hover?.70:.49};}
 function popupContent(row){const cat=Number($("#catFilter").value);return '<div class="pbt-popup"><small>'+esc(row[0])+'</small><strong>'+esc(row[1])+'</strong><b>'+fmt(metric(row))+'</b><span>'+esc(cat<0?"Produk dalam inventori 2025":D.categories[cat])+'</span></div>';}
 function updateLeaflet(){for(const item of geoLayers){item.layer.setStyle(layerStyle(item.row));if(item.layer.isPopupOpen()){if(selected()===item.row[0])item.layer.setPopupContent(popupContent(item.row));else item.layer.closePopup();}}}
 function fitGeo(animate=false){if(geoMap&&geoBounds&&geoBounds.isValid())geoMap.fitBounds(geoBounds,{padding:[24,24],maxZoom:11,animate:animate&&!matchMedia("(prefers-reduced-motion: reduce)").matches});}
@@ -144,7 +144,7 @@ function initLeaflet(){
    layer.on("mouseout",()=>{hov=null;layer.setStyle(layerStyle(p.row));info(D.pbt.find(r=>r[0]===selected()));});
    pbtGroup.addLayer(layer);geoLayers.push({row:p.row,layer});
   }
-  for(const d of districts)districtGroup.addLayer(L.polygon(ringPolygons(d.rings),{color:"#e8eedc",weight:1.5,opacity:.85,fill:false,dashArray:"5 5",interactive:false}));
+  for(const d of districts)districtGroup.addLayer(L.polygon(ringPolygons(d.rings),{color:"#e4edf9",weight:1.5,opacity:.85,fill:false,dashArray:"5 5",interactive:false}));
   sat.addTo(map);pbtGroup.addTo(map);districtGroup.addTo(map);
   L.control.layers({"Satelit":sat,"Jalan":road,"Topografi":topo},{"Sempadan PBT":pbtGroup,"Sempadan Daerah":districtGroup},{position:"topright",collapsed:true}).addTo(map);
   geoBounds=pbtGroup.getBounds();geoMap=map;canvas.hidden=true;$("#fitMap").hidden=false;$("#mapSurface").classList.add("is-leaflet");
