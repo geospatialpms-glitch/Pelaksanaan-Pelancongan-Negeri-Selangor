@@ -261,10 +261,81 @@ window.CHAPTER_DETAILS = {
           "kluster",
           "zon"
         ],
-        "extraItems": [
-          "Kluster eko dan agro: sebahagian Sabak Bernam, Kuala Selangor, Hulu Selangor, Gombak, Hulu Langat, Sepang dan Kuala Langat.",
-          "Kluster warisan: Klang dan Kuala Langat.",
-          "Kluster sukan, membeli-belah, gastronomi dan MICE: Sepang dan Petaling."
+        "clusterSections": [
+          {
+            "letter": "A",
+            "title": "Rancangan Struktur Negeri Selangor 2035 (Pengubahan)",
+            "short": "3 kluster pelancongan",
+            "icon": "state",
+            "intro": "Merujuk kepada RS Negeri Selangor 2035 (Pengubahan), tiga (3) kluster pelancongan yang menerapkan kekuatan produk alam semula jadi dan agro, produk warisan, serta produk bandar dan gaya hidup telah dirangka. Kluster-kluster pelancongan ini telah disepadukan dalam strategi pembangunan spatial Negeri Selangor secara keseluruhannya (Rajah 2.1).",
+            "listTitle": "Senarai kluster pelancongan:",
+            "groups": [
+              {
+                "title": "Kluster Pelancongan Eko dan Pelancongan Agro",
+                "items": [
+                  "Sebahagian Daerah Sabak Bernam dan Kuala Selangor",
+                  "Sebahagian Daerah Hulu Selangor, Gombak dan Hulu Langat",
+                  "Sebahagian Daerah Sepang dan Kuala Langat"
+                ]
+              },
+              {
+                "title": "Kluster Pelancongan Warisan",
+                "items": [
+                  "Daerah Klang",
+                  "Daerah Kuala Langat"
+                ]
+              },
+              {
+                "title": "Kluster Pelancongan Sukan, Membeli-Belah, Gastronomi dan MICE",
+                "items": [
+                  "Daerah Sepang",
+                  "Daerah Petaling"
+                ]
+              }
+            ],
+            "photo": {
+              "src": "assets/pdf/bab-02-istana-bandar-jugra.jpeg",
+              "caption": "Istana Bandar Jugra, Kuala Langat.",
+              "credit": "PPPNS (Ogos, 2025).",
+              "w": 700,
+              "h": 394
+            }
+          },
+          {
+            "letter": "B",
+            "title": "Pelan Eko Pelancongan Kebangsaan 2016–2025",
+            "short": "3 kluster eko pelancongan",
+            "icon": "eco",
+            "intro": "Pelan Eko Pelancongan Kebangsaan 2016-2025 (MOTAC) disediakan sebagai rangka kerja strategik yang menetapkan hala tuju pembangunan eko pelancongan negara dengan menitikberatkan aspek konservasi, kebudayaan dan manfaat ekonomi secara lestari. Tiga (3) kluster eko pelancongan telah dirangka, selaras dengan kekuatan Negeri Selangor dalam sektor pelancongan alam semula jadi (Rajah 2.2).",
+            "listTitle": "Senarai kluster eko pelancongan:",
+            "groups": [
+              {
+                "title": "Taman Warisan Negeri Selangor",
+                "items": [
+                  "Permatang Kuarza",
+                  "Taman Eko Rimba Gunung Nuang",
+                  "Taman Eko Rimba Kanching"
+                ]
+              },
+              {
+                "title": "Sepang – Putrajaya – Shah Alam",
+                "items": [
+                  "Paya Indah Wetlands"
+                ]
+              },
+              {
+                "title": "Kuala Selangor – Bukit Malawati – Sabak Bernam",
+                "items": [
+                  "Kelip-kelip Kampung Kuantan",
+                  "Hutan Simpan Malawati (Taman Alam Kuala Selangor)"
+                ]
+              }
+            ],
+            "after": [
+              "Kluster Eko Pelancongan Bandaraya Kuala Lumpur yang terletak di tengah-tengah Negeri Selangor dengan berpusatkan Taman Eko Rimba Kuala Lumpur turut dicadangkan oleh Pelan Eko Pelancongan Kebangsaan 2016-2025.",
+              "Perancangan kluster ini dilihat sebagai penghubung dan pelengkap kepada kluster dan ekosistem eko pelancongan di Negeri Selangor."
+            ]
+          }
         ]
       },
       {
