@@ -91,8 +91,42 @@ function clusterDetailMarkup(section,id){
  (photo?'<figure class="cluster-source-photo"><img src="'+esc(photo.src)+'" alt="'+esc(photo.caption)+'" width="'+photo.w+'" height="'+photo.h+'" decoding="async"><figcaption><strong>'+esc(photo.caption)+'</strong><span>Sumber: '+esc(photo.credit)+'</span></figcaption></figure>':'')+
  '<p class="source-line">Rujukan PPPNS · Muka surat 2-5</p></section>';
 }
+
+function servicesMarkup(t,s){
+ const id=topicId(t), total=s.districts.reduce((a,d)=>a+d[1],0);
+ const group=(letter,title,body)=>'<div class="svc-group"><h3><span class="svc-letter">'+letter+'</span>'+esc(title)+'</h3>'+body+'</div>';
+ const metrics=s.agencyMetrics.map(([v,l,meta])=>'<div class="svc-metric"><strong>'+esc(v)+'</strong><span>'+esc(l)+'</span><small>'+esc(meta)+'</small></div>').join("");
+ const guides=s.guides.map(g=>'<div class="svc-guide"><h4>'+esc(g.title)+'</h4><div class="svc-guide-values">'+g.metrics.map(([v,l])=>'<div><strong>'+esc(v)+'</strong><span>'+esc(l)+'</span></div>').join("")+'</div><p>'+esc(g.description)+'</p></div>').join("");
+ const bars=s.districts.map(([name,count],i)=>'<button class="svc-bar" type="button" data-hks-name="'+esc(name)+'" data-hks-value="'+count+'" aria-pressed="'+(i===2)+'" aria-label="'+esc(name)+': '+count+' orang, '+(count/total*100).toFixed(1)+' peratus"><span class="svc-bar-label">'+esc(name)+'</span><span class="svc-track"><span class="svc-fill" style="--bar-width:'+(count/7*100)+'%"></span></span><strong>'+count+'</strong></button>').join("");
+ return '<section class="detail-topic subtopic svc-topic" id="'+id+'" aria-labelledby="heading-'+id+'"><div class="topic-heading"><span class="topic-index">2.5.2</span><h2 id="heading-'+id+'">'+esc(t[1])+'</h2></div><p>'+esc(s.intro)+'</p>'+
+ group("A","Agensi Pelancongan",s.agency.map(x=>'<p>'+esc(x)+'</p>').join("")+'<div class="svc-metrics">'+metrics+'</div>')+
+ group("B","Pemandu Pelancong",'<p>'+esc(s.guidesIntro)+'</p><div class="svc-guide-grid">'+guides+'</div><p class="svc-note">'+esc(s.note)+'</p>'+
+ '<div class="svc-chart" id="servicesHksChart"><div class="svc-chart-head"><div><h4>Carta 2.23: Hos Komuniti Setempat Selangor Mengikut Daerah, 2024</h4><p>Bilangan HKSS (orang)</p></div><div class="svc-total"><strong>'+total+'</strong><span>HKS berdaftar</span></div></div><div class="svc-bars" role="group" aria-label="Pilih daerah untuk melihat bilangan HKS">'+bars+'</div><div class="svc-selection" aria-live="polite" aria-atomic="true"><span id="svcHksName">Hulu Selangor</span><strong id="svcHksStat">7 orang · 31.8%</strong></div><p class="svc-zero">Nota: Tiada HKS berdaftar di Petaling, Sepang dan Gombak.</p><div class="svc-chart-footer"><span>Sumber: Tourism Selangor (Julai 2025).</span><a href="#peta" id="svcHksMap">Terokai peta HKS ↗</a></div></div>')+
+ group("C","Malim Gunung Perhutanan",'<div class="svc-mountain"><div><p>'+esc(s.mountain)+'</p></div><div class="svc-mountain-stat"><strong>171</strong><span>Malim Gunung Perhutanan berdaftar</span><small>2024 · Negeri Selangor</small></div></div>'+figureMarkup(s.photo))+
+ '<p class="source-line">Rujukan PPPNS · Muka surat 2-42 hingga 2-43</p></section>';
+}
+function initServicesChart(){
+ const chart=$("#servicesHksChart");if(!chart)return;
+ const bars=Array.from(chart.querySelectorAll("[data-hks-name]"));
+ const total=bars.reduce((sum,b)=>sum+Number(b.dataset.hksValue),0);
+ let selected=bars.find(b=>b.getAttribute("aria-pressed")==="true")||bars[0];
+ function show(b){const count=Number(b.dataset.hksValue);$("#svcHksName").textContent=b.dataset.hksName;$("#svcHksStat").textContent=count+" orang · "+(count/total*100).toFixed(1)+"%";}
+ bars.forEach(b=>{
+  b.addEventListener("click",()=>{selected=b;bars.forEach(x=>x.setAttribute("aria-pressed",String(x===b)));show(b);});
+  b.addEventListener("mouseenter",()=>show(b));
+  b.addEventListener("mouseleave",()=>show(selected));
+  b.addEventListener("focus",()=>show(b));
+  b.addEventListener("blur",()=>show(selected));
+ });
+ $("#svcHksMap").addEventListener("click",()=>{
+  const metric=$("#m2Metric");if(!metric||!Array.from(metric.options).some(o=>o.value==="hosts"))return;
+  metric.value="hosts";metric.dispatchEvent(new Event("change",{bubbles:true}));
+  const area=$("#m2Area");if(area&&selected&&Array.from(area.options).some(o=>o.value===selected.dataset.hksName)){area.value=selected.dataset.hksName;area.dispatchEvent(new Event("change",{bubbles:true}));}
+ });
+}
 function topicHtml(c,t,i,info){
  const detail=info.topics[i]||{};
+ if(c.n===2&&t[0]==="2.5.2"&&detail.services)return servicesMarkup(t,detail.services);
  const items=detail.items||t[4]||[];
  const figures=(detail.figs||[]).map(slug=>info.figures.find(f=>f.src.endsWith("-"+slug+".webp"))).filter(Boolean);
  const metrics=detail.metrics||[];
@@ -112,7 +146,7 @@ function topicHtml(c,t,i,info){
  '<p class="source-line">Rujukan PPPNS · '+ref(t[2])+(c.n===11?' · Ringkasan tematik, bukan subtopik bernombor rasmi.':'')+'</p></section>';
 }
 function chapterHtml(c){
- const visibleTopics=c.topics.map((t,i)=>({t,i})).filter(({t})=>c.n!==2||!(/^(2\.4\.[123]|2\.5(?:\.|$)|2\.6(?:\.|$))/.test(t[0])));
+ const visibleTopics=c.topics.map((t,i)=>({t,i})).filter(({t})=>c.n!==2||t[0]==="2.5.2"||!(/^(2\.4\.[123]|2\.5(?:\.|$)|2\.6(?:\.|$))/.test(t[0])));
  const info=DETAIL[c.n];if(!info)return '<article class="wrap" style="padding:40px 0"><h1>Bab '+c.n+' · '+esc(c.title)+'</h1>'+visibleTopics.map(({t})=>'<section><h2>'+esc(t[1])+'</h2><p>'+esc(t[3])+'</p></section>').join("")+'</article>';
  const prev=c.n>1?C[c.n-2]:null,next=c.n<C.length?C[c.n]:null;
  return '<article class="story-section" id="bab-'+c.n+'" style="--accent:'+c.color+'"><div class="chapter-hero"><div class="wrap"><div class="breadcrumb"><a href="'+homeUrl+'">Utama</a><span>›</span><a href="'+homeUrl+'#bab-list">Terokai Bab</a><span>›</span><span>Bab '+c.n+'</span></div><div class="chapter-hero-grid"><div><span class="eyebrow">Bab '+String(c.n).padStart(2,"0")+' · PPPNS</span><h1>'+esc(c.title)+'</h1><p>'+esc(c.desc)+'</p><div class="hero-meta"><span>'+esc(ref(c.pages))+'</span><span>'+visibleTopics.length+(c.n===11?' tema ringkasan':' subtopik')+'</span></div></div>'+figureMarkup(info.cover,true,c)+'</div></div></div>'+
@@ -125,7 +159,7 @@ function chapterHtml(c){
 }
 if(currentChapter&&$("#stories"))$("#stories").innerHTML=chapterHtml(C.find(c=>c.n===currentChapter));
 if(currentChapter===1)initProfileMap();
-if(currentChapter===2)initPolicyPopup();
+if(currentChapter===2){initPolicyPopup();initServicesChart();}
 
 function initPolicyPopup(){
  const dialog=$("#policyDialog"), content=$("#policyDialogContent"), close=$("#policyClose");

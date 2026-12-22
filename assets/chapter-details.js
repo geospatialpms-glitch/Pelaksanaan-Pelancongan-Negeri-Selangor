@@ -381,7 +381,114 @@ window.CHAPTER_DETAILS = {
           "penginapan"
         ]
       },
-      {},
+      {
+        "services": {
+          "intro": "Perkhidmatan pelancongan merangkumi perkhidmatan yang disediakan oleh agensi pelancongan dan pengendali pelancongan serta perkhidmatan pemandu pelancong.",
+          "agency": [
+            "Merujuk kepada Akta Industri Pelancongan 1992 [Akta 482], agensi pelancongan didefinisikan sebagai Agensi Pengendalian Pelancongan dan Agensi Pengembaraan (TOBTAB). Sehingga 2025, terdapat 1,121 TOBTAB berdaftar di Negeri Selangor. Daripada jumlah ini, 87.1% (976 agensi) merupakan ibu pejabat dan 12.9% (145 agensi) merupakan cawangan.",
+            "Selain itu, terdapat 321 Agensi Pengendalian Pelancongan Luar Negeri Bagi Umrah/Ziarah berdaftar di Negeri Selangor."
+          ],
+          "agencyMetrics": [
+            [
+              "1,121",
+              "TOBTAB berdaftar",
+              "2025"
+            ],
+            [
+              "976",
+              "Ibu pejabat",
+              "87.1%"
+            ],
+            [
+              "145",
+              "Cawangan",
+              "12.9%"
+            ],
+            [
+              "321",
+              "Agensi umrah / ziarah",
+              "2025"
+            ]
+          ],
+          "guidesIntro": "Di Negeri Selangor, perkhidmatan pemandu pelancong yang berdaftar dengan Kementerian Pelancongan, Seni dan Budaya (MOTAC) boleh diteliti kepada tiga kategori.",
+          "guides": [
+            {
+              "title": "Pemandu Pelancong Bandar",
+              "metrics": [
+                [
+                  "192",
+                  "Permohonan lesen baharu"
+                ],
+                [
+                  "984",
+                  "Permohonan pembaharuan lesen"
+                ]
+              ],
+              "description": "35.2% daripada jumlah pemandu pelancong bandar negara (2024)."
+            },
+            {
+              "title": "Pemandu Pelancong Alam Semula Jadi Setempat",
+              "metrics": [
+                [
+                  "0",
+                  "Permohonan lesen baharu"
+                ],
+                [
+                  "6",
+                  "Permohonan pembaharuan lesen"
+                ]
+              ],
+              "description": "2.7% daripada jumlah nature guide negara (2024)."
+            },
+            {
+              "title": "Hos Komuniti Setempat (HKS)",
+              "metrics": [
+                [
+                  "22",
+                  "Pemandu pelancong berdaftar"
+                ]
+              ],
+              "description": "Seramai 7 orang (31.8%) berdaftar di Hulu Selangor, diikuti Klang (27.3%), Kuala Langat (18.2%) dan Sabak Bernam (13.6%)."
+            }
+          ],
+          "note": "Catatan data: Teks PPPNS (m.s. 2-42) menyatakan 192 permohonan lesen baharu pemandu pelancong bandar, manakala kotak ringkas memaparkan 6. Paparan ini menggunakan angka 192 daripada teks, tertakluk kepada pengesahan.",
+          "districts": [
+            [
+              "Hulu Langat",
+              1
+            ],
+            [
+              "Klang",
+              6
+            ],
+            [
+              "Hulu Selangor",
+              7
+            ],
+            [
+              "Kuala Selangor",
+              1
+            ],
+            [
+              "Kuala Langat",
+              4
+            ],
+            [
+              "Sabak Bernam",
+              3
+            ]
+          ],
+          "mountain": "Menerusi Kursus Malim Gunung Perhutanan yang dibangunkan oleh Jabatan Perhutanan Semenanjung Malaysia (JPSM) dengan kerjasama Jabatan Bomba dan Penyelamat Malaysia (JBPM), terdapat seramai 171 Malim Gunung Perhutanan berdaftar yang sedia berkhidmat untuk para pendaki di kawasan Negeri Selangor (2024).",
+          "photo": {
+            "src": "assets/pdf/bab-02-frim-air-terjun.jpeg",
+            "caption": "Kawasan air terjun di dalam kawasan FRIM",
+            "credit": "Selangor.travels (dalam PPPNS)",
+            "page": "2-43",
+            "w": 1280,
+            "h": 720
+          }
+        }
+      },
       {}
     ]
   },
