@@ -26,6 +26,52 @@ function figureMarkup(f,cover=false,c=null){
  (cover&&c.count!=null?'<span class="scene-stat"><strong>'+c.count+'</strong><span>'+esc(c.countNote||"Produk dalam inventori Ogos 2025")+'</span></span>':'')+
  '<span class="photo-expand">↗ Besarkan</span></button><figcaption><strong>'+label+'</strong> '+credit+'</figcaption></figure>';
 }
+
+function profileMarkup(profile,figures){
+ const rows=profile.rows,fmtArea=n=>new Intl.NumberFormat("en-MY",{minimumFractionDigits:2,maximumFractionDigits:2}).format(n);
+ const area=rows.reduce((s,r)=>s+r.area,0),mukim=rows.reduce((s,r)=>s+r.mukim,0),pbtCount=new Set(rows.flatMap(r=>r.pbts)).size;
+ const original=figures.find(f=>!f.stateMap),map=figures.find(f=>f.stateMap);
+ let seq=0;
+ const table='<div class="profile-table-shell"><h3>Jadual 1.1: Maklumat Asas Mengikut Daerah di Negeri Selangor</h3><div class="profile-table-scroll" tabindex="0" role="region" aria-label="Jadual maklumat asas daerah"><table class="profile-table"><thead><tr><th scope="col">Daerah</th><th scope="col">Pihak Berkuasa Tempatan (PBT)</th><th scope="col">Bil. Mukim</th><th scope="col">Luas (hek.)</th></tr></thead><tbody>'+
+ rows.map((r,i)=>'<tr data-profile-row="'+i+'"><th scope="row">'+esc(r.name)+'</th><td><ol start="'+(seq+1)+'">'+r.pbts.map(p=>{seq++;return '<li>'+esc(p)+'</li>'}).join("")+'</ol></td><td>'+r.mukim+'</td><td>'+fmtArea(r.area)+'</td></tr>').join("")+
+ '</tbody><tfoot><tr><th colspan="2" scope="row">Jumlah</th><td>'+mukim+'</td><td>'+fmtArea(area)+'</td></tr></tfoot></table></div><p class="profile-note">'+esc(profile.note)+'</p><p class="profile-source">'+esc(profile.source)+'</p>'+
+ (original?'<details class="profile-doc"><summary>Lihat Jadual 1.1 asal (PPPNS)</summary><div class="topic-visuals">'+figureMarkup(original)+'</div></details>':'')+'</div>';
+ if(!map)return table;
+ const mapTitle=esc(map.caption),mapCredit=esc(map.credit)+' · Muka surat '+esc(map.page);
+ const overlay='<svg class="district-overlay" viewBox="0 0 '+map.w+' '+map.h+'" preserveAspectRatio="none" aria-label="Pilih daerah pada peta">'+rows.map((r,i)=>'<path d="'+esc(r.path)+'" data-profile-district="'+i+'" tabindex="0" role="button" aria-pressed="false" aria-label="'+esc(r.name)+'" fill-rule="evenodd"><title>'+esc(r.name)+'</title></path>').join("")+'</svg>';
+ const mapPanel='<section id="peta-negeri" class="profile-map" aria-labelledby="profile-map-title"><div class="profile-map-head"><div><h3 id="profile-map-title">Peta Negeri Selangor</h3><p>Klik mana-mana daerah pada peta atau pilih daripada senarai untuk melihat maklumatnya.</p></div><button class="zoom-figure profile-map-expand" type="button" data-src="'+esc(map.src)+'" data-caption="'+mapTitle+' · '+mapCredit+'" aria-label="Besarkan peta asal">↗ Besarkan peta asal</button></div>'+
+ '<div class="profile-map-layout"><figure class="profile-map-figure"><div class="profile-map-image"><img src="'+esc(map.src)+'" alt="'+mapTitle+'" width="'+map.w+'" height="'+map.h+'" loading="lazy" decoding="async">'+overlay+'</div><figcaption><strong>'+mapTitle+'</strong><span>'+mapCredit+'</span></figcaption></figure>'+
+ '<aside class="profile-district-panel" aria-label="Maklumat daerah"><label for="profile-district-select">Pilih daerah</label><select id="profile-district-select"><option value="">Semua daerah</option>'+rows.map((r,i)=>'<option value="'+i+'">'+esc(r.name)+'</option>').join("")+'</select><div class="profile-district-summary" aria-live="polite" aria-atomic="true"><h4 id="profile-district-name">Negeri Selangor</h4><div class="district-summary-metrics"><div><span>Keluasan (hek.)</span><strong id="profile-district-area">'+fmtArea(area)+'</strong></div><div><span>Bilangan mukim</span><strong id="profile-district-mukim">'+mukim+'</strong></div></div><h5>Pihak Berkuasa Tempatan</h5><div id="profile-district-pbts"><p>'+pbtCount+' PBT di seluruh Negeri Selangor.</p></div><p class="profile-note" id="profile-district-note" hidden>'+esc(profile.note)+'</p></div><button type="button" id="profile-district-reset" class="profile-reset" hidden>↺ Tetapkan semula</button></aside></div><p class="profile-map-note">Kawasan interaktif mengikut sempadan pada imej Rajah 1.4; peta dan petunjuk asal dikekalkan.</p></section>';
+ return table+mapPanel;
+}
+function initProfileMap(){
+ const panel=document.querySelector(".profile-map");
+ const detail=DETAIL[1]?.topics.find(t=>t.profile);
+ if(!panel||!detail)return;
+ const rows=detail.profile.rows,select=document.querySelector("#profile-district-select"),reset=document.querySelector("#profile-district-reset");
+ const paths=[...panel.querySelectorAll("[data-profile-district]")],tableRows=[...document.querySelectorAll("[data-profile-row]")];
+ const fmtArea=n=>new Intl.NumberFormat("en-MY",{minimumFractionDigits:2,maximumFractionDigits:2}).format(n);
+ function setDistrict(value){
+  const r=value===""?null:rows[Number(value)];if(value!==""&&!r)return;
+  select.value=value;
+  document.querySelector("#profile-district-name").textContent=r?r.name:"Negeri Selangor";
+  document.querySelector("#profile-district-area").textContent=fmtArea(r?r.area:rows.reduce((s,r)=>s+r.area,0));
+  document.querySelector("#profile-district-mukim").textContent=r?r.mukim:rows.reduce((s,r)=>s+r.mukim,0);
+  const pbts=document.querySelector("#profile-district-pbts");
+  pbts.replaceChildren();
+  if(r){const ul=document.createElement("ul");for(const name of r.pbts){const li=document.createElement("li");li.textContent=name;ul.append(li)}pbts.append(ul)}
+  else{const p=document.createElement("p");p.textContent=new Set(rows.flatMap(r=>r.pbts)).size+" PBT di seluruh Negeri Selangor.";pbts.append(p)}
+  document.querySelector("#profile-district-note").hidden=!(r&&["Gombak","Hulu Langat"].includes(r.name));
+  reset.hidden=!r;
+  for(const p of paths){const active=p.dataset.profileDistrict===value;p.classList.toggle("is-active",active);p.setAttribute("aria-pressed",String(active))}
+  for(const tr of tableRows)tr.classList.toggle("is-active",tr.dataset.profileRow===value);
+ }
+ function activatePath(p){setDistrict(p.dataset.profileDistrict);if(matchMedia("(max-width: 920px)").matches){const info=panel.querySelector(".profile-district-panel");const rect=info.getBoundingClientRect();if(rect.top<0||rect.top>innerHeight-150)info.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}}
+ for(const p of paths){p.addEventListener("click",()=>activatePath(p));p.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();activatePath(p)}})}
+ select.addEventListener("change",()=>setDistrict(select.value));reset.addEventListener("click",()=>{setDistrict("");select.focus()});
+ setDistrict("");
+}
+
 function topicHtml(c,t,i,info){
  const detail=info.topics[i]||{};
  const items=detail.items||t[4]||[];
@@ -41,7 +87,7 @@ function topicHtml(c,t,i,info){
  (definitions?'<div class="definition-list">'+definitions+'</div>':'')+
  (metrics.length?'<div class="detail-metrics">'+metrics.map(([v,l])=>'<div class="metric-tile"><strong>'+esc(v)+'</strong><span>'+esc(l)+'</span></div>').join("")+'</div>':'')+
  (detail.objectiveIntro?'<ol class="objective-grid" aria-label="Enam objektif PPPNS">'+items.map((x,j)=>'<li><span class="objective-number" aria-hidden="true">'+String(j+1).padStart(2,"0")+'</span><p>'+esc(x)+'</p></li>').join("")+'</ol>':(items.length||detail.extraItems?.length?'<ul class="detail-items">'+[...items,...(detail.extraItems||[])].map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>':''))+
- (figures.length?(detail.figureDisclosure?'<details class="objective-source"><summary>'+esc(detail.figureDisclosure)+'</summary>':'')+'<div class="topic-visuals">'+figures.map(f=>figureMarkup(f)).join("")+'</div>'+(detail.figureDisclosure?'</details>':''):'')+
+ (detail.profile?profileMarkup(detail.profile,figures):figures.length?(detail.figureDisclosure?'<details class="objective-source"><summary>'+esc(detail.figureDisclosure)+'</summary>':'')+'<div class="topic-visuals">'+figures.map(f=>figureMarkup(f)).join("")+'</div>'+(detail.figureDisclosure?'</details>':''):'')+
  '<p class="source-line">Rujukan PPPNS · '+ref(t[2])+(c.n===11?' · Ringkasan tematik, bukan subtopik bernombor rasmi.':'')+'</p></section>';
 }
 function chapterHtml(c){
@@ -58,6 +104,7 @@ function chapterHtml(c){
  '<div class="wrap chapter-nav-bottom"><a href="'+(prev?chapterUrl(prev.n):homeUrl+'#bab-list')+'"><span aria-hidden="true">←</span><span><small>'+(prev?'Bab '+prev.n:'Utama')+'</small>'+esc(prev?prev.title:"Senarai semua bab")+'</span></a><a href="'+(next?chapterUrl(next.n):homeUrl+'#bab-list')+'"><span><small>'+(next?'Bab '+next.n:'Utama')+'</small>'+esc(next?next.title:"Senarai semua bab")+'</span><span aria-hidden="true">→</span></a></div></article>';
 }
 if(currentChapter&&$("#stories"))$("#stories").innerHTML=chapterHtml(C.find(c=>c.n===currentChapter));
+if(currentChapter===1)initProfileMap();
 let ticking=false;
 function updateNav(){
  const max=document.documentElement.scrollHeight-innerHeight;

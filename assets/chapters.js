@@ -29,28 +29,10 @@ window.CHAPTERS = [
         ]
       ],
       [
-        "1.3",
-        "Justifikasi dan Kepentingan PPPNS",
-        "1-4",
-        "Panduan menyelaraskan peraturan dan tindakan pelbagai agensi, PBT, komuniti, NGO serta pengusaha. Empat justifikasi meliputi penyediaan rujukan khusus, keseragaman pelaksanaan, pembangunan mengikut keperluan dan keselesaan awam, serta kemampanan pengurusan destinasi dan pemuliharaan alam."
-      ],
-      [
         "1.4",
         "Profil Asas Negeri Selangor",
         "1-6",
-        "Selangor terletak di pantai barat Semenanjung Malaysia dan mengelilingi Kuala Lumpur serta Putrajaya. Negeri mempunyai keluasan 792,116.10 hektar, sembilan daerah dan 12 PBT. Sempadan daerah dan PBT ialah asas memahami taburan serta bidang kuasa perancangan pelancongan."
-      ],
-      [
-        "1.5",
-        "Penduduk Negeri Selangor",
-        "1-8",
-        "Pada 2024, jumlah penduduk Selangor ialah 7.36 juta orang. Petaling mencatat 2.36 juta (32.1%), diikuti Hulu Langat (20.5%), Klang (16.0%) dan Gombak (13.3%). Taburan ini menunjukkan tumpuan penduduk dan permintaan kemudahan di kawasan bandar."
-      ],
-      [
-        "1.6",
-        "Asas Ekonomi Negeri Selangor",
-        "1-8",
-        "KDNK Selangor pada 2024 ialah RM432.116 bilion, bersamaan 26.2% KDNK negara. Perkhidmatan menyumbang 61.1%, pembuatan 29.1% dan pembinaan 5.2%. Perdagangan, makanan, minuman dan penginapan ialah antara pemacu ekonomi berkaitan pelancongan."
+        "Negeri Selangor, negeri yang terletak di Pantai Barat Semenanjung Malaysia dan bersempadan dengan Negeri Perak di utara, Negeri Pahang di timur, Negeri Sembilan di selatan, serta mengelilingi dua (2) Wilayah Persekutuan, iaitu Kuala Lumpur dan Putrajaya."
       ]
     ]
   },
