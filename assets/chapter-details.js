@@ -50,9 +50,9 @@ window.CHAPTER_DETAILS = {
         ]
       },
       {
-        "add": [
-          "Matlamat tersebut memerlukan penjajaran antara pembangunan fizikal, pengurusan produk, kepentingan awam dan pemeliharaan sumber. Enam objektif ini menjadi asas kepada pertimbangan PBT dan pihak berkepentingan ketika merancang produk baharu atau memperbaiki produk sedia ada."
-        ],
+        "leadEmphasis": "PANDUAN PELAKSANAAN PELANCONGAN NEGERI SELANGOR (PPPNS)",
+        "objectiveIntro": "Bagi mencapai matlamat panduan ini, sebanyak enam (6) objektif telah dirangka seperti berikut:",
+        "figureDisclosure": "Lihat Rajah 1.2 asal (PPPNS)",
         "figs": [
           "objektif"
         ]

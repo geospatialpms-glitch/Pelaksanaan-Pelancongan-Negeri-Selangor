@@ -35,12 +35,13 @@ function topicHtml(c,t,i,info){
  const emphasis=detail.leadEmphasis;
  const lead=emphasis&&t[3].startsWith(emphasis)?'<p class="intro-lead"><strong>'+esc(emphasis)+'</strong>'+esc(t[3].slice(emphasis.length))+'</p>':'<p>'+esc(t[3])+'</p>';
  const definitions=(detail.definitions||[]).map(d=>'<div class="definition-item"><p class="definition-intro">'+esc(d.intro)+'</p><blockquote class="definition-quote"><p>“'+esc(d.quote)+'”</p></blockquote></div>').join("");
- return '<section class="detail-topic'+(c.n!==11&&t[0].split(".").length>2?" subtopic":"")+'" id="'+topicId(t)+'" aria-labelledby="heading-'+topicId(t)+'"><div class="topic-heading"><span class="topic-index">'+esc(no)+'</span><h2 id="heading-'+topicId(t)+'">'+esc(t[1])+'</h2></div>'+lead+
+ return '<section class="detail-topic'+(c.n!==11&&t[0].split(".").length>2?" subtopic":"")+'" id="'+topicId(t)+'" aria-labelledby="heading-'+topicId(t)+'"><div class="topic-heading"><span class="topic-index">'+esc(no)+'</span><h2 id="heading-'+topicId(t)+'">'+esc(t[1])+'</h2></div>'+
+ (detail.objectiveIntro?'<div class="goal-card"><h3>Matlamat</h3>'+lead+'</div><p class="objective-intro">'+esc(detail.objectiveIntro)+'</p>':lead)+
  (detail.add||[]).map(x=>'<p>'+esc(x)+'</p>').join("")+
  (definitions?'<div class="definition-list">'+definitions+'</div>':'')+
  (metrics.length?'<div class="detail-metrics">'+metrics.map(([v,l])=>'<div class="metric-tile"><strong>'+esc(v)+'</strong><span>'+esc(l)+'</span></div>').join("")+'</div>':'')+
- (items.length||detail.extraItems?.length?'<ul class="detail-items">'+[...items,...(detail.extraItems||[])].map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>':'')+
- (figures.length?'<div class="topic-visuals">'+figures.map(f=>figureMarkup(f)).join("")+'</div>':'')+
+ (detail.objectiveIntro?'<ol class="objective-grid" aria-label="Enam objektif PPPNS">'+items.map((x,j)=>'<li><span class="objective-number" aria-hidden="true">'+String(j+1).padStart(2,"0")+'</span><p>'+esc(x)+'</p></li>').join("")+'</ol>':(items.length||detail.extraItems?.length?'<ul class="detail-items">'+[...items,...(detail.extraItems||[])].map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>':''))+
+ (figures.length?(detail.figureDisclosure?'<details class="objective-source"><summary>'+esc(detail.figureDisclosure)+'</summary>':'')+'<div class="topic-visuals">'+figures.map(f=>figureMarkup(f)).join("")+'</div>'+(detail.figureDisclosure?'</details>':''):'')+
  '<p class="source-line">Rujukan PPPNS · '+ref(t[2])+(c.n===11?' · Ringkasan tematik, bukan subtopik bernombor rasmi.':'')+'</p></section>';
 }
 function chapterHtml(c){

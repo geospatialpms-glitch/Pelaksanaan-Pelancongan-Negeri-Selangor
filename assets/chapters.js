@@ -18,14 +18,14 @@ window.CHAPTERS = [
         "1.2",
         "Matlamat dan Objektif",
         "1-3",
-        "Matlamat PPPNS adalah menyediakan kerangka panduan kepada PBT dan pihak berkepentingan untuk mewujudkan sektor pelancongan Selangor yang kondusif, dinamik dan mampan. Enam objektif utama ialah:",
+        "PANDUAN PELAKSANAAN PELANCONGAN NEGERI SELANGOR (PPPNS) disediakan sebagai Panduan Utama dan Rujukan Kepada Pihak Berkuasa Tempatan (PBT) dan Pihak Berkepentingan dalam perancangan pembangunan pelancongan untuk menjadikan Negeri Selangor sebagai sebuah destinasi Pelancongan Yang Kondusif dan Dinamik.",
         [
-          "Selaraskan aktiviti pelancongan dengan guna tanah dan zon perancangan.",
-          "Perkukuh sumbangan pelancongan kepada ekonomi negeri.",
-          "Tingkatkan kualiti infrastruktur dan kemudahan sokongan.",
-          "Pelihara warisan alam serta urus sumber secara mampan.",
-          "Perkemas pengurusan dan pelaksanaan pembangunan.",
-          "Jadikan PPPNS panduan rujukan bagi pembangunan pelancongan."
+          "Menyelaras perancangan aktiviti pelancongan dan guna tanah semasa dan zoning Negeri Selangor",
+          "Menjadikan Pembangunan pelancongan sebagai salah satu penggerak utama ekonomi di Negeri Selangor",
+          "Memastikan penyediaan infrastruktur dan kemudahan sokongan pelancongan yang berkualiti tinggi",
+          "Memartabatkan khazanah dan keindahan warisan alam semula jadi dan pengurusan mampan",
+          "Meningkatkan keberkesanan pengurusan dan pelaksanaan pembangunan pelancongan di Negeri Selangor",
+          "Menjadikan panduan pelaksanaan ini sebagai dasar rujukan bagi Pembangunan pelancongan Negeri Selangor"
         ]
       ],
       [
