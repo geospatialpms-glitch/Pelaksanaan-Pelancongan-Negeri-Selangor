@@ -52,10 +52,7 @@ window.CHAPTER_DETAILS = {
       {
         "leadEmphasis": "PANDUAN PELAKSANAAN PELANCONGAN NEGERI SELANGOR (PPPNS)",
         "objectiveIntro": "Bagi mencapai matlamat panduan ini, sebanyak enam (6) objektif telah dirangka seperti berikut:",
-        "figureDisclosure": "Lihat Rajah 1.2 asal (PPPNS)",
-        "figs": [
-          "objektif"
-        ]
+        "figs": []
       },
       {
         "leadEmphasis": "Negeri Selangor",
@@ -77,7 +74,6 @@ window.CHAPTER_DETAILS = {
           ]
         ],
         "figs": [
-          "profil",
           "peta"
         ],
         "profile": {
