@@ -42,23 +42,8 @@
   background:linear-gradient(90deg,rgba(6,31,55,.91) 0%,rgba(13,49,82,.69) 48%,rgba(13,49,82,.22) 100%),
              linear-gradient(0deg,rgba(6,31,55,.45),transparent 42%);
 }
-.hero-video-tools{
-  position:absolute;bottom:40px;right:4.5%;z-index:2;display:flex;gap:10px;align-items:center;
-  color:#edf5fd;font-size:10px;font-weight:600;
-}
-.hero-video-tools button{
-  color:#fff;background:#0d31528c;border:1px solid #ffffff65;border-radius:50%;
-  width:34px;height:34px;display:grid;place-items:center;line-height:1;cursor:pointer;
-  transition:background .2s,border-color .2s;
-}
-.hero-video-tools button[hidden]{display:none}
-.hero-video-tools button:hover{background:#0d3152;border-color:#f1cc43}
-.hero-video-tools button:focus-visible{outline:2px solid #f1cc43;outline-offset:3px}
-.hero-video-tools .video-credit{color:#fff;text-shadow:0 1px 8px #071c31}
 @media(max-width:600px){
   .hero::after{background:linear-gradient(90deg,rgba(6,31,55,.91),rgba(13,49,82,.58) 100%)}
-  .hero-video-tools{bottom:27px;gap:7px;font-size:9px}
-  .hero-video-tools button{width:30px;height:30px}
 }
 @media(prefers-reduced-motion:reduce){.hero-video{transition:none}}
 </style>
@@ -67,7 +52,7 @@
 <a href="#bab-list" class="skip">Langkau ke kandungan</a>
 <header><div class="wrap nav"><nav class="head-links" aria-label="Navigasi utama"><a href="./index.html">Utama</a><a href="./index.html#bab-list">Terokai Bab</a><a class="map-button" href="bab-02.html#peta">Terokai Peta <span class="nav-arrow" aria-hidden="true">↗</span></a><details class="mobile-menu"><summary aria-label="Buka menu bab"><span aria-hidden="true">☰</span></summary><div class="dropdown" id="mobileLinks"></div></details></nav></div><div class="chapterbar"><nav class="wrap ch-scroll" id="chapterNav" aria-label="Navigasi mengikut bab"></nav><div class="progress" id="progress"></div></div></header>
 <main id="utama">
-<section class="hero" aria-labelledby="main-title"><video class="hero-video" id="pppnsHeroVideo" autoplay muted loop playsinline preload="auto" poster="assets/pppns-poster.webp" aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback><source src="assets/pppns-hero.mp4" type="video/mp4"></video><div class="wrap hero-content"><div class="eyebrow">StoryMap · Panduan Negeri Selangor</div><h1 id="main-title"><span>Panduan Pelaksanaan</span> <em>Pelancongan</em> <span>Negeri Selangor</span></h1><p>Kenali potensi destinasi, langkah perancangan dan panduan pengurusan menuju pelancongan Selangor yang lebih teratur, selamat dan mampan.</p></div><a class="scrollcue" href="#ringkasan"><span>↓</span> Skrol untuk terokai</a><div class="hero-video-tools"><span class="video-credit">Video PPPNS</span><button type="button" id="heroVideoToggle" aria-label="Jeda video latar" title="Jeda video latar" hidden><span aria-hidden="true">Ⅱ</span></button></div></section>
+<section class="hero" aria-labelledby="main-title"><video class="hero-video" id="pppnsHeroVideo" autoplay muted loop playsinline preload="auto" poster="assets/pppns-poster.webp" aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback><source src="assets/pppns-hero-hd.mp4" type="video/mp4"></video><div class="wrap hero-content"><div class="eyebrow">StoryMap · Panduan Negeri Selangor</div><h1 id="main-title"><span>Panduan Pelaksanaan</span> <em>Pelancongan</em> <span>Negeri Selangor</span></h1><p>Kenali potensi destinasi, langkah perancangan dan panduan pengurusan menuju pelancongan Selangor yang lebih teratur, selamat dan mampan.</p></div><a class="scrollcue" href="#ringkasan"><span>↓</span> Skrol untuk terokai</a></section>
 <div class="wrap">
 <section class="stats" id="ringkasan" aria-label="Statistik utama"><div class="stat"><strong data-count="711">711</strong><span>Produk Pelancongan</span><small>Inventori diselaraskan, Ogos 2025</small></div><div class="stat"><strong data-count="7">7</strong><span>Kategori Pelancongan</span><small>Negeri Selangor</small></div><div class="stat"><strong data-count="12">12</strong><span>Pihak Berkuasa Tempatan</span><small>Negeri Selangor</small></div><div class="stat"><strong data-count="9">9</strong><span>Daerah</span><small>Negeri Selangor</small></div></section>
 <section class="intro"><div><span class="eyebrow">Mengenai PPPNS</span><h2>Memacu pelancongan yang <em>berdaya tahan.</em></h2><p>Panduan ini menyatukan perancangan guna tanah, pengurusan destinasi, pemuliharaan sumber dan penyertaan komuniti. Terokai sebelas bab untuk memahami konteks sektor, tujuh kategori panduan dan mekanisme pelaksanaan.</p></div><aside class="intro-side"><h3>Perjalanan PPPNS</h3><div class="timeline"><div><strong>27 Oktober 2025</strong><span>Kelulusan Mesyuarat Jawatankuasa Perancang Negeri Selangor Bil. 5/2025</span></div><div><strong>8 November 2025</strong><span>Pelancaran oleh Menteri Besar Selangor</span></div><div><strong>11 bab · 7 kategori</strong><span>Ringkasan interaktif berpandukan dokumen yang dibekalkan.</span></div></div></aside></section>
@@ -82,32 +67,22 @@
 <script src="assets/chapters.js?v=20261222-navy"></script><script src="assets/story.js?v=20261222-navy"></script>
 <script>
 (()=>{
-  const video=document.getElementById('pppnsHeroVideo'),toggle=document.getElementById('heroVideoToggle');
-  if(!video||!toggle)return;
+  const video=document.getElementById('pppnsHeroVideo');
+  if(!video)return;
   const hero=video.closest('.hero'),motion=window.matchMedia('(prefers-reduced-motion: reduce)');
-  let userPaused=motion.matches,inView=true,failed=false;
-  const paint=()=>{
-    const paused=video.paused;
-    toggle.querySelector('span').textContent=paused?'▶':'Ⅱ';
-    toggle.setAttribute('aria-label',paused?'Mainkan video latar':'Jeda video latar');
-    toggle.title=paused?'Mainkan video latar':'Jeda video latar';
-    if(!failed)toggle.hidden=false;
-  };
+  let inView=true,failed=false;
   const playback=()=>{
     if(failed)return;
-    if(userPaused||!inView||document.hidden){video.pause();paint();return}
+    if(motion.matches||!inView||document.hidden){video.pause();return}
     video.muted=true;
-    video.play().catch(()=>paint());
+    video.play().catch(()=>{});
   };
-  const fail=()=>{failed=true;hero.classList.remove('video-playing');toggle.hidden=true};
-  video.addEventListener('playing',()=>{hero.classList.add('video-playing');paint()});
-  video.addEventListener('loadeddata',paint);
-  video.addEventListener('pause',paint);
+  const fail=()=>{failed=true;hero.classList.remove('video-playing')};
+  video.addEventListener('playing',()=>hero.classList.add('video-playing'));
   video.addEventListener('error',fail);
   video.querySelector('source')?.addEventListener('error',fail);
-  toggle.addEventListener('click',()=>{userPaused=!video.paused;playback()});
   if(motion.matches){video.removeAttribute('autoplay');video.pause()}
-  motion.addEventListener?.('change',e=>{userPaused=e.matches;playback()});
+  motion.addEventListener?.('change',playback);
   document.addEventListener('visibilitychange',playback);
   if('IntersectionObserver' in window){new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;playback()},{threshold:0.05}).observe(hero)}
   playback();
