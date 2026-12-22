@@ -88,7 +88,7 @@ function leafStyle(f){const hot=f.key===selected||f.key===hover,muted=!!selected
 function leafPopup(f){return '<div class="m2-popup"><strong>'+esc(f.name)+'</strong><b>'+format(value(f))+'</b><span>'+esc(current().unit)+' · '+esc(current().year)+'</span><small>'+esc(activeLabel())+'</small></div>'}
 function rebuildLeaflet(fit=false){
  if(!largeMap)return;
- const L=window.L;geoGroup.clearLayers();boundaryGroup.clearLayers();activeLayers=[];
+ const L=window.L;activeLayers=[];geoGroup.clearLayers();boundaryGroup.clearLayers();
  for(const f of features()){
   const layer=L.polygon(f.rings.filter(r=>r.length>=3).map(r=>[r]),leafStyle(f));
   layer.bindTooltip(f.label,{permanent:true,direction:"center",className:"m2-leaf-label",opacity:1,interactive:false});
@@ -153,7 +153,7 @@ function showContent(){
  updateMapInfo();syncHighlight();
 }
 function choose(key,toggle=true){selected=toggle&&selected===key?"":key;hover="";q("#m2Area").value=selected;if(largeMap&&!selected)largeMap.closePopup();showContent();}
-function setMode(key){mode=key;category="-1";selected="";hover="";drawFilters();drawSVG();if(largeMap){largeMap.closePopup();rebuildLeaflet(true)}showContent();}
+function setMode(key){if(largeMap){largeMap.closePopup();activeLayers=[];}mode=key;category="-1";selected="";hover="";drawFilters();drawSVG();if(largeMap)rebuildLeaflet(true);showContent();}
 function setCategory(key){category=key;hover="";drawSVG();if(largeMap){largeMap.closePopup();rebuildLeaflet(false)}showContent();}
 function reset(){q("#m2Metric").value="products";setMode("products");svgBox=[0,0,620,600];q("#m2SVG").setAttribute("viewBox",svgBox.join(" "));if(largeMap)fitGeo()}
 q("#m2Metric").addEventListener("change",e=>setMode(e.target.value));
