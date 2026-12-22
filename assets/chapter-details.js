@@ -37,9 +37,16 @@ window.CHAPTER_DETAILS = {
     ],
     "topics": [
       {
-        "add": [
-          "Dokumen ini melihat pelancongan sebagai perjalanan seseorang di luar persekitaran hariannya, sama ada untuk tujuan peribadi atau urusan perniagaan. Pelancong dan pelawat harian turut menyumbang kepada ekonomi apabila mendapatkan barangan dan perkhidmatan sebelum atau semasa perjalanan.",
-          "Isu pengoperasian, kesesuaian lokasi dan keselamatan pelawat yang dikenal pasti menunjukkan bahawa pembangunan produk perlu disertai kawalan yang konsisten. PPPNS menyediakan asas rujukan supaya perancangan dan tindakan agensi tidak hanya tertumpu pada penambahan destinasi, tetapi juga kualiti serta kemampanan destinasi."
+        "leadEmphasis": "PELANCONGAN",
+        "definitions": [
+          {
+            "intro": "Merujuk kepada Pertubuhan Pelancongan Dunia, Pertubuhan Bangsa-Bangsa Bersatu (United Nations World Tourism Organization - UNWTO), “Pelancongan” ditakrifkan sebagai:",
+            "quote": "Suatu fenomena sosial, budaya dan ekonomi yang melibatkan pergerakan individu ke negara atau destinasi di luar persekitaran biasa mereka bagi tujuan peribadi atau urusan perniagaan. Individu-individu ini dikenali sebagai pelawat, iaitu merangkumi pelancong atau pelawat harian sama ada penduduk tetap atau bukan penduduk. Pelancongan merangkumi aktiviti-aktiviti yang dilakukan oleh pelawat, yang mana sebahagiannya melibatkan perbelanjaan pelancongan."
+          },
+          {
+            "intro": "Manakala “Perbelanjaan Pelancongan” ditakrifkan sebagai:",
+            "quote": "Jumlah yang dibayar untuk memperolehi sesuatu barangan dan perkhidmatan bagi tujuan kegunaan sendiri atau untuk diberikan kepada orang lain, sama ada sebelum atau semasa melakukan perjalanan pelancongan. Ia merangkumi perbelanjaan yang ditanggung oleh seseorang pelawat itu sendiri, dan perbelanjaan yang dibayar atau dibayar balik oleh pihak lain."
+          }
         ]
       },
       {

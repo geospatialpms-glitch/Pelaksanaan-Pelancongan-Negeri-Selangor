@@ -32,8 +32,12 @@ function topicHtml(c,t,i,info){
  const figures=(detail.figs||[]).map(slug=>info.figures.find(f=>f.src.endsWith("-"+slug+".webp"))).filter(Boolean);
  const metrics=detail.metrics||[];
  const no=c.n===11?"Tema "+(i+1):t[0];
- return '<section class="detail-topic'+(c.n!==11&&t[0].split(".").length>2?" subtopic":"")+'" id="'+topicId(t)+'" aria-labelledby="heading-'+topicId(t)+'"><div class="topic-heading"><span class="topic-index">'+esc(no)+'</span><h2 id="heading-'+topicId(t)+'">'+esc(t[1])+'</h2></div><p>'+esc(t[3])+'</p>'+
+ const emphasis=detail.leadEmphasis;
+ const lead=emphasis&&t[3].startsWith(emphasis)?'<p class="intro-lead"><strong>'+esc(emphasis)+'</strong>'+esc(t[3].slice(emphasis.length))+'</p>':'<p>'+esc(t[3])+'</p>';
+ const definitions=(detail.definitions||[]).map(d=>'<div class="definition-item"><p class="definition-intro">'+esc(d.intro)+'</p><blockquote class="definition-quote"><p>“'+esc(d.quote)+'”</p></blockquote></div>').join("");
+ return '<section class="detail-topic'+(c.n!==11&&t[0].split(".").length>2?" subtopic":"")+'" id="'+topicId(t)+'" aria-labelledby="heading-'+topicId(t)+'"><div class="topic-heading"><span class="topic-index">'+esc(no)+'</span><h2 id="heading-'+topicId(t)+'">'+esc(t[1])+'</h2></div>'+lead+
  (detail.add||[]).map(x=>'<p>'+esc(x)+'</p>').join("")+
+ (definitions?'<div class="definition-list">'+definitions+'</div>':'')+
  (metrics.length?'<div class="detail-metrics">'+metrics.map(([v,l])=>'<div class="metric-tile"><strong>'+esc(v)+'</strong><span>'+esc(l)+'</span></div>').join("")+'</div>':'')+
  (items.length||detail.extraItems?.length?'<ul class="detail-items">'+[...items,...(detail.extraItems||[])].map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>':'')+
  (figures.length?'<div class="topic-visuals">'+figures.map(f=>figureMarkup(f)).join("")+'</div>':'')+

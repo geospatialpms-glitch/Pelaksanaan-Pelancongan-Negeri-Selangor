@@ -12,7 +12,7 @@ window.CHAPTERS = [
         "1.1",
         "Pendahuluan",
         "1-1 – 1-2",
-        "Kedudukan strategik Selangor, jaringan pengangkutan dan kepelbagaian tarikan alam, warisan, budaya, sukan serta bandar mewujudkan peluang pembangunan pelancongan. Pertumbuhan sektor ini perlu disertai perancangan guna tanah, pengurusan destinasi, penyediaan kemudahan dan kawalan impak yang teratur. PPPNS menyediakan rujukan bersama untuk menyelaraskan tindakan pihak berkepentingan."
+        "PELANCONGAN merupakan antara penyumbang utama kepada pertumbuhan ekonomi Negeri Selangor, dengan kedudukan negeri yang strategik, sebagai pintu masuk utama negara, kemudahan infrastruktur yang lengkap dan maju, serta kepelbagaian produk dan tarikan pelancongan yang meliputi kategori alam semula jadi, budaya dan warisan, serta rekreasi dan sukan bertaraf antarabangsa."
       ],
       [
         "1.2",
