@@ -22,7 +22,7 @@ function topicId(t){return "topik-"+t[0].replaceAll(".","-")}
 function figureMarkup(f,cover=false,c=null){
  const credit=esc(f.credit)+" · "+(cover?esc(f.page):"Muka surat "+esc(f.page));
  const label=esc(f.caption);
- return '<figure class="'+(cover?"chapter-photo":"topic-figure")+'"><button type="button" class="zoom-figure" data-src="'+esc(f.src)+'" data-caption="'+label+' · '+credit+'" aria-label="Besarkan gambar: '+label+'"><img src="'+esc(f.src)+'" alt="'+label+'" width="'+f.w+'" height="'+f.h+'" '+(cover?'fetchpriority="high"':'loading="lazy" decoding="async"')+'>'+
+ return '<figure '+(f.stateMap?'id="'+(f.src.includes("bab-02")?f.src.split("/").pop().replace(".webp",""):"peta-negeri")+'" ':"")+'class="'+(cover?"chapter-photo":"topic-figure"+(f.stateMap?" state-map":""))+'"><button type="button" class="zoom-figure" data-src="'+esc(f.src)+'" data-caption="'+label+' · '+credit+'" aria-label="Besarkan gambar: '+label+'"><img src="'+esc(f.src)+'" alt="'+label+'" width="'+f.w+'" height="'+f.h+'" '+(cover?'fetchpriority="high"':'loading="lazy" decoding="async"')+'>'+
  (cover&&c.count!=null?'<span class="scene-stat"><strong>'+c.count+'</strong><span>'+esc(c.countNote||"Produk dalam inventori Ogos 2025")+'</span></span>':'')+
  '<span class="photo-expand">↗ Besarkan</span></button><figcaption><strong>'+label+'</strong> '+credit+'</figcaption></figure>';
 }
@@ -31,21 +31,24 @@ function topicHtml(c,t,i,info){
  const items=detail.items||t[4]||[];
  const figures=(detail.figs||[]).map(slug=>info.figures.find(f=>f.src.endsWith("-"+slug+".webp"))).filter(Boolean);
  const metrics=detail.metrics||[];
- const no=c.n===11?String(i+1):c.n===10&&i>0?String(i+1).padStart(2,"0"):t[0];
- return '<section class="detail-topic" id="'+topicId(t)+'" aria-labelledby="heading-'+topicId(t)+'"><div class="topic-heading"><span class="topic-index">'+esc(no)+'</span><h2 id="heading-'+topicId(t)+'">'+esc(t[1])+'</h2></div><p>'+esc(t[3])+'</p>'+
+ const no=c.n===11?"Tema "+(i+1):t[0];
+ return '<section class="detail-topic'+(c.n!==11&&t[0].split(".").length>2?" subtopic":"")+'" id="'+topicId(t)+'" aria-labelledby="heading-'+topicId(t)+'"><div class="topic-heading"><span class="topic-index">'+esc(no)+'</span><h2 id="heading-'+topicId(t)+'">'+esc(t[1])+'</h2></div><p>'+esc(t[3])+'</p>'+
  (detail.add||[]).map(x=>'<p>'+esc(x)+'</p>').join("")+
  (metrics.length?'<div class="detail-metrics">'+metrics.map(([v,l])=>'<div class="metric-tile"><strong>'+esc(v)+'</strong><span>'+esc(l)+'</span></div>').join("")+'</div>':'')+
  (items.length||detail.extraItems?.length?'<ul class="detail-items">'+[...items,...(detail.extraItems||[])].map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>':'')+
  (figures.length?'<div class="topic-visuals">'+figures.map(f=>figureMarkup(f)).join("")+'</div>':'')+
- '<p class="source-line">Rujukan PPPNS · '+ref(t[2])+(c.n===10&&i>0?' · Ringkasan tematik, bukan tajuk rasmi dokumen.':'')+'</p></section>';
+ '<p class="source-line">Rujukan PPPNS · '+ref(t[2])+(c.n===11?' · Ringkasan tematik, bukan subtopik bernombor rasmi.':'')+'</p></section>';
 }
 function chapterHtml(c){
  const info=DETAIL[c.n];if(!info)return '<article class="wrap" style="padding:40px 0"><h1>Bab '+c.n+' · '+esc(c.title)+'</h1>'+c.topics.map(t=>'<section><h2>'+esc(t[1])+'</h2><p>'+esc(t[3])+'</p></section>').join("")+'</article>';
  const prev=c.n>1?C[c.n-2]:null,next=c.n<C.length?C[c.n]:null;
- return '<article class="story-section" id="bab-'+c.n+'" style="--accent:'+c.color+'"><div class="chapter-hero"><div class="wrap"><div class="breadcrumb"><a href="'+homeUrl+'">Utama</a><span>›</span><a href="'+homeUrl+'#bab-list">Terokai Bab</a><span>›</span><span>Bab '+c.n+'</span></div><div class="chapter-hero-grid"><div><span class="eyebrow">Bab '+String(c.n).padStart(2,"0")+' · PPPNS</span><h1>'+esc(c.title)+'</h1><p>'+esc(c.desc)+'</p><div class="hero-meta"><span>'+esc(ref(c.pages))+'</span><span>'+c.topics.length+' subtopik</span></div></div>'+figureMarkup(info.cover,true,c)+'</div></div></div>'+
- '<div class="wrap chapter-reading"><aside class="chapter-toc"><h2>Kandungan Bab '+c.n+'</h2><nav aria-label="Subtopik bab">'+c.topics.map((t,i)=>'<a href="#'+topicId(t)+'"><span>'+esc(c.n===11||c.n===10&&i>0?String(i+1).padStart(2,"0"):t[0])+'</span><span>'+esc(t[1])+'</span></a>').join("")+
+ return '<article class="story-section" id="bab-'+c.n+'" style="--accent:'+c.color+'"><div class="chapter-hero"><div class="wrap"><div class="breadcrumb"><a href="'+homeUrl+'">Utama</a><span>›</span><a href="'+homeUrl+'#bab-list">Terokai Bab</a><span>›</span><span>Bab '+c.n+'</span></div><div class="chapter-hero-grid"><div><span class="eyebrow">Bab '+String(c.n).padStart(2,"0")+' · PPPNS</span><h1>'+esc(c.title)+'</h1><p>'+esc(c.desc)+'</p><div class="hero-meta"><span>'+esc(ref(c.pages))+'</span><span>'+c.topics.length+(c.n===11?' tema ringkasan':' subtopik')+'</span></div></div>'+figureMarkup(info.cover,true,c)+'</div></div></div>'+
+ '<div class="wrap chapter-reading"><aside class="chapter-toc"><h2>Kandungan Bab '+c.n+'</h2><nav aria-label="Subtopik bab">'+
+ (c.n===2?'<a class="toc-main map-toc" href="#bab-02-zon"><span>↗</span><span>Peta zon & kategori Selangor</span></a>':'')+
+ (c.n!==2?c.topics.flatMap((t,i)=>{const map=(info.topics[i]?.figs||[]).map(slug=>info.figures.find(f=>f.stateMap&&f.src.endsWith("-"+slug+".webp"))).find(Boolean);return map?['<a class="toc-main map-toc" href="#peta-negeri"><span>↗</span><span>Peta Negeri Selangor</span></a>']:[]}).join(""):"")+
+ c.topics.map((t,i)=>'<a class="'+(c.n!==11&&t[0].split(".").length>2?"toc-sub":"toc-main")+'" href="#'+topicId(t)+'"><span>'+esc(c.n===11?String(i+1).padStart(2,"0"):t[0])+'</span><span>'+esc(t[1])+'</span></a>').join("")+
  (c.n===2?'<a href="#peta"><span>↗</span><span>Peta interaktif & inventori</span></a>':'')+
- '</nav><p class="toc-note">Ringkasan berpandukan dokumen PPPNS. Klik visual untuk paparan lebih besar.'+(c.n===10?' Subtopik selepas Pendahuluan disusun secara tematik.':'')+'</p></aside><div class="chapter-content">'+c.topics.map((t,i)=>topicHtml(c,t,i,info)).join("")+'</div></div>'+
+ '</nav><p class="toc-note">Ringkasan berpandukan dokumen PPPNS. Klik visual untuk paparan lebih besar.'+(c.n===11?' Bab 11 tidak mempunyai subtopik bernombor dalam dokumen asal; kandungan diringkaskan kepada tiga tema.':'')+'</p></aside><div class="chapter-content">'+c.topics.map((t,i)=>topicHtml(c,t,i,info)).join("")+'</div></div>'+
  (c.n===2?'<div class="wrap">'+makeDataPanel()+'</div>':'')+
  '<div class="wrap chapter-nav-bottom"><a href="'+(prev?chapterUrl(prev.n):homeUrl+'#bab-list')+'"><span aria-hidden="true">←</span><span><small>'+(prev?'Bab '+prev.n:'Utama')+'</small>'+esc(prev?prev.title:"Senarai semua bab")+'</span></a><a href="'+(next?chapterUrl(next.n):homeUrl+'#bab-list')+'"><span><small>'+(next?'Bab '+next.n:'Utama')+'</small>'+esc(next?next.title:"Senarai semua bab")+'</span><span aria-hidden="true">→</span></a></div></article>';
 }
@@ -55,7 +58,7 @@ function updateNav(){
  const max=document.documentElement.scrollHeight-innerHeight;
  $("#progress").style.width=(max>0?Math.min(100,window.scrollY/max*100):0)+"%";
  $("#backtop").hidden=window.scrollY<600;
- const links=$$(".chapter-toc nav a");
+ const links=$$(".chapter-toc nav a:not(.map-toc)");
  if(links.length){
   let current=links[0]; const headerBottom=$("header").getBoundingClientRect().bottom+90;
   for(const a of links){let el=document.getElementById(a.hash.slice(1));if(el&&el.getBoundingClientRect().top<=headerBottom)current=a}

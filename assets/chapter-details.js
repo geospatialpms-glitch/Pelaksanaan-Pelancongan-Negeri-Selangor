@@ -24,6 +24,15 @@ window.CHAPTER_DETAILS = {
         "page": "1-6",
         "w": 1251,
         "h": 1599
+      },
+      {
+        "src": "assets/pdf/bab-01-peta.webp",
+        "caption": "Rajah 1.4: Sempadan Daerah dan Pihak Berkuasa Tempatan Negeri Selangor",
+        "credit": "PPPNS (2025)",
+        "page": "1-7",
+        "w": 1600,
+        "h": 2263,
+        "stateMap": true
       }
     ],
     "topics": [
@@ -31,7 +40,18 @@ window.CHAPTER_DETAILS = {
         "add": [
           "Dokumen ini melihat pelancongan sebagai perjalanan seseorang di luar persekitaran hariannya, sama ada untuk tujuan peribadi atau urusan perniagaan. Pelancong dan pelawat harian turut menyumbang kepada ekonomi apabila mendapatkan barangan dan perkhidmatan sebelum atau semasa perjalanan.",
           "Isu pengoperasian, kesesuaian lokasi dan keselamatan pelawat yang dikenal pasti menunjukkan bahawa pembangunan produk perlu disertai kawalan yang konsisten. PPPNS menyediakan asas rujukan supaya perancangan dan tindakan agensi tidak hanya tertumpu pada penambahan destinasi, tetapi juga kualiti serta kemampanan destinasi."
+        ]
+      },
+      {
+        "add": [
+          "Matlamat tersebut memerlukan penjajaran antara pembangunan fizikal, pengurusan produk, kepentingan awam dan pemeliharaan sumber. Enam objektif ini menjadi asas kepada pertimbangan PBT dan pihak berkepentingan ketika merancang produk baharu atau memperbaiki produk sedia ada."
         ],
+        "figs": [
+          "objektif"
+        ]
+      },
+      {},
+      {
         "metrics": [
           [
             "9",
@@ -47,17 +67,12 @@ window.CHAPTER_DETAILS = {
           ]
         ],
         "figs": [
-          "profil"
+          "profil",
+          "peta"
         ]
       },
-      {
-        "add": [
-          "Matlamat tersebut memerlukan penjajaran antara pembangunan fizikal, pengurusan produk, kepentingan awam dan pemeliharaan sumber. Enam objektif ini menjadi asas kepada pertimbangan PBT dan pihak berkepentingan ketika merancang produk baharu atau memperbaiki produk sedia ada."
-        ],
-        "figs": [
-          "objektif"
-        ]
-      }
+      {},
+      {}
     ]
   },
   "2": {
@@ -72,11 +87,12 @@ window.CHAPTER_DETAILS = {
     "figures": [
       {
         "src": "assets/pdf/bab-02-zon.webp",
-        "caption": "Cadangan zon dan kategori pelancongan Negeri Selangor",
+        "caption": "Rajah 2.3: Cadangan Zon dan Kategori Pelancongan Negeri Selangor",
         "credit": "PPPNS (2025)",
         "page": "2-7",
         "w": 1600,
-        "h": 2263
+        "h": 2263,
+        "stateMap": true
       },
       {
         "src": "assets/pdf/bab-02-kategori.webp",
@@ -93,6 +109,15 @@ window.CHAPTER_DETAILS = {
         "page": "2-41",
         "w": 1251,
         "h": 694
+      },
+      {
+        "src": "assets/pdf/bab-02-kluster.webp",
+        "caption": "Rajah 2.2: Cadangan Zon dan Aktiviti Pelancongan Negeri Selangor",
+        "credit": "PPPNS (2025)",
+        "page": "2-6",
+        "w": 1600,
+        "h": 2263,
+        "stateMap": true
       }
     ],
     "topics": [
@@ -105,21 +130,31 @@ window.CHAPTER_DETAILS = {
         "add": [
           "Di peringkat antarabangsa, SDG 8 khususnya sasaran 8.9 menekankan peluang pekerjaan dan promosi budaya serta produk tempatan. Agenda Perbandaran Baharu menekankan ekonomi bandar bernilai tambah, inovasi dan pemuliharaan warisan.",
           "Di peringkat negara, dokumen merujuk RMK13 (2026–2030), RFN4, Draf RFN5, Dasar Pelancongan Negara 2020–2030 dan Pelan Ekopelancongan Kebangsaan 2016–2025. RS Negeri Selangor 2035 (Pengubahan) pula menggariskan BM7 bagi pembangunan produk bersepadu dan mampan serta BM8 bagi kemudahan sokongan dan akses. RS-1 dan Kajian Separuh Penggalnya memberi penekanan terhadap pemasaran, teknologi dan perkongsian awam-swasta."
+        ]
+      },
+      {},
+      {},
+      {},
+      {
+        "figs": [
+          "kluster",
+          "zon"
         ],
         "extraItems": [
           "Kluster eko dan agro: sebahagian Sabak Bernam, Kuala Selangor, Hulu Selangor, Gombak, Hulu Langat, Sepang dan Kuala Langat.",
           "Kluster warisan: Klang dan Kuala Langat.",
           "Kluster sukan, membeli-belah, gastronomi dan MICE: Sepang dan Petaling."
-        ],
-        "figs": [
-          "zon"
         ]
       },
       {
         "add": [
           "Penyusunan kategori disandarkan pada inventori dan libat urus PBT. Pada peringkat awal, 11 kategori dalam rancangan struktur diselaraskan kepada lapan kategori penawaran produk; kemudian tujuh kategori digunakan bagi tujuan PPPNS. Makanan, membeli-belah, MICE dan taman tema dihimpunkan sebagai pelancongan bandar dan gaya hidup. Produk eko bersama tarikan semula jadi lain membentuk kategori alam semula jadi.",
           "Perbezaan penting ialah pelancongan eko memberi penekanan tambahan kepada pemuliharaan, pendidikan dan manfaat komuniti. Tidak semua produk alam semula jadi memenuhi prinsip tersebut."
-        ],
+        ]
+      },
+      {},
+      {},
+      {
         "figs": [
           "kategori"
         ]
@@ -144,15 +179,22 @@ window.CHAPTER_DETAILS = {
           ]
         ]
       },
+      {},
+      {},
+      {},
       {
         "add": [
           "Daripada 29,297 bilik, 12,521 bertaraf bintang dan 506 bertaraf orkid; selebihnya 16,270 tidak mempunyai penarafan. Kadar purata penginapan ialah 55%. MBSJ mempunyai 6,556 bilik, MBPJ 5,351 dan MPSp 4,630.",
           "Perkhidmatan terdiri daripada agensi TOBTAB, pemandu pelancong bandar, pemandu alam semula jadi dan hos komuniti. Dokumen mencatat 976 ibu pejabat dan 145 cawangan TOBTAB pada 2025, serta 22 hos komuniti setempat dan 171 malim gunung perhutanan berdaftar pada 2024."
-        ],
+        ]
+      },
+      {
         "figs": [
           "penginapan"
         ]
-      }
+      },
+      {},
+      {}
     ]
   },
   "3": {
@@ -171,7 +213,8 @@ window.CHAPTER_DETAILS = {
         "credit": "PPPNS (2025)",
         "page": "3-3",
         "w": 1600,
-        "h": 1132
+        "h": 1132,
+        "stateMap": true
       },
       {
         "src": "assets/pdf/bab-03-landskap.webp",
@@ -237,7 +280,22 @@ window.CHAPTER_DETAILS = {
         "figs": [
           "skop"
         ]
-      }
+      },
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {}
     ]
   },
   "4": {
@@ -256,7 +314,8 @@ window.CHAPTER_DETAILS = {
         "credit": "PPPNS (2025)",
         "page": "4-3",
         "w": 1600,
-        "h": 1132
+        "h": 1132,
+        "stateMap": true
       },
       {
         "src": "assets/pdf/bab-04-warisan.webp",
@@ -308,7 +367,27 @@ window.CHAPTER_DETAILS = {
         "add": [
           "Gabungan beberapa elemen dapat memperkaya pengalaman: misalnya acara budaya di kampung tradisi bersama sajian tempatan menjadi pengalaman yang lebih berakar pada tempat berbanding acara yang terpisah daripada konteks asalnya."
         ]
-      }
+      },
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {}
     ]
   },
   "5": {
@@ -327,7 +406,8 @@ window.CHAPTER_DETAILS = {
         "credit": "PPPNS (2025)",
         "page": "5-3",
         "w": 1600,
-        "h": 1132
+        "h": 1132,
+        "stateMap": true
       },
       {
         "src": "assets/pdf/bab-05-aktiviti.webp",
@@ -382,7 +462,19 @@ window.CHAPTER_DETAILS = {
         "figs": [
           "skop"
         ]
-      }
+      },
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {}
     ]
   },
   "6": {
@@ -462,7 +554,14 @@ window.CHAPTER_DETAILS = {
         "add": [
           "Skop utama ialah perkhidmatan kesejahteraan, bukan kelulusan rawatan perubatan. Tapak spa, resort dan pengalaman kesejahteraan alam perlu diurus mengikut sifat perkhidmatan dan ketetapan semasa pihak berkuasa."
         ]
-      }
+      },
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {}
     ]
   },
   "7": {
@@ -481,7 +580,8 @@ window.CHAPTER_DETAILS = {
         "credit": "PPPNS (2025)",
         "page": "7-3",
         "w": 1600,
-        "h": 1132
+        "h": 1132,
+        "stateMap": true
       },
       {
         "src": "assets/pdf/bab-07-skop.webp",
@@ -544,7 +644,27 @@ window.CHAPTER_DETAILS = {
         "figs": [
           "skop"
         ]
-      }
+      },
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {}
     ]
   },
   "8": {
@@ -563,7 +683,8 @@ window.CHAPTER_DETAILS = {
         "credit": "PPPNS (2025)",
         "page": "8-3",
         "w": 1600,
-        "h": 1132
+        "h": 1132,
+        "stateMap": true
       },
       {
         "src": "assets/pdf/bab-08-aktiviti.webp",
@@ -616,7 +737,21 @@ window.CHAPTER_DETAILS = {
         "add": [
           "Aktiviti pelawat harus dirancang supaya tidak mengganggu operasi pertanian, kebersihan dan pengurusan tapak."
         ]
-      }
+      },
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {}
     ]
   },
   "9": {
@@ -635,7 +770,8 @@ window.CHAPTER_DETAILS = {
         "credit": "PPPNS (2025)",
         "page": "9-3",
         "w": 1600,
-        "h": 1132
+        "h": 1132,
+        "stateMap": true
       },
       {
         "src": "assets/pdf/bab-09-penginapan.webp",
@@ -693,7 +829,22 @@ window.CHAPTER_DETAILS = {
         "figs": [
           "skop"
         ]
-      }
+      },
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {}
     ]
   },
   "10": {
@@ -738,37 +889,28 @@ window.CHAPTER_DETAILS = {
         ]
       },
       {
-        "add": [
-          "Struktur tadbir urus dibentuk pada tiga aras: pengurusan pembangunan peringkat negeri, pelaksanaan di peringkat tempatan dan pengawal selia pembangunan tanah serta aktiviti. Di peringkat negeri, jawatankuasa tetap pelancongan dan UPEN menyelaras dasar, program dan isu merentas agensi; Tourism Selangor menyokong pemasaran. PBT menjadi pihak utama dalam pelaksanaan serta kawalan di peringkat tempatan."
-        ],
         "figs": [
           "tadbir-urus"
         ]
       },
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
       {
-        "items": [
-          "Struktur pengurusan (10.2) — menyelaras peranan negeri, PBT, agensi teknikal dan pengawal selia; turut merangkumi program pemutihan.",
-          "Smart Partnership (10.3) — menggabungkan peranan kerajaan, operator, komuniti, NGO, akademik dan penyedia teknologi. Contoh dalam dokumen: Pelan Tindakan Pelancongan Shah Alam dan Royal Klang Town Heritage Wall.",
-          "Pendigitalan (10.4) — pembangunan destinasi pintar, aplikasi navigasi, peta digital, QR, AR/VR dan data raya bersepadu."
-        ],
         "figs": [
           "teknologi"
         ]
       },
       {
-        "add": [
-          "Tiga peringkat pengurusan membantu menyelesaikan isu secara kolektif, manakala kerjasama strategik membolehkan sumber dan kepakaran dikongsi. Pendigitalan boleh membantu keputusan lebih berasaskan data dan penyelarasan tindakan lapangan, tetapi tidak menggantikan proses kelulusan rasmi."
-        ]
-      },
-      {
-        "add": [
-          "Skop termasuk peranan organisasi, aliran kerja permohonan dan pemantauan, serta kerjasama dengan pihak swasta dan komuniti. Cadangan pemutihan bukan kelulusan automatik dan memerlukan rujukan agensi. Sistem pintar dicadangkan untuk maklumat produk, zon, kapasiti, status perkhidmatan dan maklum balas pelawat.",
-          "Dokumen mencadangkan GIS dan dashboard negeri/daerah sebagai medium perancangan serta pemantauan, dengan saluran dua hala kepada komuniti dan pelawat untuk aduan, cadangan dan penilaian kepuasan. Cadangan digital ini ialah hala tuju PPPNS, bukan pengesahan bahawa semua sistem telah dilaksanakan."
-        ],
         "figs": [
           "dashboard"
         ]
-      }
+      },
+      {}
     ]
   },
   "11": {

@@ -154,3 +154,16 @@ header .mobile-menu{display:none}
 #imageClose{position:absolute;top:12px;right:12px;border:1px solid #fff;background:#183e32;color:white;width:36px;height:36px;border-radius:50%;font-size:23px;line-height:1;z-index:3}
 @media(max-width:900px){.chapter-reading{grid-template-columns:190px minmax(0,1fr);gap:16px}.chapter-toc{padding:14px 8px}.chapter-toc a{font-size:11px}.chapter-hero-grid{gap:4%}.chapter-hero h1{font-size:clamp(32px,5vw,48px)}.chapter-photo button{height:320px}}
 @media(max-width:650px){.chapter-hero{padding:22px 0 30px}.breadcrumb{margin-bottom:18px}.chapter-hero-grid{grid-template-columns:1fr;gap:20px}.chapter-hero h1{font-size:clamp(34px,8vw,45px);margin:10px 0 12px;text-wrap:initial}.chapter-hero p{font-size:14px}.hero-meta{margin:15px 0 0}.chapter-photo button{height:255px}.chapter-reading{grid-template-columns:1fr;gap:17px;padding-top:22px}.chapter-toc{position:static;max-height:none;padding:14px}.chapter-toc nav{grid-template-columns:1fr}.chapter-toc a{font-size:13px;padding:8px 9px}.detail-topic{padding:19px 15px}.topic-heading{gap:9px;margin-bottom:15px}.topic-heading h2{font-size:27px}.topic-index{padding:5px 7px;font-size:10px;min-width:36px}.detail-topic>p{font-size:14px}.detail-items li{font-size:13px}.detail-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.topic-figure img{max-height:340px}.chapter-nav-bottom a{padding:12px 10px;font-size:12px}.chapter-nav-bottom{gap:8px}.chapter-photo .scene-stat{max-width:65%}}
+
+
+/* Complete official chapter hierarchy and original statewide PDF maps */
+.chapter-page .chapter-toc a.toc-main{font-weight:800}
+.chapter-page .chapter-toc a.toc-sub{padding-left:15px;font-weight:550}
+.chapter-page .chapter-toc a span:first-child{white-space:nowrap}
+.chapter-page .chapter-toc a.map-toc{border:1px solid #d4e1d4;background:#f1f6ef;margin-top:6px}
+.chapter-page .detail-topic.subtopic{border-left:3px solid color-mix(in srgb,var(--accent) 40%,white)}
+.chapter-page .topic-visuals:has(.state-map){grid-template-columns:minmax(0,1fr)}
+.chapter-page .topic-figure.state-map{max-width:100%;scroll-margin-top:calc(var(--nav-height) + 24px)}
+.chapter-page .topic-figure.state-map button{display:flex;justify-content:center;background:#f7f8f5}
+.chapter-page .topic-figure.state-map img{display:block;width:100%;height:auto;max-height:850px;object-fit:contain}
+@media(max-width:680px){.chapter-page .topic-figure.state-map img{max-height:none}}
