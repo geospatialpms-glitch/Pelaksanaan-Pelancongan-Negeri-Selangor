@@ -257,9 +257,6 @@ window.CHAPTER_DETAILS = {
       {},
       {},
       {
-        "figs": [
-          "zon"
-        ],
         "clusterSections": [
           {
             "letter": "A",
