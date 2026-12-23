@@ -39,6 +39,51 @@
 @media(prefers-reduced-motion:reduce){#topik-3-1 .nature-category,#topik-3-1 .nature-photo-grid .topic-figure{transition:none}#topik-3-1 .nature-category:hover,#topik-3-1 .nature-photo-grid .topic-figure:hover{transform:none}}
 </style>
 <link rel="stylesheet" href="assets/bab03-subtopics.css?v=20261223-mindmap">
+<style id="bab3-guide-style">
+/* Bab 3: Prinsip Panduan, pengelasan KSAS dan kategori perkhemahan sahaja. */
+.b3g-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:18px 0}
+.b3g-panel{border:1px solid #dce6ed;border-radius:16px;background:linear-gradient(150deg,#fff,#f5f9fc);padding:18px;margin:20px 0;box-shadow:0 4px 15px #123d600a}
+.b3g-panel h3{font:800 16px/1.45 system-ui,sans-serif;color:#103451;margin:0 0 16px}
+.b3g-card{min-width:0;display:flex;flex-direction:column;gap:10px;padding:17px;border:1px solid var(--b3edge);border-top:4px solid var(--b3tone);border-radius:13px;color:#193b53;background:linear-gradient(145deg,#fff,var(--b3pale));box-shadow:0 3px 9px #123d600a}
+.b3g-card:hover,.b3g-zone:hover,.b3g-zone[aria-pressed=true]{border-color:var(--b3tone);box-shadow:0 0 0 2px color-mix(in srgb,var(--b3tone) 17%,transparent),0 7px 18px color-mix(in srgb,var(--b3tone) 16%,transparent);transform:translateY(-2px)}
+.b3g-card h4{font:800 15px/1.4 system-ui,sans-serif;color:var(--b3tone);margin:0}
+.b3g-card p,.b3g-zone p{font:500 13px/1.65 system-ui,sans-serif;text-align:left;margin:0;color:#24465c}
+.b3g-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:11px;color:white;background:var(--b3tone);font:800 16px/1 system-ui,sans-serif}
+.b3g-eco{--b3tone:#276642;--b3pale:#eaf5e9;--b3edge:#bcdbc3}
+.b3g-community{--b3tone:#885d18;--b3pale:#fff4de;--b3edge:#e8d1a2}
+.b3g-low{--b3tone:#20668a;--b3pale:#e7f4fb;--b3edge:#b5d7ea}
+.b3g-zone{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:9px;padding:12px 9px;border:1px solid var(--b3edge);border-radius:12px;background:var(--b3pale);color:var(--b3tone);font:800 13px/1.35 system-ui,sans-serif;cursor:pointer}
+.b3g-zone:focus-visible{outline:3px solid #e4bb38;outline-offset:3px}
+.b3g-zone[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--b3tone);transform:none}
+.b3g-zone .b3g-zone-label{font:800 15px/1.25 system-ui,sans-serif}
+.b3g-zone small{color:#39576c;line-height:1.5;font-size:11px;font-weight:600}
+.b3g-zone .b3g-icon{width:34px;height:34px;font-size:14px}
+.b3g-zone-strip{display:grid;grid-template-columns:1fr 1fr 1.12fr 1fr 1fr;gap:5px;margin:15px 0}
+.b3g-zone-strip .b3g-zone{padding:12px 5px;min-height:108px}
+.b3g-zone-strip .b3g-zone-label{font-size:12px}
+.b3g-zone-detail{border-left:4px solid var(--b3tone);border-radius:10px;background:var(--b3pale);padding:14px 16px;min-height:95px;margin:13px 0}
+.b3g-zone-detail h4{font:800 15px/1.4 system-ui,sans-serif;color:var(--b3tone);margin:0 0 7px}
+.b3g-zone-detail p{font-size:14px;line-height:1.6;margin:0;text-align:left}
+.b3g-source{font-size:11px!important;color:#61798a!important;line-height:1.5!important;text-align:left!important;margin:12px 0 0!important}
+.b3g-table-frame{border:1px solid #d9e4eb;border-radius:12px;overflow:auto;margin:12px 0;background:#fff}
+.b3g-table{border-collapse:collapse;width:100%;min-width:505px;color:#193b53;font-size:13px;line-height:1.55;text-align:left}
+.b3g-table caption{text-align:left;padding:12px 13px;font-weight:800;color:#103451;background:#f4f8fb}
+.b3g-table thead th{background:#153e60;color:#fff;font-weight:750}
+.b3g-table th,.b3g-table td{padding:12px 11px;vertical-align:top;border-bottom:1px solid #dce5ec;text-align:left}
+.b3g-table tbody th{color:#1a4a68;font-weight:750}
+.b3g-table tbody tr:nth-child(even){background:#f6f9fc}
+.b3g-table tbody tr:hover{background:#e9f2f7;box-shadow:inset 4px 0 #3c829d}
+.b3g-table tbody tr:last-child>*{border-bottom:0}
+.b3g-alloc{display:flex;overflow:hidden;border-radius:12px;min-height:48px;margin:15px 0 9px;box-shadow:0 4px 12px #163d6015}
+.b3g-alloc span{display:flex;justify-content:center;align-items:center;color:#fff;font:800 13px/1.1 system-ui,sans-serif;min-width:0}
+.b3g-site-size{font:800 21px/1.3 system-ui,sans-serif;color:var(--b3tone)}
+.b3g-legend{display:flex;flex-wrap:wrap;gap:8px 17px;margin:0 0 15px;color:#34566c;font-size:11px;line-height:1.45}
+.b3g-legend span{display:flex;align-items:center;gap:6px}
+.b3g-legend i{display:inline-block;width:10px;height:10px;background:var(--b3tone);border-radius:3px}
+@media(max-width:760px){.b3g-grid{grid-template-columns:1fr;gap:10px}.b3g-panel{padding:13px}.b3g-zone-strip{gap:3px}.b3g-zone-strip .b3g-zone{min-height:85px;padding:8px 3px}.b3g-zone-strip .b3g-zone-label{font-size:10px;overflow-wrap:anywhere}.b3g-zone-strip small{font-size:9px}.b3g-zone-strip .b3g-icon{width:26px;height:26px;font-size:11px}.b3g-table th,.b3g-table td{padding:10px 9px}}
+@media(prefers-reduced-motion:no-preference){.b3g-card,.b3g-zone{transition:transform .2s ease,border-color .2s,box-shadow .2s}}
+@media(prefers-reduced-motion:reduce){.b3g-card:hover,.b3g-zone:hover{transform:none}}
+</style>
 </head>
 <body class="chapter-page" data-chapter="3">
 <a href="#bab-3" class="skip">Langkau ke kandungan bab</a>
@@ -52,5 +97,51 @@
 <script src="assets/interactive-visuals.js?v=20261222-livevisuals"></script>
 <script src="assets/bab03-map.js?v=20261223-clickdistricts"></script>
 <script src="assets/bab03-subtopics.js?v=20261223-mindmap"></script>
+<script id="bab3-guide-content">
+(function(){
+"use strict";
+if(document.body.dataset.chapter!=="3")return;
+const el=id=>document.getElementById(id);
+const escapeHtml=s=>String(s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const mount=(id,html)=>{const node=el(id),heading=node?.querySelector(".topic-heading");if(!node||!heading)return null;node.replaceChildren(heading);node.insertAdjacentHTML("beforeend",html);return node};
+const src=s=>'<p class="b3g-source">'+escapeHtml(s)+'</p>';
+const principles=[
+ ["b3g-eco","01","Kemampanan Ekologi Sebagai Asas","Aktiviti pelancongan perlu dirancang dan dilaksanakan dengan memberi keutamaan kepada pemeliharaan ekosistem, biodiversiti dan keseimbangan alam sekitar agar tidak menjejaskan fungsi semula jadi kawasan tersebut."],
+ ["b3g-community","02","Manfaat Kepada Komuniti Setempat","Penglibatan masyarakat tempatan dalam aktiviti pelancongan digalakkan bagi memastikan peluang ekonomi, peningkatan taraf hidup, serta pengukuhan identiti budaya dapat dicapai secara adil dan inklusif."],
+ ["b3g-low","03","Aktiviti Berimpak Rendah","Semua bentuk pembangunan dan aktiviti pelancongan mesti dilaksanakan dengan kaedah yang meminimumkan gangguan terhadap alam sekitar, mengelakkan pencemaran, dan tidak mewujudkan risiko keselamatan kepada pelawat mahupun komuniti."]
+];
+mount("topik-3-1-5",'<p>Pelaksanaan aktiviti pelancongan yang berdaya tahan memerlukan panduan yang jelas. Justeru itu, <strong>tiga (3) prinsip utama</strong> telah ditetapkan sebagai asas dalam merancang dan melaksanakan pembangunan pelancongan alam semula jadi iaitu:</p><div class="b3g-panel"><h3>Rajah 3.12: Prinsip Pemakaian Panduan Pelaksanaan Pelancongan Alam Semula Jadi</h3><div class="b3g-grid">'+principles.map(([c,n,t,b])=>'<article class="b3g-card '+c+'"><span class="b3g-icon">'+n+'</span><h4>'+escapeHtml(t)+'</h4><p>'+escapeHtml(b)+'</p></article>').join("")+'</div>'+src("Sumber: PPPNS (2025).")+'</div><p>Pendekatan ini adalah untuk memastikan keseimbangan antara pemuliharaan dan pembangunan, serta menjamin keselamatan pengunjung dan kemampanan kawasan pelancongan dalam jangka panjang.</p><p class="source-line">Rujukan PPPNS · Muka surat 3-17</p>');
+const zones=[
+ {key:"teras",num:"1",name:"Zon Teras",en:"Core Zone",short:"Konservasi dengan jumlah pelawat sangat terhad",body:"Penyelidikan saintifik, pemantauan ekosistem, perlindungan habitat spesies terancam.",tone:"b3g-eco"},
+ {key:"penampan",num:"2",name:"Zon Penampan",en:"Buffer Zone",short:"Pelancongan eko terkawal",body:"Aktiviti pendidikan alam, latihan, lawatan berpandu, tapak perkhemahan, aktiviti komuniti yang berimpak rendah.",tone:"b3g-low"},
+ {key:"peralihan",num:"3",name:"Zon Peralihan",en:"Transition Zone",short:"Pembangunan komuniti dan produk pelancongan",body:"Aktiviti ekonomi komuniti, rekreasi terkawal, chalet penginapan, homestay, pelancongan agro.",tone:"b3g-community"}
+];
+const zoneButton=(z,compact=false)=>'<button type="button" class="b3g-zone '+z.tone+'" data-guide-zone="'+z.key+'" aria-pressed="false" aria-controls="b3gZoneDetail"><span class="b3g-icon">'+z.num+'</span><span class="b3g-zone-label">'+escapeHtml(z.name)+'</span><small>'+escapeHtml(compact?z.en:z.short)+'</small></button>';
+const zonePage=mount("topik-3-2-1",'<p>Kawasan sensitif alam sekitar (KSAS) iaitu kawasan hutan simpan, tanah tinggi, lembangan sungai, gua dan pulau seperti yang dikenal pasti di dalam Rancangan Struktur (RS) Negeri Selangor 2035 (Pengubahan) dan rancangan tempatan (RT) telah dikelaskan mengikut tahap perlindungan dengan had aktiviti yang berbeza mengikut zon. Pengelasan zon kawasan sensitif mengikut teori antarabangsa menekankan <strong>tiga (3) klasifikasi</strong> dari segi tahap perlindungan dan jenis aktiviti yang dibezakan seperti berikut:</p><div class="b3g-grid" role="group" aria-label="Tiga klasifikasi zon">'+zones.map(z=>zoneButton(z)).join("")+'</div><p>Teori pengelasan zon kawasan alam semula jadi yang dirujuk ialah <strong>UNESCO <em>Man and the Biosphere Programme</em> (MAB)</strong>. Program ini menetapkan bahawa setiap <em>Biosphere Reserve</em> mesti mempunyai kaedah penentuan zon rasmi yang terdiri daripada tiga (3) zon di atas.</p><div class="b3g-panel"><h3>Rajah 3.13: Pengelasan Zon dan Aktiviti Yang Dibenarkan Mengikut Zon Kawasan Alam Semula Jadi</h3><div class="b3g-zone-strip" role="group" aria-label="Rajah zon dari peralihan ke teras dan kembali ke peralihan">'+[2,1,0,1,2].map(i=>zoneButton(zones[i],true)).join("")+'</div><div id="b3gZoneDetail" class="b3g-zone-detail b3g-eco" aria-live="polite"></div>'+src("Sumber: Olahan daripada Biosphere Reserve – Zones and Their Importance – GeeksforGeeks (dalam PPPNS).")+'</div><p class="source-line">Rujukan PPPNS · Muka surat 3-18</p>');
+if(zonePage){
+ const buttons=[...zonePage.querySelectorAll("[data-guide-zone]")],detail=el("b3gZoneDetail");
+ function select(key){const z=zones.find(v=>v.key===key);if(!z)return;buttons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.guideZone===key)));detail.className="b3g-zone-detail "+z.tone;detail.innerHTML="<h4>"+escapeHtml(z.name)+" ("+escapeHtml(z.en)+")</h4><p>"+escapeHtml(z.body)+"</p>";}
+ buttons.forEach(b=>b.addEventListener("click",()=>select(b.dataset.guideZone)));select("teras");
+}
+const sites=[
+ ["Tapak Khemah Asas / Kecil","< 3,000 kaki²","Tapak komuniti/ individu kecil, kemudahan minimum, berhampiran sungai atau laluan denai.","b3g-eco"],
+ ["Tapak Khemah Standard","3,000 - 87,000 kaki² (± 0.07 - 2 ekar)","Tapak rekreasi komuniti atau koperasi dengan kemudahan asas seperti tandas, tempat rehat dan parkir.","b3g-low"],
+ ["Tapak Khemah Premium","> 2 ekar atau tapak dengan penginapan kekal","Tapak glamping/ eco-lodge/ nature resort dengan kemudahan lengkap.","b3g-community"]
+];
+const allocation=[
+ ["Zon khemah (penginapan)","± 60% (1,800 kaki²)","Ruang khemah, laluan dan tapak unggun api.","b3g-eco",60,"#276642"],
+ ["Zon kemudahan asas","± 25% (750 kaki²)","Tandas, surau, dapur, gazebo dan stor.","b3g-low",25,"#20668a"],
+ ["Zon landskap/ penampan hijau","± 15% (450 kaki²)","Pokok teduhan dan sempadan semula jadi.","b3g-community",15,"#885d18"]
+];
+const capacity=[
+ ["Keluasan minimum untuk satu khemah","12 kaki X 12 kaki (≈ 144 kaki²), termasuk ruang lantai, lalu lintas dan jarak keselamatan."],
+ ["Jarak antara khemah","Minimum 5 kaki untuk keselamatan dan privasi."],
+ ["Ruang utiliti bersama","25% - 35% keluasan tapak diperuntukkan untuk laluan, tandas, surau, kawasan unggun api, tempat makan dan lain-lain."],
+ ["Ruang simpanan/ penampan semula jadi","10% - 15% sebagai kawasan hijau atau kawasan sensitif tidak boleh dibangunkan."]
+];
+const table=(title,headers,rows)=>'<div class="b3g-table-frame" role="region" tabindex="0" aria-label="'+escapeHtml(title)+'"><table class="b3g-table"><caption>'+escapeHtml(title)+'</caption><thead><tr><th scope="col">Bil.</th>'+headers.map(h=>'<th scope="col">'+escapeHtml(h)+'</th>').join("")+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr><td>'+(i+1)+'</td><th scope="row">'+escapeHtml(r[0])+'</th>'+r.slice(1).map(v=>'<td>'+escapeHtml(v)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';
+mount("topik-3-2-3",'<p>Bagi tujuan perancangan, tapak perkhemahan di Negeri Selangor dikategorikan kepada <strong>tiga (3) jenis utama</strong> berdasarkan saiz kawasan, tahap kemudahan serta skala operasi (Jadual 3.5). Pengelasan ini penting bagi memastikan keperluan pematuhan yang ditetapkan adalah bersesuaian dan realistik mengikut kemampuan serta fungsi tapak.</p><div class="b3g-panel"><h3>Tiga jenis tapak perkhemahan</h3><div class="b3g-grid">'+sites.map(([t,size,b,c])=>'<article class="b3g-card '+c+'"><h4>'+escapeHtml(t)+'</h4><span class="b3g-site-size">'+escapeHtml(size)+'</span><p>'+escapeHtml(b)+'</p></article>').join("")+'</div>'+table("Jadual 3.5: Jenis-jenis Tapak Perkhemahan dan Ciri-cirinya",["Jenis Tapak","Anggaran Saiz Tapak","Ciri Umum"],sites.map(r=>r.slice(0,3)))+src('Sumber: Olahan daripada “Garis Panduan Perancangan Tapak Perkhemahan” (PLANMalaysia, 2023).')+'</div><p>Secara umumnya, pembahagian zon untuk pengiraan kapasiti di tapak adalah seperti di <strong>Jadual 3.6.</strong></p><div class="b3g-panel"><h3>Pembahagian zon bagi tapak 3,000 kaki²</h3><div class="b3g-alloc" role="img" aria-label="Zon khemah 60 peratus, kemudahan asas 25 peratus dan zon landskap 15 peratus">'+allocation.map(r=>'<span style="width:'+r[4]+'%;background:'+r[5]+'">'+r[4]+'%</span>').join("")+'</div><div class="b3g-legend">'+allocation.map(r=>'<span class="'+r[3]+'"><i aria-hidden="true"></i>'+escapeHtml(r[0])+'</span>').join("")+'</div>'+table("Jadual 3.6: Pembahagian Zon di Tapak Perkhemahan",["Zon","Cadangan Luas (daripada 3,000 kaki²)","Keterangan"],allocation.map(r=>r.slice(0,3)))+src("Sumber: PPPNS (2025).")+'</div><p>Prinsip asas penentuan kapasiti tapak perkhemahan mengambil kira anggaran keluasan minimum khemah, jarak khemah, ruang utiliti dan ruang penampan seperti di <strong>Jadual 3.7.</strong></p><div class="b3g-panel">'+table("Jadual 3.7: Penentuan Asas Kapasiti Tapak Perkhemahan",["Komponen","Standard / Rasional"],capacity)+src("Sumber: PPPNS (2025).")+'</div><p class="source-line">Rujukan PPPNS · Muka surat 3-23 hingga 3-24</p>');
+})();
+</script>
 </body></html>
 
