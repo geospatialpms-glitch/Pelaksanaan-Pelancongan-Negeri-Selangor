@@ -205,7 +205,7 @@ window.CHAPTERS = [
         "3.1.1",
         "Definisi",
         "3-12",
-        "Pelancongan alam semula jadi ialah aktiviti pelancongan yang berasaskan landskap, ekosistem dan sumber semula jadi, merangkumi pengalaman menikmati, meneroka, mempelajari serta menghargai alam dengan pengurusan impak yang sesuai."
+        "Pelancongan Alam Semula Jadi merujuk kepada semua jenis pelancongan di mana tarikan utamanya adalah unsur-unsur alam semula jadi dan pengalaman alam sekitar, termasuk flora, fauna, landskap, ekosistem dan warisan semula jadi, dalam keadaan yang tidak terlalu diubah dan mampan. Pelancongan jenis ini merangkumi aktiviti seperti pemerhatian hidupan liar, penghayatan hutan, pelancongan eko dan lawatan ke kawasan perlindungan alam, serta dijalankan dengan motivasi penghargaan terhadap alam serta budaya tempatan."
       ],
       [
         "3.1.2",

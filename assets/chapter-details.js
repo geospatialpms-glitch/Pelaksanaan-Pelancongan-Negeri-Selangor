@@ -566,11 +566,7 @@ window.CHAPTER_DETAILS = {
           "peta"
         ]
       },
-      {
-        "add": [
-          "Motivasi utama ialah menghargai alam dan budaya setempat melalui pemerhatian hidupan liar, lawatan kawasan perlindungan, interpretasi alam atau pengalaman hutan. Penggunaan sumber perlu mengambil kira daya tampung dan sensitiviti ekosistem; tidak semua pengalaman alam diklasifikasikan sebagai ekopelancongan."
-        ]
-      },
+      {},
       {
         "items": [
           "Ekopelancongan — pemerhatian burung, denai hutan dan interpretasi di Hutan Simpan Raja Musa atau Taman Alam Kuala Selangor.",
