@@ -10,13 +10,24 @@ const chapterUrl=n=>"bab-"+String(n).padStart(2,"0")+".html";
 const homeUrl="./index.html";
 const DETAIL=window.CHAPTER_DETAILS||{};
 const chaptersNav=C.map(c=>'<a href="'+chapterUrl(c.n)+'" data-nav="'+c.n+'">Bab '+c.n+' · '+esc(c.title)+'</a>').join("");
-$("#chapterNav").innerHTML='<a href="'+homeUrl+'" data-nav="0">Utama</a>'+chaptersNav;
+/* Gold navigation: native details dropdown, accessible keyboard and click dismissal. */
+const chapterMenu=$("#chapterMenu");
+if(chapterMenu){
+ const summary=chapterMenu.querySelector("summary");
+ chapterMenu.addEventListener("click",e=>{if(e.target.closest("a"))chapterMenu.open=false});
+ document.addEventListener("click",e=>{if(chapterMenu.open&&!chapterMenu.contains(e.target))chapterMenu.open=false});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&chapterMenu.open){e.preventDefault();chapterMenu.open=false;summary.focus()}});
+ chapterMenu.addEventListener("focusout",e=>{if(e.relatedTarget&&!chapterMenu.contains(e.relatedTarget))chapterMenu.open=false});
+}else if($("#chapterNav")&&$("#mobileLinks")&&$(".mobile-menu")){
+ $("#chapterNav").innerHTML='<a href="'+homeUrl+'" data-nav="0">Utama</a>'+chaptersNav;
 $("#mobileLinks").innerHTML='<a href="'+homeUrl+'">Utama</a><a href="'+homeUrl+'#bab-list">Senarai Bab</a><a href="'+chapterUrl(2)+'#peta">Terokai Peta</a>'+chaptersNav;
 $("#mobileLinks").addEventListener("click",()=>$(".mobile-menu").removeAttribute("open"));
 document.addEventListener("click",e=>{if(!e.target.closest(".mobile-menu"))$(".mobile-menu").removeAttribute("open")});
-if($("#cards"))$("#cards").innerHTML=C.map(c=>'<a class="chapter-card" href="'+chapterUrl(c.n)+'" style="--accent:'+c.color+';--position:'+pos(c.image)+'"><span class="number">BAB '+String(c.n).padStart(2,"0")+'</span><div class="content"><h3>'+esc(c.title)+'</h3><div class="meta"><span>'+(c.count!=null?(c.n===9?'17 program homestay MOTAC':c.count+' '+(c.n===6?'produk kesihatan':'produk')):'Muka surat '+esc(c.pages))+'</span><span class="arr" aria-hidden="true">→</span></div></div></a>').join("");
 const navActive=$('#chapterNav a[data-nav="'+currentChapter+'"]');
 if(navActive){navActive.classList.add("active");navActive.setAttribute("aria-current","page");const rail=$("#chapterNav");rail.scrollLeft=Math.max(0,navActive.offsetLeft-rail.offsetLeft-rail.clientWidth/2+navActive.offsetWidth/2);}
+
+}
+if($("#cards"))$("#cards").innerHTML=C.map(c=>'<a class="chapter-card" href="'+chapterUrl(c.n)+'" style="--accent:'+c.color+';--position:'+pos(c.image)+'"><span class="number">BAB '+String(c.n).padStart(2,"0")+'</span><div class="content"><h3>'+esc(c.title)+'</h3><div class="meta"><span>'+(c.count!=null?(c.n===9?'17 program homestay MOTAC':c.count+' '+(c.n===6?'produk kesihatan':'produk')):'Muka surat '+esc(c.pages))+'</span><span class="arr" aria-hidden="true">→</span></div></div></a>').join("");
 function makeDataPanel(){return '<section class="chapter2-map" id="peta" aria-labelledby="chapter2-map-title"><div id="bab-02-zon"></div><div id="chapter2-map-app"><h2 id="chapter2-map-title">Peta Interaktif Pelancongan Negeri Selangor</h2><p>Memuatkan data pelancongan Bab 2…</p></div></section>'}
 function topicId(t){return "topik-"+t[0].replaceAll(".","-")}
 function isPolicyPopup(c,t){return c.n===2&&["2.2.1","2.2.2","2.2.3"].includes(t[0])}
