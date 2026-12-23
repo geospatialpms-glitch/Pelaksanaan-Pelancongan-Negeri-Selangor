@@ -1230,58 +1230,5 @@ window.CHAPTER_DETAILS = {
       },
       {}
     ]
-  },
-  "11": {
-    "cover": {
-      "src": "assets/pdf/bab-11-foto.webp",
-      "caption": "Taman Tasik Shah Alam, Shah Alam",
-      "credit": "PPPNS (2025)",
-      "page": "Pembuka Bab 11",
-      "w": 900,
-      "h": 1300
-    },
-    "figures": [],
-    "topics": [
-      {
-        "add": [
-          "Selepas penyesuaian kategori untuk penyediaan panduan, produk bandar dan gaya hidup mewakili 31.65%, alam semula jadi 23.21% dan warisan serta budaya 16.03% daripada inventori 711 produk. Elemen pendidikan diterapkan merentas kategori. Prestasi 2024 menunjukkan keperluan mengekalkan tarikan sambil meningkatkan mutu pengurusan."
-        ],
-        "metrics": [
-          [
-            "7.72 juta",
-            "Kedatangan 2024"
-          ],
-          [
-            "711",
-            "Produk diselaraskan"
-          ],
-          [
-            "7",
-            "Kategori panduan"
-          ]
-        ]
-      },
-      {
-        "add": [
-          "Isu destinasi dan produk merangkumi percanggahan guna tanah, kekurangan kelulusan, ketidakpatuhan pengoperasian, pencemaran serta risiko keselamatan. Kekangan akses, utiliti, infrastruktur dan tenaga kerja terlatih menjejaskan kemudahan sokongan. Promosi yang tidak mencukupi pula mengehadkan capaian pasaran."
-        ],
-        "extraItems": [
-          "Destinasi dan produk: kesesuaian lokasi dan pengurusan yang bertanggungjawab.",
-          "Kemudahan sokongan: akses, utiliti, infrastruktur dan latihan.",
-          "Promosi: penyampaian maklumat dan pemasaran destinasi."
-        ]
-      },
-      {
-        "items": [
-          "PBT — rujukan untuk penetapan syarat pembangunan, permit, kawalan dan pemantauan.",
-          "Agensi teknikal — nasihat, syor dan pertimbangan teknikal.",
-          "Pengusaha — merancang, membangun dan menjalankan aktiviti mengikut panduan dan syarat yang berkaitan.",
-          "Komuniti — menyumbang kepada pengalaman, produk, perkhidmatan serta manfaat ekonomi tempatan."
-        ],
-        "add": [
-          "Keseluruhan PPPNS menjadi asas rujukan tindakan bersama. Perincian mekanisme dan kelulusan hendaklah dirujuk kepada jawatankuasa dan pihak berkuasa yang berkaitan."
-        ]
-      }
-    ]
   }
 };

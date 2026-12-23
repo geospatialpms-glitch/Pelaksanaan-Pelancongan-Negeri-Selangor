@@ -1343,35 +1343,6 @@ window.CHAPTERS = [
         "Sistem dua hala yang dicadangkan di bawah penyelarasan Tourism Selangor menerima aduan, cadangan dan penilaian pelawat serta komuniti. Maklum balas digunakan untuk mengenal pasti isu dan menyelaras tindakan penambahbaikan."
       ]
     ]
-  },
-  {
-    "n": 11,
-    "short": "Kesimpulan",
-    "title": "Kesimpulan",
-    "color": "#1a426a",
-    "image": 7,
-    "desc": "Merumuskan kekuatan sektor, isu pembangunan dan kepentingan kerjasama pelbagai pihak untuk menjadikan pelancongan Selangor lebih teratur, selamat dan mampan.",
-    "pages": "11-1 – 11-2",
-    "topics": [
-      [
-        "11.1",
-        "Rumusan prestasi dan produk",
-        "11-1",
-        "PPPNS merekodkan 7.72 juta kedatangan pelancong pada 2024 serta 711 produk selepas penyesuaian kategori kajian 2025."
-      ],
-      [
-        "11.2",
-        "Isu utama pelaksanaan",
-        "11-1 – 11-2",
-        "Tiga kelompok isu ialah kesesuaian destinasi dan pematuhan, kekurangan kemudahan sokongan dan promosi. Tindakan perlu mempertimbangkan impak kepada alam, pelawat dan komuniti."
-      ],
-      [
-        "11.3",
-        "Peranan pihak berkepentingan",
-        "11-2",
-        "PBT, agensi teknikal, pengusaha dan komuniti perlu menggunakan PPPNS sebagai rujukan bersama. Perincian pelaksanaan tertakluk kepada ketetapan pihak berkuasa berkaitan."
-      ]
-    ]
   }
 ];
 window.TOUR_DATA={
