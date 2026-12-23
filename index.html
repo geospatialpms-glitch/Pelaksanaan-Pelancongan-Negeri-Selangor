@@ -7,25 +7,47 @@
 <title>Panduan Pelaksanaan Pelancongan Negeri Selangor</title>
 <link rel="stylesheet" href="assets/story.css?v=20261222-navy"><script>(()=>{const h=location.hash;let n=h.match(/^#bab-(\d+)$/)?.[1]||h.match(/^#topik-(\d+)-/)?.[1];if(h==="#peta")n="2";if(n&&+n>10){location.replace("#bab-list");return;}if(n&&+n>=1&&+n<=10){location.replace("bab-"+String(+n).padStart(2,"0")+".html"+(h==="#peta"||h.startsWith("#topik-")?h:""));}})();</script>
 <link rel="preload" as="image" href="assets/pppns-poster.webp">
+<link rel="preload" href="assets/fonts/BebasNeue-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/fonts/Allison-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <style>
-/* Homepage hero: bold, widely tracked sans-serif display type. */
-.hero h1{
-  font-family:Inter,system-ui,"Segoe UI",Arial,sans-serif;
-  font-size:clamp(42px,5vw,76px);
-  font-weight:850;
-  text-transform:uppercase;
-  letter-spacing:.055em;
-  line-height:1.13;
-  max-width:1120px;
-  text-wrap:wrap;
+/* Homepage typography: condensed capitals and a handwritten gold signature. */
+@font-face{
+  font-family:"Bebas Neue";src:url("assets/fonts/BebasNeue-Regular.ttf") format("truetype");
+  font-style:normal;font-weight:400;font-display:swap;
 }
-.hero h1 span,.hero h1 em{display:block}
-.hero h1 em{font-style:normal;font-weight:inherit}
-@media(max-width:900px){
-  .hero h1{font-size:clamp(34px,5.4vw,54px);letter-spacing:.04em}
+@font-face{
+  font-family:"Allison";src:url("assets/fonts/Allison-Regular.ttf") format("truetype");
+  font-style:normal;font-weight:400;font-display:swap;
+}
+.hero h1{
+  font-family:"Bebas Neue",Impact,"Arial Narrow",sans-serif;
+  font-size:clamp(47px,5.7vw,91px);
+  font-weight:400;
+  text-transform:uppercase;
+  letter-spacing:.115em;
+  line-height:.94;
+  max-width:none;
+  text-wrap:nowrap;
+  color:#fff;
+}
+.hero h1 .hero-title-line{display:block;white-space:nowrap}
+.hero h1 .hero-title-signature{
+  display:block;
+  font-family:"Allison","Segoe Script","Brush Script MT",cursive;
+  font-style:normal;
+  font-weight:400;
+  font-size:1.92em;
+  line-height:.88;
+  letter-spacing:.012em;
+  text-transform:none;
+  white-space:nowrap;
+  color:#ffdb27;
+  margin-top:-.025em;
+  text-shadow:0 2px 20px #0d315260;
 }
 @media(max-width:600px){
-  .hero h1{font-size:clamp(25px,6.8vw,40px);letter-spacing:.035em;line-height:1.18}
+  .hero h1{font-size:clamp(25px,8.1vw,47px);letter-spacing:.105em;line-height:.98}
+  .hero h1 .hero-title-signature{font-size:1.85em}
 }
 
 /* Actual PPPNS opening montage: local, muted and optimized for the hero. */
@@ -52,7 +74,7 @@
 <a href="#bab-list" class="skip">Langkau ke kandungan</a>
 <header><div class="wrap nav"><nav class="head-links" aria-label="Navigasi utama"><a href="./index.html">Utama</a><a href="./index.html#bab-list">Terokai Bab</a><a class="map-button" href="bab-02.html#peta">Terokai Peta <span class="nav-arrow" aria-hidden="true">↗</span></a><details class="mobile-menu"><summary aria-label="Buka menu bab"><span aria-hidden="true">☰</span></summary><div class="dropdown" id="mobileLinks"></div></details></nav></div><div class="chapterbar"><nav class="wrap ch-scroll" id="chapterNav" aria-label="Navigasi mengikut bab"></nav><div class="progress" id="progress"></div></div></header>
 <main id="utama">
-<section class="hero" aria-labelledby="main-title"><video class="hero-video" id="pppnsHeroVideo" autoplay muted loop playsinline preload="auto" poster="assets/pppns-poster.webp" aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback><source src="assets/pppns-hero-hd.mp4" type="video/mp4"></video><div class="wrap hero-content"><div class="eyebrow">StoryMap · Panduan Negeri Selangor</div><h1 id="main-title"><span>Panduan Pelaksanaan</span> <em>Pelancongan</em> <span>Negeri Selangor</span></h1><p>Kenali potensi destinasi, langkah perancangan dan panduan pengurusan menuju pelancongan Selangor yang lebih teratur, selamat dan mampan.</p></div><a class="scrollcue" href="#ringkasan"><span>↓</span> Skrol untuk terokai</a></section>
+<section class="hero" aria-labelledby="main-title"><video class="hero-video" id="pppnsHeroVideo" autoplay muted loop playsinline preload="auto" poster="assets/pppns-poster.webp" aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback><source src="assets/pppns-hero-hd.mp4" type="video/mp4"></video><div class="wrap hero-content"><h1 id="main-title"><span class="hero-title-line">Panduan Pelaksanaan</span> <span class="hero-title-line">Pelancongan</span> <span class="hero-title-signature">Negeri Selangor</span></h1><p>Kenali potensi destinasi, langkah perancangan dan panduan pengurusan menuju pelancongan Selangor yang lebih teratur, selamat dan mampan.</p></div><a class="scrollcue" href="#ringkasan"><span>↓</span> Skrol untuk terokai</a></section>
 <div class="wrap">
 <section class="stats" id="ringkasan" aria-label="Statistik utama"><div class="stat"><strong data-count="711">711</strong><span>Produk Pelancongan</span><small>Inventori diselaraskan, Ogos 2025</small></div><div class="stat"><strong data-count="7">7</strong><span>Kategori Pelancongan</span><small>Negeri Selangor</small></div><div class="stat"><strong data-count="12">12</strong><span>Pihak Berkuasa Tempatan</span><small>Negeri Selangor</small></div><div class="stat"><strong data-count="9">9</strong><span>Daerah</span><small>Negeri Selangor</small></div></section>
 <section class="intro"><div><span class="eyebrow">Mengenai PPPNS</span><h2>Memacu pelancongan yang <em>berdaya tahan.</em></h2><p>Panduan ini menyatukan perancangan guna tanah, pengurusan destinasi, pemuliharaan sumber dan penyertaan komuniti. Terokai sepuluh bab untuk memahami konteks sektor, tujuh kategori panduan dan mekanisme pelaksanaan.</p></div><aside class="intro-side"><h3>Perjalanan PPPNS</h3><div class="timeline"><div><strong>27 Oktober 2025</strong><span>Kelulusan Mesyuarat Jawatankuasa Perancang Negeri Selangor Bil. 5/2025</span></div><div><strong>8 November 2025</strong><span>Pelancaran oleh Menteri Besar Selangor</span></div><div><strong>10 bab · 7 kategori</strong><span>Ringkasan interaktif berpandukan dokumen yang dibekalkan.</span></div></div></aside></section>
