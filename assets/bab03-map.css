@@ -55,3 +55,15 @@
 #m3PbtInventory{margin:12px!important}
 @media(max-width:720px){.m3-head{padding:17px 14px}.m3-workspace{padding:12px}.m3-stats{gap:6px}.m3-stat{padding:8px}.m3-stat strong{font-size:21px}.m3-layout{grid-template-columns:1fr}.m3-toolbar{grid-template-columns:1fr 1fr}.m3-reset{grid-column:1/-1}.m3-mapbox svg{height:440px}.m3-list{max-height:265px}.m3-footer{flex-direction:column}.m3-tabs{padding:9px 12px 0}}
 @media(prefers-reduced-motion:no-preference){.m3-list button,.m3-tools button,.m3-reset{transition:background .18s,box-shadow .18s}.m3-point circle.m3-ring{transition:stroke .15s}}
+
+/* Clickable district overlays are projected onto the original map (reference only). */
+.m3-district-hit{fill:transparent;stroke:transparent;stroke-width:.8;vector-effect:non-scaling-stroke;cursor:pointer;pointer-events:fill;outline:none}
+.m3-district-hit:hover,.m3-district-hit:focus-visible{fill:#f7d44722;stroke:#f8d34f;stroke-width:2;filter:drop-shadow(0 0 3px #164e7080)}
+.m3-district-hit.is-selected{fill:#ffd54812;stroke:#124d74;stroke-width:2}
+.m3-point.is-muted .m3-ring{opacity:.25}
+.m3-point.is-muted:hover .m3-ring,.m3-point.is-muted:focus .m3-ring,.m3-point.is-selected .m3-ring{opacity:1}
+.m3-point .m3-ring{stroke:#fff;stroke-width:1}
+.m3-point.m3-label-point .m3-ring{stroke:#146285;stroke-dasharray:2 2;stroke-width:1.5}
+.m3-point:hover .m3-ring,.m3-point:focus-visible .m3-ring,.m3-point.is-selected .m3-ring{stroke:#ffcd35;stroke-width:3;filter:drop-shadow(0 0 4px #123d60)}
+.m3-mapbox svg.m3-dragging .m3-district-hit,.m3-mapbox svg.m3-dragging .m3-point{cursor:grabbing}
+.m3-maplabel{max-width:calc(100% - 20px);font-weight:650}
