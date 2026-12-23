@@ -7,6 +7,63 @@
 <title>Bab 10 · Mekanisme Pengurusan dan Pelaksanaan | PPPNS</title>
 <link rel="stylesheet" href="assets/story.css?v=20261222-navy">
 <link rel="stylesheet" href="assets/interactive-visuals.css?v=20261222-livevisuals">
+<style id="bab10-style">
+#bab-10 .b10-panel{padding:20px;margin:20px 0;border:1px solid #d9e3eb;border-radius:17px;background:linear-gradient(150deg,#fff,#f5f9fc);box-shadow:0 5px 18px #123d600b}
+#bab-10 .b10-panel h3{color:#153d5d;font:800 17px/1.45 system-ui;margin:0 0 15px}
+#bab-10 .b10-gov-grid{display:grid;grid-template-columns:minmax(135px, .85fr) minmax(0,2fr);gap:20px;align-items:center;position:relative}
+#bab-10 .b10-gov-core{background:linear-gradient(135deg,#0d3152,#286088);color:#fff;border:1px solid #5b8cae;border-radius:50%;aspect-ratio:1;max-width:190px;width:100%;display:flex;align-items:center;justify-content:center;text-align:center;font:800 17px/1.4 system-ui;box-shadow:0 8px 22px #0d31522c;padding:22px;justify-self:center}
+#bab-10 .b10-gov-branches{display:grid;gap:12px;position:relative}
+#bab-10 .b10-gov-branches:before{content:"";position:absolute;left:-11px;top:15%;bottom:15%;border-left:2px solid #b0c7d9}
+#bab-10 .b10-gov-card{position:relative;border:1px solid var(--edge);border-left:4px solid var(--tone);border-radius:13px;background:linear-gradient(135deg,#fff,var(--pale));padding:17px;display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:13px;transition:transform .18s,box-shadow .18s;color:#143c57}
+#bab-10 .b10-gov-card:before{content:"";position:absolute;left:-15px;top:50%;width:11px;border-top:2px solid #b0c7d9}
+#bab-10 .b10-gov-card:hover{transform:translateY(-2px);box-shadow:0 6px 18px #123d601a}
+#bab-10 .b10-gov-card .b10-num{display:grid;place-items:center;background:var(--tone);color:#fff;width:42px;height:42px;border-radius:50%;font:800 17px/1 system-ui}
+#bab-10 .b10-gov-card h4{margin:0;color:var(--tone);font:800 15px/1.48 system-ui}
+#bab-10 .b10-gov-card a{display:inline-block;margin-top:7px;color:var(--tone);font:750 12px/1.4 system-ui}
+#bab-10 .b10-tone-0{--tone:#176491;--pale:#e6f3fb;--edge:#c1dbec}
+#bab-10 .b10-tone-1{--tone:#087d89;--pale:#e4f7f8;--edge:#b8dfe3}
+#bab-10 .b10-tone-2{--tone:#c2404c;--pale:#fef0f1;--edge:#edc2c8}
+#bab-10 .b10-source{font:500 11px/1.6 system-ui;color:#61768a;margin:13px 0 0}
+#bab-10 .b10-note{padding:12px 14px;background:#fff6e6;border:1px solid #e9d2a4;border-radius:10px;font:500 12px/1.6 system-ui;color:#77561f;margin:13px 0}
+#bab-10 .b10-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:18px 0}
+#bab-10 .b10-tab{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;padding:14px 10px;min-height:92px;min-width:0;border:1px solid #c9dbe8;border-top:3px solid #286088;border-radius:12px;background:linear-gradient(135deg,#fff,#eaf2f8);color:#123d60;font:750 13px/1.35 system-ui;text-align:left;cursor:pointer;transition:background .18s,transform .18s,box-shadow .18s}
+#bab-10 .b10-tab[data-pbt="MPHS"]{border-top-color:#168259;background:linear-gradient(135deg,#fff,#e9f6ec)}
+#bab-10 .b10-tab small{font:850 11px/1.3 system-ui;color:#58758c}
+#bab-10 .b10-tab:hover,#bab-10 .b10-tab[aria-selected=true]{transform:translateY(-2px);box-shadow:0 0 0 2px #bdd7e5,0 6px 15px #123d6014;border-color:#286088}
+#bab-10 .b10-tab[data-pbt="MPHS"][aria-selected=true]{box-shadow:0 0 0 2px #a9d8b9;border-color:#168259}
+#bab-10 .b10-tab[aria-selected=true]{background:#e0edf7}
+#bab-10 .b10-tab[data-pbt="MPHS"][aria-selected=true]{background:#dff2e4}
+#bab-10 .b10-license-head{display:flex;justify-content:space-between;gap:15px;align-items:flex-start;margin-bottom:15px}
+#bab-10 .b10-license-head h3{margin:4px 0 7px}
+#bab-10 .b10-pbt{font:750 11px/1.3 system-ui;color:#527489}
+#bab-10 .b10-period{padding:10px 12px;min-width:102px;flex-shrink:0;background:#e3f0f9;border:1px solid #bdd5e7;border-radius:12px;color:#175984;text-align:center}
+#bab-10 .b10-period strong{display:block;font:850 26px/1 system-ui}
+#bab-10 .b10-period span{font:650 11px/1.4 system-ui}
+#bab-10 .b10-flow{list-style:none;margin:12px 0;padding:0;display:grid;gap:20px}
+#bab-10 .b10-flow li{position:relative;display:grid;grid-template-columns:42px minmax(0,1fr);gap:13px;align-items:center;border:1px solid var(--edge);border-left:4px solid var(--tone);background:linear-gradient(135deg,#fff,var(--pale));border-radius:12px;padding:14px;color:#183f5a}
+#bab-10 .b10-flow li:not(:last-child):after{content:"↓";position:absolute;left:22px;bottom:-22px;color:#6c8ca7;font-size:16px}
+#bab-10 .b10-flow li:nth-child(1){--tone:#b98121;--pale:#fff4dc;--edge:#e7d0a2}
+#bab-10 .b10-flow li:nth-child(2){--tone:#148656;--pale:#e4f7ec;--edge:#bbe2ca}
+#bab-10 .b10-flow li:nth-child(3){--tone:#1876aa;--pale:#e4f4fc;--edge:#b7dced}
+#bab-10 .b10-flow .b10-num{display:grid;place-items:center;width:40px;height:40px;color:#fff;background:var(--tone);border-radius:50%;font:800 15px/1 system-ui}
+#bab-10 .b10-flow p{margin:0;font:500 14px/1.6 system-ui;color:#183f5a;text-align:left}
+#bab-10 .b10-check-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0 10px}
+#bab-10 .b10-check-head h4{font:800 14px/1.35 system-ui;color:#174b5d;margin:0}
+#bab-10 .b10-check-head button{border:1px solid #bad2de;color:#1c5b77;background:white;border-radius:8px;padding:7px 10px;font:700 11px/1.3 system-ui;cursor:pointer}
+#bab-10 .b10-progress{height:8px;background:#e1ecef;border-radius:99px;overflow:hidden;margin:0 0 12px}
+#bab-10 .b10-progress>i{height:100%;display:block;background:#2c9866;border-radius:99px;transition:width .2s}
+#bab-10 .b10-check-list{list-style:none;display:grid;gap:8px;padding:0;margin:0}
+#bab-10 .b10-check-row{display:grid;grid-template-columns:22px 29px minmax(0,1fr) auto;gap:10px;align-items:center;background:#fff;border:1px solid #d7e4e9;border-radius:11px;padding:12px;cursor:pointer;color:#234962;font:500 13px/1.5 system-ui}
+#bab-10 .b10-check-row:has(input:checked){border-color:#80c49a;background:#edf8f0}
+#bab-10 .b10-check-row input{width:19px;height:19px;accent-color:#278354}
+#bab-10 .b10-check-row .b10-ordinal{display:grid;place-items:center;background:#e9f0f5;color:#345b76;font:800 12px/1 system-ui;height:26px;border-radius:50%}
+#bab-10 .b10-copies{white-space:nowrap;font:750 11px/1.3 system-ui;color:#155d7e;border:1px solid #c4e0eb;background:#ebf6fa;border-radius:6px;padding:5px 7px}
+#bab-10 .b10-closing{margin:14px 0;padding:14px;border-radius:12px;background:#e8f5fc;border:1px solid #bfdfef;color:#155f84;font:650 13px/1.6 system-ui}
+#bab-10 .b10-ref{margin:12px 0 0;color:#235b82;font:750 12px/1.4 system-ui}
+#bab-10 .b10-tab:focus-visible,#bab-10 .b10-check-row:focus-within,#bab-10 .b10-check-head button:focus-visible{outline:3px solid #d1a131;outline-offset:2px}
+@media(max-width:900px){#bab-10 .b10-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}#bab-10 .b10-gov-core{font-size:14px}}
+@media(max-width:560px){#bab-10 .b10-gov-grid{grid-template-columns:1fr;gap:12px}#bab-10 .b10-gov-core{border-radius:12px;aspect-ratio:auto;max-width:none;min-height:68px}#bab-10 .b10-gov-branches:before,#bab-10 .b10-gov-card:before{display:none}#bab-10 .b10-panel{padding:13px}#bab-10 .b10-license-head{flex-wrap:wrap}#bab-10 .b10-check-row{grid-template-columns:22px 26px minmax(0,1fr);gap:8px}#bab-10 .b10-copies{grid-column:3;justify-self:start}}
+</style>
 </head>
 <body class="chapter-page" data-chapter="10">
 <a href="#bab-10" class="skip">Langkau ke kandungan bab</a>
@@ -16,7 +73,53 @@
 <button class="backtop" id="backtop" aria-label="Kembali ke atas" hidden>↑</button>
 <dialog id="imageDialog" class="image-dialog" aria-label="Paparan visual PPPNS"><div class="dialog-inner"><button id="imageClose" type="button" aria-label="Tutup paparan gambar">×</button><img id="zoomImage" alt=""><p id="zoomCaption"></p></div></dialog>
 <noscript><div class="wrap" style="padding:20px">Sila aktifkan JavaScript untuk membaca kandungan bab.</div></noscript>
-<script src="assets/chapters.js?v=20261222-navy"></script><script src="assets/chapter-details.js?v=20261222-navy"></script><script src="assets/boundaries.js"></script><script src="assets/story.js?v=20261222-navy"></script>
+<script src="assets/chapters.js?v=20261222-navy"></script><script src="assets/chapter-details.js?v=20261222-navy"></script><script src="assets/boundaries.js"></script><script id="bab10-topic-selection">
+(function(){
+ if(document.body.dataset.chapter!=="10")return;
+ const c=window.CHAPTERS.find(x=>x.n===10),info=window.CHAPTER_DETAILS[10];
+ if(!c||!info)return;
+ const keep=new Set(["10.1","10.2","10.2.2","10.4.1"]);
+ const rows=c.topics.map((t,i)=>({t,i})).filter(({t})=>keep.has(t[0]));
+ const original=info.topics;
+ // Retain the original 10.4.1 topic and its existing technology illustration/interactive renderer.
+ c.topics=rows.map(({t})=>t);
+ info.topics=rows.map(({t,i})=>t[0]==="10.2"?{}:original[i]||{});
+})();
+</script>
+<script src="assets/story.js?v=20261222-navy"></script>
 <script src="assets/interactive-visuals.js?v=20261222-livevisuals"></script>
+<script id="bab10-content-data" type="application/json">{"intro":["Pembangunan pelancongan di Negeri Selangor memerlukan satu (1) mekanisme pengurusan dan pelaksanaan yang jelas, telus dan bersepadu bagi memastikan setiap inisiatif yang dilaksanakan menepati piawaian perancangan, undang-undang serta garis panduan yang ditetapkan. Seiring dengan kepelbagaian kategori pelancongan seperti pelancongan alam semula jadi, warisan budaya, agro dan lain-lain, proses permohonan serta kelulusan pembangunan yang sistematik amat penting bagi mengelakkan pertindihan, kelewatan serta risiko pembangunan yang tidak mampan.","Bab ini menerangkan kerangka mekanisme pengurusan, aliran kerja permohonan, serta syarat kelulusan yang boleh dijadikan rujukan utama kepada PBT, pihak pengusaha/operator dan agensi pelaksana. Mekanisme pengurusan dan pelaksanaan bukan sahaja memberi panduan kepada pelabur dan pengusaha untuk permohonan cadangan projek pelancongan, malah perlu dijadikan sebagai rujukan kepada Kerajaan Negeri untuk memastikan keseimbangan antara pertumbuhan ekonomi, kemampanan alam sekitar, pemeliharaan warisan, serta kesejahteraan komuniti setempat."],"governanceIntro":"Struktur tadbir urus pelancongan Negeri Selangor dirangka bagi memastikan pembangunan dan pengurusan setiap kategori pelancongan dapat dilaksanakan dengan lebih tersusun, berkesan dan mematuhi perundangan sedia ada. Tadbir urus yang kukuh menjadi asas kepada penyelarasan antara jabatan dan agensi teknikal di samping menjadi saluran komunikasi yang jelas antara Kerajaan Negeri, PBT, pengusaha/operator, komuniti setempat, serta pihak berkepentingan yang lain.","governance":[["Peringkat Negeri","Pengurusan dan Pelaksanaan Pembangunan Pelancongan Peringkat Negeri"],["Peringkat Tempatan","Pengurusan dan Pelaksanaan Pembangunan Pelancongan Peringkat Tempatan"],["Pengawal Selia","Pengawal Selia Pembangunan Tanah dan Aktiviti Pelancongan"]],"licenseIntro":"Di antara aktiviti pelancongan yang telah dikenal pasti, pengusaha/operator pelancongan perlu memohon lesen daripada PBT sebelum memulakan pengoperasiannya. Sebagai contoh, Majlis Perbandaran Selayang (MPS) telah mempraktikkan dua (2) jenis permohonan lesen aktiviti kritikal dan permohonan lesen tred. Majlis Perbandaran Hulu Selangor (MPHS) pula telah melaksanakan prosedur permohonan pelesenan bagi aktiviti pelancongan inap dusun dan tapak perkhemahan, serta pelancongan sukan lasak.","procedures":[{"pbt":"Majlis Perbandaran Selayang (MPS)","code":"MPS","short":"Aktiviti Kritikal","title":"Prosedur Permohonan Lesen Aktiviti Kritikal (Pusat Hiburan dan Hotel)","page":"10-5","steps":["Pemohon perlu mengemukakan cadangan awal bagi tujuan semakan kesesuaian lokasi.","Sekiranya lokasi yang dicadangkan diluluskan, pemohon dikehendaki mengemukakan Borang Komposit bagi permohonan Lesen Premis dan Lesen Iklan.","Tempoh pemprosesan permohonan lesen adalah 70 hari dari tarikh permohonan lengkap diterima."],"days":70},{"pbt":"Majlis Perbandaran Selayang (MPS)","code":"MPS","short":"Lesen Tred","title":"Prosedur Permohonan Lesen Tred (Perniagaan Am)","page":"10-5","steps":["Pemohon terus mengemukakan Borang Komposit bagi permohonan Lesen Premis dan Lesen Iklan.","Semua dokumen perlu dikemukakan berdasarkan senarai semak yang ditetapkan.","Permohonan akan diproses dalam tempoh 30 hari selepas permohonan lengkap diterima."],"days":30},{"pbt":"Majlis Perbandaran Hulu Selangor (MPHS)","code":"MPHS","short":"Inap Dusun dan Tapak Perkhemahan","title":"Prosedur Permohonan Lesen Inap Dusun dan Tapak Perkhemahan","page":"10-6","docs":[["Borang permohonan yang diisi dengan HURUF BESAR","4 salinan"],["Salinan Kad Pengenalan","1 salinan"],["Salinan Perakuan Pemerbadanan Syarikat / Pendaftaran Syarikat / Pendaftaran Perniagaan / Pendaftaran Perkongsian Liabiliti Terhad (Borang 24 dan Borang 49)","1 salinan"],["Pelan lokasi yang menunjukkan alamat premis (Google Maps / lukisan komputer)",""],["Gambar premis dari jarak jauh","4 salinan"],["Salinan Sijil Kelayakan Menduduki Bangunan (CF)","4 salinan"],["Salinan permohonan Kebenaran Merancang (KM)","1 salinan"],["Salinan geran hak milik tanah","1 salinan"],["Salinan resit cukai taksiran terkini (telah dibayar)","1 salinan"],["Salinan resit cukai tanah terkini (telah dibayar)","1 salinan"],["Salinan sijil kelulusan Dewan Bahasa dan Pustaka (untuk paparan iklan)","1 salinan"],["Salinan pelekat pembelian alat pemadam api","1 salinan"]]},{"pbt":"Majlis Perbandaran Hulu Selangor (MPHS)","code":"MPHS","short":"Sukan Lasak","title":"Prosedur Permohonan Lesen Sukan Lasak","page":"10-7","docs":[["Borang permohonan yang diisi dengan HURUF BESAR","4 salinan"],["Salinan Kad Pengenalan","1 salinan"],["Salinan Perakuan Pemerbadanan Syarikat / Pendaftaran Syarikat / Pendaftaran Perniagaan / Pendaftaran Perkongsian Liabiliti Terhad (Borang 24 dan Borang 49)","1 salinan"],["Pelan lokasi yang menunjukkan alamat premis (Google Maps / lukisan komputer)",""],["Salinan sijil kelulusan Dewan Bahasa dan Pustaka (untuk paparan iklan)",""]],"days":30,"closing":"Permohonan akan diproses dalam tempoh 30 hari selepas permohonan lengkap diterima."}]}</script>
+<script id="bab10-story-enhancements">
+(function(){
+"use strict";
+if(document.body.dataset.chapter!=="10")return;
+const A=JSON.parse(document.getElementById("bab10-content-data").textContent);
+const el=id=>document.getElementById(id);
+const h=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const p=x=>"<p>"+h(x)+"</p>";
+const source=x=>'<p class="source-line">Rujukan PPPNS · Muka surat '+h(x)+'</p>';
+const credit=x=>'<p class="b10-source">Sumber: '+h(x)+'</p>';
+const mount=(id,html)=>{const n=el(id),head=n?.querySelector(".topic-heading");if(!head)return null;n.replaceChildren(head);n.insertAdjacentHTML("beforeend",html);return n};
+mount("topik-10-1",A.intro.map(p).join("")+source("10-1"));
+mount("topik-10-2",p(A.governanceIntro)+'<div class="b10-panel"><h3>Rajah 10.1: Struktur Tadbir Urus Pelancongan Negeri Selangor</h3><div class="b10-gov-grid"><div class="b10-gov-core">Struktur Tadbir Urus Pelancongan</div><div class="b10-gov-branches">'+A.governance.map(([short,title],i)=>'<article class="b10-gov-card b10-tone-'+i+'"><span class="b10-num">'+String(i+1).padStart(2,"0")+'</span><div><h4>'+h(title)+'</h4>'+(i===1?'<a href="#topik-10-2-2">Lihat prosedur permohonan lesen ↓</a>':'')+'</div></article>').join("")+'</div></div>'+credit("PPPNS (2025).")+'<a class="b10-ref" href="assets/pdf/bab-10-tadbir-urus.webp" target="_blank" rel="noopener">Lihat rajah asal ↗</a></div>'+source("10-1"));
+const proc=mount("topik-10-2-2",p(A.licenseIntro)+'<div class="b10-note"><strong>Rujukan prosedur 2025:</strong> Empat prosedur ini merupakan contoh amalan MPS dan MPHS sebagaimana dirujuk dalam PPPNS. Keperluan sebenar serta tempoh pemprosesan tertakluk kepada semakan PBT berkenaan.</div><div class="b10-tabs" role="tablist" aria-label="Pilih prosedur permohonan lesen">'+A.procedures.map((v,i)=>'<button class="b10-tab" data-pbt="'+v.code+'" data-b10-proc="'+i+'" id="b10Tab'+i+'" role="tab" aria-selected="false" aria-controls="b10ProcPanel" tabindex="-1" type="button"><small>'+v.code+'</small>'+h(v.short)+'</button>').join("")+'</div><div id="b10ProcPanel" class="b10-panel" role="tabpanel" aria-labelledby="b10Tab0"></div>'+source("10-5 hingga 10-7"));
+if(proc){
+ const buttons=[...proc.querySelectorAll("[data-b10-proc]")],panel=el("b10ProcPanel");
+ const checked=A.procedures.map(v=>new Set());let active=0;
+ const fmt=i=>String(i+1).padStart(2,"0");
+ const sync=()=>{const v=A.procedures[active];if(!v.docs)return;const n=checked[active].size,total=v.docs.length;el("b10CheckCount").textContent=n+" / "+total+" item ditanda";el("b10CheckBar").style.width=n/total*100+"%";el("b10CheckProgress").setAttribute("aria-valuenow",String(n));};
+ function pick(i,focus=false){active=i;const v=A.procedures[i];buttons.forEach((b,j)=>{const yes=i===j;b.setAttribute("aria-selected",String(yes));b.tabIndex=yes?0:-1});panel.setAttribute("aria-labelledby","b10Tab"+i);
+ panel.innerHTML='<div class="b10-license-head"><div><div class="b10-pbt">'+h(v.pbt)+'</div><h3>'+h(v.title)+'</h3></div>'+(v.days?'<div class="b10-period"><strong>'+v.days+'</strong><span>hari selepas<br>permohonan lengkap</span></div>':'')+'</div>'+
+ (v.steps?'<ol class="b10-flow">'+v.steps.map((s,j)=>'<li><span class="b10-num" aria-hidden="true">'+fmt(j)+'</span>'+p(s)+'</li>').join("")+'</ol>':'')+
+ (v.docs?'<div class="b10-check-head"><h4 id="b10CheckCount" aria-live="polite"></h4><button type="button" id="b10ClearChecks">Set semula tanda</button></div><div class="b10-progress" id="b10CheckProgress" role="progressbar" aria-label="Dokumen ditanda" aria-valuemin="0" aria-valuemax="'+v.docs.length+'" aria-valuenow="0"><i id="b10CheckBar"></i></div><ul class="b10-check-list">'+v.docs.map(([doc,n],j)=>'<li><label class="b10-check-row"><input type="checkbox" data-b10-doc="'+j+'" '+(checked[i].has(j)?"checked":"")+'><span class="b10-ordinal" aria-hidden="true">'+fmt(j)+'</span><span>'+h(doc)+'</span>'+(n?'<span class="b10-copies">'+h(n)+'</span>':"")+'</label></li>').join("")+'</ul><p class="b10-source">Senarai semak interaktif untuk rujukan persediaan sahaja; tanda ini tidak dihantar kepada PBT.</p>':'')+
+ (v.closing?'<div class="b10-closing"><strong>06 · Tempoh pemprosesan</strong>'+p(v.closing)+'</div>':'')+
+ credit("Olahan daripada "+v.pbt+" (2025), PPPNS · Muka surat "+v.page);
+ if(v.docs){panel.querySelectorAll("[data-b10-doc]").forEach(b=>b.addEventListener("change",()=>{const j=+b.dataset.b10Doc;if(b.checked)checked[active].add(j);else checked[active].delete(j);sync()}));el("b10ClearChecks").addEventListener("click",()=>{checked[active].clear();panel.querySelectorAll("[data-b10-doc]").forEach(b=>b.checked=false);sync()});sync();}
+ if(focus)buttons[i].focus()
+ }
+ buttons.forEach((b,i)=>{b.addEventListener("click",()=>pick(i));b.addEventListener("keydown",e=>{let j=null;if(["ArrowRight","ArrowDown"].includes(e.key))j=(i+1)%4;if(["ArrowLeft","ArrowUp"].includes(e.key))j=(i+3)%4;if(e.key==="Home")j=0;if(e.key==="End")j=3;if(j!==null){e.preventDefault();pick(j,true)}})});pick(0)
+}
+// Do not overwrite or replace the existing 10.4.1 Smart Destination and Smart Attraction content.
+})();
+</script>
 </body></html>
-
