@@ -1,0 +1,13 @@
+/* Progressive scroll reveal. No structural, transform or visibility changes
+   to maps, sticky navigation or dialogs. Default (without JS): fully visible. */
+@media (prefers-reduced-motion: no-preference) {
+  html.scroll-motion-active [data-scroll-reveal="pending"] { opacity: .06; }
+  html.scroll-motion-active [data-scroll-reveal="pending"]:focus-within { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce), print {
+  html.scroll-motion-active [data-scroll-reveal] {
+    opacity: 1 !important;
+    translate: none !important;
+    animation: none !important;
+  }
+}

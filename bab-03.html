@@ -86,6 +86,7 @@
 @media(prefers-reduced-motion:no-preference){.b3g-card,.b3g-zone{transition:transform .2s ease,border-color .2s,box-shadow .2s}}
 @media(prefers-reduced-motion:reduce){.b3g-card:hover,.b3g-zone:hover{transform:none}}
 </style>
+<link rel="stylesheet" href="assets/scroll-motion.css?v=20261223-reveal">
 </head>
 <body class="chapter-page" data-chapter="3">
 <a href="#bab-3" class="skip">Langkau ke kandungan bab</a>
@@ -167,5 +168,6 @@ const table=(title,headers,rows)=>'<div class="b3g-table-frame" role="region" ta
 mount("topik-3-2-3",'<p>Bagi tujuan perancangan, tapak perkhemahan di Negeri Selangor dikategorikan kepada <strong>tiga (3) jenis utama</strong> berdasarkan saiz kawasan, tahap kemudahan serta skala operasi (Jadual 3.5). Pengelasan ini penting bagi memastikan keperluan pematuhan yang ditetapkan adalah bersesuaian dan realistik mengikut kemampuan serta fungsi tapak.</p><div class="b3g-panel"><h3>Tiga jenis tapak perkhemahan</h3><div class="b3g-grid">'+sites.map(([t,size,b,c])=>'<article class="b3g-card '+c+'"><h4>'+escapeHtml(t)+'</h4><span class="b3g-site-size">'+escapeHtml(size)+'</span><p>'+escapeHtml(b)+'</p></article>').join("")+'</div>'+table("Jadual 3.5: Jenis-jenis Tapak Perkhemahan dan Ciri-cirinya",["Jenis Tapak","Anggaran Saiz Tapak","Ciri Umum"],sites.map(r=>r.slice(0,3)))+src('Sumber: Olahan daripada “Garis Panduan Perancangan Tapak Perkhemahan” (PLANMalaysia, 2023).')+'</div><p>Secara umumnya, pembahagian zon untuk pengiraan kapasiti di tapak adalah seperti di <strong>Jadual 3.6.</strong></p><div class="b3g-panel"><h3>Pembahagian zon bagi tapak 3,000 kaki²</h3><div class="b3g-alloc" role="img" aria-label="Zon khemah 60 peratus, kemudahan asas 25 peratus dan zon landskap 15 peratus">'+allocation.map(r=>'<span style="width:'+r[4]+'%;background:'+r[5]+'">'+r[4]+'%</span>').join("")+'</div><div class="b3g-legend">'+allocation.map(r=>'<span class="'+r[3]+'"><i aria-hidden="true"></i>'+escapeHtml(r[0])+'</span>').join("")+'</div>'+table("Jadual 3.6: Pembahagian Zon di Tapak Perkhemahan",["Zon","Cadangan Luas (daripada 3,000 kaki²)","Keterangan"],allocation.map(r=>r.slice(0,3)))+src("Sumber: PPPNS (2025).")+'</div><p>Prinsip asas penentuan kapasiti tapak perkhemahan mengambil kira anggaran keluasan minimum khemah, jarak khemah, ruang utiliti dan ruang penampan seperti di <strong>Jadual 3.7.</strong></p><div class="b3g-panel">'+table("Jadual 3.7: Penentuan Asas Kapasiti Tapak Perkhemahan",["Komponen","Standard / Rasional"],capacity)+src("Sumber: PPPNS (2025).")+'</div><p class="source-line">Rujukan PPPNS · Muka surat 3-23 hingga 3-24</p>');
 })();
 </script>
+<script src="assets/scroll-motion.js?v=20261223-reveal" defer></script>
 </body></html>
 

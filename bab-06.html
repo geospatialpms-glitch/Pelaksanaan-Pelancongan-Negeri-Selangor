@@ -170,6 +170,7 @@
 }
 @media(prefers-reduced-motion:no-preference){#bab-6 .b6-stat,#bab-6 .b6-facility,#bab-6 .b6-bar,#bab-6 .b6-def-card,#bab-6 .b6-step,#bab-6 .b6-practice{transition:box-shadow .2s,border-color .2s,transform .2s}}
 </style>
+<link rel="stylesheet" href="assets/scroll-motion.css?v=20261223-reveal">
 </head>
 <body class="chapter-page" data-chapter="6">
 <a href="#bab-6" class="skip">Langkau ke kandungan bab</a>
@@ -227,4 +228,5 @@ mount("topik-6-1-4",'<div class="b6-grid">'+A.scope.map((body,i)=>'<article clas
 const proc=mount("topik-6-3-1",'<section class="b6-panel"><h3>Rajah 6.6: Proses Pemutihan Tapak Pelancongan Kesihatan (Kesejahteraan)</h3><div class="b6-process" aria-label="Enam peringkat proses pemutihan">'+A.process.map(([title,body,key],i)=>'<article class="b6-step '+tone(i)+'"><div class="b6-step-icon">'+icon(key)+'<span>'+String(i+1).padStart(2,"0")+'</span></div><div class="b6-step-text"><h4>'+h(title)+'</h4>'+p(body)+(i===3?'<div class="b6-statuses"><span>Layak dipertimbangkan</span><span>Perlu penambahbaikan</span><span>Tidak sesuai</span></div>':"")+'</div></article>').join("")+'</div>'+credit("PPPNS (2025).")+'</section>'+source("6-21"));
 })();
 </script>
+<script src="assets/scroll-motion.js?v=20261223-reveal" defer></script>
 </body></html>
