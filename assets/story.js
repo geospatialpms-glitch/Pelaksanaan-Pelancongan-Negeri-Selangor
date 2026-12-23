@@ -129,9 +129,9 @@ function natureIntroMarkup(t,detail,info){
  const id=topicId(t), figures=detail.figs.map(slug=>info.figures.find(f=>f.src.endsWith("-"+slug+".webp"))).filter(Boolean);
  const lead=esc(t[3]).replace("165 produk pelancongan alam semula jadi","<strong>165 produk pelancongan alam semula jadi</strong>");
  return '<section class="detail-topic" id="'+id+'" aria-labelledby="heading-'+id+'"><div class="topic-heading"><span class="topic-index">'+esc(t[0])+'</span><h2 id="heading-'+id+'">'+esc(t[1])+'</h2></div><p>'+lead+'</p>'+
- '<ul class="nature-categories" aria-label="Lima kategori produk pelancongan alam semula jadi">'+detail.categories.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>'+
+ '<ul class="nature-categories" aria-label="Lima kategori produk pelancongan alam semula jadi">'+detail.categories.map((x,i)=>'<li class="nature-category nature-category-'+i+'"><span class="nature-icon-frame" aria-hidden="true"><span class="nature-icon"></span></span><span class="nature-category-label">'+esc(x)+'</span></li>').join("")+'</ul>'+
  detail.add.map(x=>'<p>'+esc(x)+'</p>').join("")+
- (figures[0]?'<div class="topic-visuals">'+figureMarkup(figures[0])+'</div>':'')+
+ (detail.landscapePhotos?.length?'<div class="nature-photo-pair"><div class="nature-photo-grid">'+detail.landscapePhotos.map(f=>figureMarkup(f)).join("")+'</div><p class="nature-photo-caption">'+esc(detail.landscapeCaption)+'</p></div>':(figures[0]?'<div class="topic-visuals">'+figureMarkup(figures[0])+'</div>':''))+
  '<p>'+esc(detail.afterLandscape)+'</p>'+
  (figures.length>1?'<div class="topic-visuals">'+figures.slice(1).map(f=>figureMarkup(f)).join("")+'</div>':'')+
  '<p class="source-line">Rujukan PPPNS · '+ref(t[2])+'</p></section>';

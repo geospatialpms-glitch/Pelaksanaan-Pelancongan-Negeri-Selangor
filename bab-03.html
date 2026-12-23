@@ -8,11 +8,34 @@
 <link rel="stylesheet" href="assets/story.css?v=20261222-navy">
 <link rel="stylesheet" href="assets/interactive-visuals.css?v=20261222-livevisuals">
 <style>
-#topik-3-1 .nature-categories{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:18px 0 22px}
-#topik-3-1 .nature-categories li{display:grid;place-items:center;min-height:78px;padding:12px 8px;border:1px solid #c9dce8;border-radius:12px;background:linear-gradient(150deg,#f1f7fc,#e3edf5);color:#123e5d;font-size:13px;line-height:1.35;font-weight:750;text-align:center;overflow-wrap:anywhere;box-shadow:0 2px 8px rgba(13,49,82,.05)}
-#topik-3-1 .nature-categories li:hover{border-color:#b89b46;background:#fff8e0;box-shadow:0 3px 12px rgba(233,194,65,.18)}
+/* Bab 3.1 sahaja — ikon asal PPPNS, kad pastel dan dua foto sumber berasingan. */
+#topik-3-1 .nature-categories{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;list-style:none;padding:0;margin:20px 0 25px}
+#topik-3-1 .nature-category{--nature-bg:#edf6e8;--nature-bg2:#d7ebd7;--nature-edge:#b2d2af;--nature-ink:#245c38;--nature-glow:#65a96d36;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:148px;padding:14px 9px 12px;gap:10px;border:1px solid var(--nature-edge);border-radius:14px;background:linear-gradient(148deg,var(--nature-bg),var(--nature-bg2));color:var(--nature-ink);text-align:center;box-shadow:0 3px 10px rgba(13,49,82,.06);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+#topik-3-1 .nature-category-1{--nature-bg:#fff7e8;--nature-bg2:#f9e5bc;--nature-edge:#e4ca8e;--nature-ink:#805516;--nature-glow:#d5a13b45}
+#topik-3-1 .nature-category-2{--nature-bg:#ecf6ff;--nature-bg2:#d4eafa;--nature-edge:#a0caea;--nature-ink:#175a88;--nature-glow:#4c98d348}
+#topik-3-1 .nature-category-3{--nature-bg:#e8faf7;--nature-bg2:#ccece6;--nature-edge:#96cdc2;--nature-ink:#176c62;--nature-glow:#31a79242}
+#topik-3-1 .nature-category-4{--nature-bg:#f7f0ff;--nature-bg2:#eadcf5;--nature-edge:#d0b6e4;--nature-ink:#6a4286;--nature-glow:#9470be45}
+#topik-3-1 .nature-category:hover{transform:translateY(-4px);box-shadow:0 8px 22px var(--nature-glow);border-color:var(--nature-ink)}
+#topik-3-1 .nature-icon-frame{width:76px;height:72px;display:grid;place-items:center;flex:0 0 72px;mix-blend-mode:multiply}
+#topik-3-1 .nature-icon{display:block;width:72px;height:66px;background-image:url("assets/pdf/bab-03-kategori-asal.png");background-size:736.5px 122.5px;background-repeat:no-repeat;background-position:-34px -4px;filter:grayscale(1) brightness(1.17) contrast(1.65)}
+#topik-3-1 .nature-category-1 .nature-icon{background-position:-183.5px -4px}
+#topik-3-1 .nature-category-2 .nature-icon{background-position:-332px -4px;height:66px}
+#topik-3-1 .nature-category-3 .nature-icon{background-position:-481px -15px;height:68px}
+#topik-3-1 .nature-category-4 .nature-icon{background-position:-629px -7px;height:55px}
+#topik-3-1 .nature-category-label{font-size:13px;line-height:1.35;font-weight:800;min-height:36px;display:flex;align-items:center;justify-content:center;overflow-wrap:anywhere}
+#topik-3-1 .nature-photo-pair{margin:22px 0 20px}
+#topik-3-1 .nature-photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;align-items:stretch}
+#topik-3-1 .nature-photo-grid .topic-figure{display:flex;flex-direction:column;background:#fff;box-shadow:0 5px 14px rgba(13,49,82,.06);border:1px solid #d7e2ec;border-radius:15px;overflow:hidden;transition:box-shadow .2s ease,transform .2s ease}
+#topik-3-1 .nature-photo-grid .topic-figure:hover{transform:translateY(-3px);box-shadow:0 9px 22px rgba(13,49,82,.14)}
+#topik-3-1 .nature-photo-grid .topic-figure button{padding:0;background:#edf3f8;overflow:hidden;border-radius:0;flex:0 0 auto}
+#topik-3-1 .nature-photo-grid .topic-figure img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;max-height:none}
+#topik-3-1 .nature-photo-grid .topic-figure figcaption{flex:1;display:flex;flex-direction:column;justify-content:flex-start;min-height:94px;padding:14px 15px 12px;border-top:1px solid #e1e9f1;color:#526c83;font-size:11px;line-height:1.5}
+#topik-3-1 .nature-photo-grid .topic-figure figcaption strong{font-size:14px;line-height:1.4;color:#123e60;margin:0 0 5px}
+#topik-3-1 .nature-photo-caption{font-size:12px;line-height:1.55;color:#587284;text-align:center;margin:10px 5px 0}
+@media(max-width:950px){#topik-3-1 .nature-categories{gap:9px}#topik-3-1 .nature-category{padding-inline:7px}}
 @media(max-width:800px){#topik-3-1 .nature-categories{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:450px){#topik-3-1 .nature-categories{grid-template-columns:repeat(2,minmax(0,1fr))}#topik-3-1 .nature-categories li:last-child{grid-column:1/-1;min-height:54px}}
+@media(max-width:520px){#topik-3-1 .nature-categories{grid-template-columns:repeat(2,minmax(0,1fr))}#topik-3-1 .nature-category:last-child{grid-column:1/-1}#topik-3-1 .nature-photo-grid{grid-template-columns:1fr;gap:13px}#topik-3-1 .nature-photo-grid .topic-figure figcaption{min-height:0}}
+@media(prefers-reduced-motion:reduce){#topik-3-1 .nature-category,#topik-3-1 .nature-photo-grid .topic-figure{transition:none}#topik-3-1 .nature-category:hover,#topik-3-1 .nature-photo-grid .topic-figure:hover{transform:none}}
 </style>
 </head>
 <body class="chapter-page" data-chapter="3">
@@ -23,7 +46,7 @@
 <button class="backtop" id="backtop" aria-label="Kembali ke atas" hidden>↑</button>
 <dialog id="imageDialog" class="image-dialog" aria-label="Paparan visual PPPNS"><div class="dialog-inner"><button id="imageClose" type="button" aria-label="Tutup paparan gambar">×</button><img id="zoomImage" alt=""><p id="zoomCaption"></p></div></dialog>
 <noscript><div class="wrap" style="padding:20px">Sila aktifkan JavaScript untuk membaca kandungan bab.</div></noscript>
-<script src="assets/chapters.js?v=20261223-intro3"></script><script src="assets/chapter-details.js?v=20261223-intro3"></script><script src="assets/boundaries.js"></script><script src="assets/story.js?v=20261223-intro3"></script>
+<script src="assets/chapters.js?v=20261223-intro3"></script><script src="assets/chapter-details.js?v=20261223-naturecards"></script><script src="assets/boundaries.js"></script><script src="assets/story.js?v=20261223-naturecards"></script>
 <script src="assets/interactive-visuals.js?v=20261222-livevisuals"></script>
 </body></html>
 
