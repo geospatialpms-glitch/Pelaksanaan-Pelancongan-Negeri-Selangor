@@ -513,7 +513,7 @@ window.CHAPTER_DETAILS = {
       },
       {
         "src": "assets/pdf/bab-03-landskap.webp",
-        "caption": "Permatang Kuarza (GHLGp) dan FRIM Forest Park Selangor",
+        "caption": "Permatang Kuarza (Gombak-Hulu Langat Geopark) dan FRIM Forest Park Selangor; antara tarikan pelancongan alam semula jadi dalam Negeri Selangor yang berkepentingan antarabangsa.",
         "credit": "Selangor.travel dan The Malaysian Reserve (dalam PPPNS)",
         "page": "3-1",
         "w": 1251,
@@ -530,10 +530,18 @@ window.CHAPTER_DETAILS = {
     ],
     "topics": [
       {
-        "add": [
-          "Inventori sehingga Ogos 2025 turut merangkumi Gombak–Hulu Langat Geopark: 31 geotapak, enam biotapak dan 11 tapak budaya serta warisan. Dokumen mencatat pengiktirafan Geopark Kebangsaan pada 14 November 2022 dan FRIM Forest Park Selangor sebagai Tapak Warisan Dunia UNESCO pada 11 Julai 2025.",
-          "Permintaan yang meningkat memerlukan kawalan sistematik supaya habitat tidak terjejas, konflik dengan komuniti diminimumkan dan pengalaman pelawat dapat diurus dengan selamat."
+        "categories": [
+          "Hutan",
+          "Tanah Tinggi",
+          "Sungai",
+          "Tasik",
+          "Kawasan Perlindungan Biodiversiti"
         ],
+        "add": [
+          "Senarai produk ini juga termasuk Gombak-Hulu Langat Geopark (GHLGp) yang melibatkan 31 geotapak, enam (6) biotapak, serta 11 tapak budaya dan warisan yang telah diiktiraf sebagai Geopark Kebangsaan di Negeri Selangor pada 14 November 2022 dan merupakan Tapak Geopark Kebangsaan Ke-7 di Malaysia.",
+          "Dengan pengiktirafan Forest Research Institute Malaysia Forest Park Selangor (FRIM FPS) sebagai Tapak Warisan Dunia UNESCO pada 11 Julai 2025, pencapaian ini melonjakkan lagi kepentingan pelancongan alam semula jadi dan keterlihatan (visibility) Negeri Selangor di mata dunia."
+        ],
+        "afterLandscape": "Walau bagaimanapun, peningkatan permintaan terhadap pelancongan alam semula jadi, termasuklah tarikan geo pelancongan memperlihatkan keperluan kawalan yang sistematik untuk mengelakkan kemusnahan habitat, konflik dengan komuniti dan risiko keselamatan pengunjung/ pelawat.",
         "figs": [
           "landskap",
           "peta"

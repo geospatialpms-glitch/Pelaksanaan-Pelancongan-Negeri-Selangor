@@ -124,9 +124,22 @@ function initServicesChart(){
   const area=$("#m2Area");if(area&&selected&&Array.from(area.options).some(o=>o.value===selected.dataset.hksName)){area.value=selected.dataset.hksName;area.dispatchEvent(new Event("change",{bubbles:true}));}
  });
 }
+
+function natureIntroMarkup(t,detail,info){
+ const id=topicId(t), figures=detail.figs.map(slug=>info.figures.find(f=>f.src.endsWith("-"+slug+".webp"))).filter(Boolean);
+ const lead=esc(t[3]).replace("165 produk pelancongan alam semula jadi","<strong>165 produk pelancongan alam semula jadi</strong>");
+ return '<section class="detail-topic" id="'+id+'" aria-labelledby="heading-'+id+'"><div class="topic-heading"><span class="topic-index">'+esc(t[0])+'</span><h2 id="heading-'+id+'">'+esc(t[1])+'</h2></div><p>'+lead+'</p>'+
+ '<ul class="nature-categories" aria-label="Lima kategori produk pelancongan alam semula jadi">'+detail.categories.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>'+
+ detail.add.map(x=>'<p>'+esc(x)+'</p>').join("")+
+ (figures[0]?'<div class="topic-visuals">'+figureMarkup(figures[0])+'</div>':'')+
+ '<p>'+esc(detail.afterLandscape)+'</p>'+
+ (figures.length>1?'<div class="topic-visuals">'+figures.slice(1).map(f=>figureMarkup(f)).join("")+'</div>':'')+
+ '<p class="source-line">Rujukan PPPNS · '+ref(t[2])+'</p></section>';
+}
 function topicHtml(c,t,i,info){
  const detail=info.topics[i]||{};
  if(c.n===2&&t[0]==="2.5.2"&&detail.services)return servicesMarkup(t,detail.services);
+ if(c.n===3&&t[0]==="3.1"&&detail.categories)return natureIntroMarkup(t,detail,info);
  const items=detail.items||t[4]||[];
  const figures=(detail.figs||[]).map(slug=>info.figures.find(f=>f.src.endsWith("-"+slug+".webp"))).filter(Boolean);
  const metrics=detail.metrics||[];

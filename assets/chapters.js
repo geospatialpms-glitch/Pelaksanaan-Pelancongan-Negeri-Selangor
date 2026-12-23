@@ -199,7 +199,7 @@ window.CHAPTERS = [
         "3.1",
         "Pendahuluan",
         "3-1",
-        "Selangor mempunyai kepelbagaian landskap, flora, fauna dan ekosistem yang menjadi tarikan pelawat. Inventori kajian mencatat 165 produk alam semula jadi. Pembangunan hendaklah mengimbangi pengalaman pelawat, pemuliharaan sumber dan manfaat kepada komuniti setempat."
+        "Sehingga Ogos 2025, terdapat sejumlah 165 produk pelancongan alam semula jadi dikenal pasti di sekitar Negeri Selangor (Rajah 3.1 hingga Rajah 3.10 bagi taburan produk pelancongan tersebut), yang mana produk-produk ini boleh dikategorikan kepada lima (5) iaitu:"
       ],
       [
         "3.1.1",
