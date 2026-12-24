@@ -4,7 +4,7 @@ const old=document.getElementById("peta-negeri");if(!old||document.body.dataset.
 const NS="http://www.w3.org/2000/svg",full=[480,0,977,1029];
 const districts=Object.keys(districtGeometry).sort((a,b)=>a.localeCompare(b,"ms")),mapped=records.filter(r=>r.marker).length,redCount=markers.filter(m=>m.kind==="dot").length;
 const byCode=new Map(records.map(r=>[r.code,r])),byMarker=new Map(markers.map(m=>[m.id,m]));
-const shell=document.createElement("section");shell.className="m3-panel";shell.id="peta-negeri";old.id="m3PbtInventory";old.before(shell);
+const shell=document.createElement("section");shell.className="m3-panel";shell.id="peta-negeri";old.replaceWith(shell);
 const safe=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 shell.innerHTML=`
 <div class="m3-head"><div><span class="m3-eyebrow">RAJAH 3.1</span><h3>Taburan Produk Pelancongan Alam Semula Jadi</h3><p>Terokai inventori berdasarkan daerah dan nama produk.</p></div><a class="m3-source" href="assets/pdf/bab-03-rajah3-1-hi.webp" target="_blank" rel="noopener">Lihat rajah asal ↗</a></div>
@@ -19,9 +19,8 @@ shell.innerHTML=`
 <div class="m3-listhead"><div><strong class="m3-count" aria-live="polite"></strong> <span>rekod berkod</span></div><button class="m3-reset" type="button">Set semula</button></div>
 <div class="m3-list" aria-label="Senarai produk pelancongan"></div><div class="m3-detail" aria-live="polite"></div></div></div>
 <div class="m3-footer"><small><strong>Nota:</strong> PPPNS melaporkan 165 produk (Ogos 2025). Paparan ini menggunakan ${records.length} rekod berkod dalam inventori peta; ${mapped} rekod mempunyai padanan titik atau label. Titik dan sempadan merupakan lokasi indikatif berdasarkan rajah sumber, bukan koordinat GPS yang disahkan. Sumber: PPPNS (2025).</small></div></div>
-<div class="m3-tabs" aria-label="Paparan peta"><button type="button" data-view="products" aria-pressed="true">Taburan produk</button><button type="button" data-view="pbt" aria-pressed="false">Inventori PBT</button></div>`;
-shell.append(old);old.hidden=true;
-const q=s=>shell.querySelector(s),svg=q("#m3Map"),areas=q("#m3DistrictAreas"),points=q("#m3Points"),select=q("#m3District"),search=q("#m3Search"),list=q(".m3-list"),detail=q(".m3-detail"),count=q(".m3-count"),workspace=q(".m3-workspace");
+`;
+const q=s=>shell.querySelector(s),svg=q("#m3Map"),areas=q("#m3DistrictAreas"),points=q("#m3Points"),select=q("#m3District"),search=q("#m3Search"),list=q(".m3-list"),detail=q(".m3-detail"),count=q(".m3-count");
 let box=full.slice(),visible=records.slice(),chosen=null,selectedMarker=null,drag=null;
 const markerElements=new Map(),districtElements=new Map();
 function view(b){let[x,y,w,h]=b;w=Math.max(45,Math.min(full[2],w));h=Math.max(48,Math.min(full[3],h));x=Math.max(full[0],Math.min(full[0]+full[2]-w,x));y=Math.max(full[1],Math.min(full[1]+full[3]-h,y));box=[x,y,w,h];svg.setAttribute("viewBox",box.join(" "))}
@@ -53,6 +52,5 @@ svg.addEventListener("pointermove",e=>{if(!drag||drag.id!==e.pointerId)return;co
 function end(){drag=null;svg.classList.remove("m3-dragging")}
 svg.addEventListener("pointerup",e=>{if(!drag)return;const state=drag;end();if(state.moved)return;const marker=nearest(e);if(marker){chooseMarker(marker.id);return}const path=state.target.closest(".m3-district-hit");if(path)chooseDistrict(path.dataset.district)});
 svg.addEventListener("pointercancel",end);svg.addEventListener("lostpointercapture",end);svg.addEventListener("pointerleave",()=>{if(drag&&!drag.moved)end()});
-q(".m3-tabs").addEventListener("click",e=>{const b=e.target.closest("[data-view]");if(!b)return;const isPbt=b.dataset.view==="pbt";workspace.hidden=isPbt;old.hidden=!isPbt;shell.querySelectorAll("[data-view]").forEach(btn=>btn.setAttribute("aria-pressed",String(btn===b)))});
 filter(true);if(location.hash==="#peta-negeri")requestAnimationFrame(()=>shell.scrollIntoView());
 })();
