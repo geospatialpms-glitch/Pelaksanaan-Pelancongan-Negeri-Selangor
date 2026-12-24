@@ -252,7 +252,7 @@ svg.addEventListener("pointermove",e=>{if(!drag||e.pointerId!==drag.id)return;co
 function endDrag(){drag=null;svg.classList.remove("m3-dragging")}
 svg.addEventListener("pointerup",endDrag);svg.addEventListener("pointercancel",endDrag);svg.addEventListener("lostpointercapture",endDrag);
 function nearestMarker(e){const ctm=svg.getScreenCTM();if(!ctm)return null;let best=null,distance=Infinity;for(const m of markers){if(markerElements.get(m.id)?.classList.contains("is-muted"))continue;const point=new DOMPoint(m.x,m.y).matrixTransform(ctm),d=Math.hypot(point.x-e.clientX,point.y-e.clientY);if(d<distance){distance=d;best=m}}return distance<=Math.max(6,Math.min(12,Math.abs(ctm.a)*5))?best:null}
-svg.addEventListener("click",e=>{if(blockClick){blockClick=false;return}const marker=e.target.closest("[data-b7-marker]");if(marker){chooseMarker(marker.dataset.b7Marker);return}const closest=nearestMarker(e);if(closest){chooseMarker(closest.id);return}const d=e.target.closest("[data-b7-district]");if(d)chooseDistrict(d.dataset.b7District)});
+svg.addEventListener("click",e=>{if(blockClick){blockClick=false;return}const closest=nearestMarker(e);if(closest){chooseMarker(closest.id);return}const marker=e.target.closest("[data-b7-marker]");if(marker){chooseMarker(marker.dataset.b7Marker);return}const d=e.target.closest("[data-b7-district]");if(d)chooseDistrict(d.dataset.b7District)});
 filter(true);if(location.hash==="#peta-negeri")requestAnimationFrame(()=>shell.scrollIntoView());
 })();
 </script>
