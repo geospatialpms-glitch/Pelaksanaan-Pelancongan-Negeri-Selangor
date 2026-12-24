@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#0d3152">
 <meta name="description" content="Bab 1 — Pengenalan. Ringkasan terperinci Panduan Pelaksanaan Pelancongan Negeri Selangor.">
 <title>Bab 1 · Pengenalan | PPPNS</title>
-<link rel="stylesheet" href="assets/story.css?v=20261224-cinematic">
+<link rel="stylesheet" href="assets/story.css?v=20261224-cleanheader">
 
 <style>
 /* Bab 1.1: introductory text and two definitions from PPPNS. */
@@ -309,7 +309,7 @@ const q=(s,r=document)=>r.querySelector(s), qa=(s,r=document)=>Array.from(r.quer
 const chapter=q("#bab-1");if(!chapter)return;
 const node=(tag,cls,text)=>{let n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
 const hero=q(".chapter-hero",chapter),heroCopy=q(".chapter-hero-grid>div",hero),crumb=q(".breadcrumb",hero);
-if(heroCopy&&crumb){heroCopy.prepend(crumb);const link=node("a","chapter-scroll-link","Mulakan penerokaan ↓");link.href="#topik-1-1";heroCopy.append(link);}
+if(heroCopy&&crumb){heroCopy.prepend(crumb);const link=node("a","chapter-scroll-link","Mulakan penerokaan ");const down=node("span","","↓");down.setAttribute("aria-hidden","true");link.append(down);link.href="#topik-1-1";heroCopy.append(link);}
 const intro=q("#topik-1-1"),lead=q(".intro-lead",intro),defs=q(".definition-list",intro);
 if(lead&&defs){
  const layout=node("div","b1-intro-layout");lead.before(layout);layout.append(lead,defs);

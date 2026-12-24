@@ -262,9 +262,13 @@ header.site-header a:focus-visible,header.site-header summary:focus-visible{outl
 /* PPPNS chapter opener — original photographs and original PLANMalaysia mark. */
 :root:has(body.chapter-page){--nav-height:72px;scroll-padding-top:calc(var(--nav-height) + 16px)}
 body.chapter-page header.site-header{background:#08283f;color:#fff;box-shadow:0 3px 15px #071e3440}
-body.chapter-page header.site-header .nav{width:min(1480px,94%);min-height:var(--nav-height);justify-content:space-between;gap:20px}
-body.chapter-page header.site-header .chapter-brand{display:flex;flex:0 0 auto;align-items:center;justify-content:center;width:min(310px,33vw);background:#fff;border-radius:5px;overflow:hidden;height:58px;padding:0 6px}
-body.chapter-page header.site-header .chapter-brand img{display:block;width:100%;height:auto;object-fit:contain}
+body.chapter-page header.site-header .nav{width:min(1440px,89.6%);min-height:var(--nav-height);justify-content:space-between;gap:20px}
+body.chapter-page header.site-header .chapter-brand{position:relative;display:block;flex:0 0 auto;width:min(352px,34vw);height:68px;overflow:hidden;background:transparent;border:0;border-radius:0;padding:0;box-shadow:none}
+/* Render the supplied transparent file only. Retain the original crests and lift
+   the dark lettering to white for contrast against the navy header. */
+body.chapter-page header.site-header .chapter-brand img,body.chapter-page header.site-header .chapter-brand::after{position:absolute;display:block;left:0;top:50%;width:100%;height:auto;aspect-ratio:4/1;transform:translateY(-45%);object-fit:contain;pointer-events:none}
+body.chapter-page header.site-header .chapter-brand img{clip-path:inset(0 74% 0 0)}
+body.chapter-page header.site-header .chapter-brand::after{content:"";background:url("planmalaysia-original.webp") center/100% 100% no-repeat;clip-path:inset(0 0 0 26%);filter:brightness(0) invert(1)}
 body.chapter-page header.site-header .head-links{flex:0 0 auto;justify-content:flex-end;gap:8px}
 body.chapter-page header.site-header .chapter-menu.is-current>summary{color:#f5ce3f;background:transparent}
 body.chapter-page header.site-header .chapter-menu.is-current>summary::after{bottom:5px;left:18px;right:18px}
@@ -281,23 +285,23 @@ body.chapter-page .story-section .hero-cinematic .eyebrow::before{content:"";wid
 body.chapter-page .story-section .hero-cinematic h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(36px,3.8vw,63px);font-weight:500;line-height:1.07;letter-spacing:-.035em;margin:16px 0 17px;color:#fffdf5;text-wrap:initial;overflow-wrap:break-word;max-width:100%}
 body.chapter-page[data-chapter="1"] .story-section .hero-cinematic h1{font-size:clamp(52px,6.25vw,98px);margin:16px 0 14px}
 body.chapter-page .story-section .hero-cinematic p{font-size:clamp(15px,1.28vw,18px);color:#f0f4f8;line-height:1.65;max-width:510px}
-body.chapter-page .story-section .hero-cinematic .hero-meta{display:flex;align-items:center;flex-wrap:wrap;gap:0;border:0;border-top:1px solid #e8be5480;padding:16px 0 0;margin:23px 0 0;width:min(100%,510px);color:#f3f7fb;font-size:13px;font-weight:650}
+body.chapter-page .story-section .hero-cinematic .hero-meta{display:flex;align-items:center;flex-wrap:wrap;gap:0;border:0;border-top:1px solid #e8be5480;padding:16px 0 0;margin:23px 0 0;width:min(100%,520px);color:#f3f7fb;font-size:13px;font-weight:650}
 body.chapter-page .story-section .hero-cinematic .hero-meta span{background:none;border:0;border-radius:0;padding:0;color:#f3f7fb;line-height:1.35}
 body.chapter-page .story-section .hero-cinematic .hero-meta span+span{border-left:2px solid #f5ce43;margin-left:22px;padding-left:22px}
 body.chapter-page .story-section .hero-cinematic .hero-meta span+span::before{content:none}
-body.chapter-page .story-section .hero-cinematic .chapter-scroll-link{display:inline-flex;align-items:center;gap:16px;min-height:45px;padding:10px 19px;margin-top:23px;background:linear-gradient(115deg,#f5ce43,#ffda73);border:1px solid #ffdd80;border-radius:9px;font-weight:800;color:#08283f;font-size:15px;line-height:1.35;text-decoration:none;box-shadow:0 8px 22px #06182735;transition:transform .2s,background .2s}
+body.chapter-page .story-section .hero-cinematic .chapter-scroll-link{display:inline-flex;align-items:center;justify-content:space-between;gap:16px;min-width:224px;min-height:45px;padding:10px 19px;margin-top:23px;background:linear-gradient(115deg,#f5ce43,#ffda73);border:1px solid #ffdd80;border-radius:9px;font-weight:800;color:#08283f;font-size:15px;line-height:1.35;text-decoration:none;box-shadow:0 8px 22px #06182735;transition:transform .2s,background .2s}
 body.chapter-page .story-section .hero-cinematic .chapter-scroll-link:hover{background:#ffe79e;transform:translateY(-2px);text-decoration:none}
 body.chapter-page .story-section .hero-cinematic .chapter-scroll-link span{font-size:19px;line-height:1}
 body.chapter-page .story-section .hero-cinematic .cinematic-photo{position:absolute;z-index:1;inset:0 0 0 21%;margin:0;overflow:hidden;min-width:0;background:#123348}
 body.chapter-page .story-section .hero-cinematic .cinematic-original{display:block;width:100%;height:100%;object-fit:cover;object-position:center 48%;position:absolute;inset:0}
-body.chapter-page .story-section .hero-cinematic .cinematic-photo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#08283f 0%,rgba(8,40,63,.98) 9%,rgba(8,40,63,.89) 23%,rgba(8,40,63,.54) 43%,rgba(8,40,63,.04) 76%),linear-gradient(0deg,#071e3266,transparent 30%);z-index:1}
-body.chapter-page .story-section .hero-cinematic .cinematic-credit{position:absolute;z-index:3;bottom:24px;right:24px;display:flex;align-items:center;gap:14px;max-width:calc(100% - 40px);padding:10px 11px 10px 13px;border-radius:10px;background:rgba(5,25,40,.82);backdrop-filter:blur(12px);box-shadow:0 8px 24px #06192f35;color:#fff}
+body.chapter-page .story-section .hero-cinematic .cinematic-photo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#08283f 0%,rgba(8,40,63,.98) 9%,rgba(8,40,63,.89) 23%,rgba(8,40,63,.54) 43%,transparent 76%),linear-gradient(0deg,#071e3255,transparent 28%);z-index:1}
+body.chapter-page .story-section .hero-cinematic .cinematic-credit{position:absolute;z-index:3;bottom:24px;right:max(5.2vw,calc((100vw - 1440px)/2));display:flex;align-items:center;gap:14px;max-width:calc(100% - 40px);padding:10px 11px 10px 13px;border-radius:10px;background:rgba(5,25,40,.82);backdrop-filter:blur(12px);box-shadow:0 8px 24px #06192f35;color:#fff}
 body.chapter-page .story-section .hero-cinematic .cinematic-credit figcaption{display:flex;flex-direction:column;border-left:3px solid #f5ce43;padding-left:11px;line-height:1.4;font-size:11px;color:#e7eef5;text-align:left;margin:0;max-width:260px}
 body.chapter-page .story-section .hero-cinematic .cinematic-credit figcaption strong{font-size:12px;color:#fff;font-weight:750}
 body.chapter-page .story-section .hero-cinematic .cinematic-expand{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:37px;border:1px solid #ffffff8c;border-radius:7px;background:transparent;color:#fff;padding:7px 12px;font-size:12px;font-weight:750;white-space:nowrap;transition:background .2s}
 body.chapter-page .story-section .hero-cinematic .cinematic-expand:hover{background:#fff2}
 body.chapter-page .story-section .hero-cinematic .cinematic-expand span{font-size:18px;line-height:1}
-body.chapter-page .story-section .hero-cinematic .cinematic-count{position:absolute;z-index:3;right:24px;top:24px;display:flex;align-items:center;gap:10px;padding:10px 13px;border-radius:9px;background:#08283fd9;border:1px solid #ffffff40;backdrop-filter:blur(10px);color:#fff;max-width:min(275px,40%)}
+body.chapter-page .story-section .hero-cinematic .cinematic-count{position:absolute;z-index:3;right:max(5.2vw,calc((100vw - 1440px)/2));top:24px;display:flex;align-items:center;gap:10px;padding:10px 13px;border-radius:9px;background:#08283fd9;border:1px solid #ffffff40;backdrop-filter:blur(10px);color:#fff;max-width:min(275px,40%)}
 body.chapter-page .story-section .hero-cinematic .cinematic-count strong{font-size:28px;line-height:1;color:#ffdb6c;font-weight:800;font-variant-numeric:tabular-nums}
 body.chapter-page .story-section .hero-cinematic .cinematic-count span{font-size:11px;line-height:1.35}
 @media(max-width:1000px){
@@ -307,9 +311,9 @@ body.chapter-page .story-section .hero-cinematic .cinematic-count span{font-size
  body.chapter-page .story-section .hero-cinematic .cinematic-count{right:15px;top:15px;max-width:33%}
 }
 @media(max-width:760px){
- :root:has(body.chapter-page){--nav-height:114px}
+ :root:has(body.chapter-page){--nav-height:116px}
  body.chapter-page header.site-header .nav{flex-direction:column;justify-content:center;gap:3px;width:96%;padding:7px 0 5px}
- body.chapter-page header.site-header .chapter-brand{width:250px;max-width:88%;height:50px}
+ body.chapter-page header.site-header .chapter-brand{width:270px;max-width:88%;height:58px}
  body.chapter-page header.site-header .head-links{justify-content:center;gap:4px}
  body.chapter-page header.site-header .nav-home,body.chapter-page header.site-header .chapter-menu>summary,body.chapter-page header.site-header .head-links>a.map-button{min-height:42px;padding:10px 12px;font-size:13px;min-width:0;gap:6px}
  body.chapter-page .story-section .hero-cinematic .chapter-hero-grid{display:flex;flex-direction:column;min-height:0}
