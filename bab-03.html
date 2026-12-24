@@ -85,6 +85,42 @@
 @media(max-width:760px){.b3g-grid{grid-template-columns:1fr;gap:10px}.b3g-panel{padding:13px}.b3g-zone-strip{gap:3px}.b3g-zone-strip .b3g-zone{min-height:85px;padding:8px 3px}.b3g-zone-strip .b3g-zone-label{font-size:10px;overflow-wrap:anywhere}.b3g-zone-strip small{font-size:9px}.b3g-zone-strip .b3g-icon{width:26px;height:26px;font-size:11px}.b3g-table th,.b3g-table td{padding:10px 9px}}
 @media(prefers-reduced-motion:no-preference){.b3g-card,.b3g-zone{transition:transform .2s ease,border-color .2s,box-shadow .2s}}
 @media(prefers-reduced-motion:reduce){.b3g-card:hover,.b3g-zone:hover{transform:none}}
+
+/* Bab 3.2 / 3.3.3 — reka bentuk mockup alam semula jadi sahaja. */
+#topik-3-2 .b3n-zone-card{margin:20px 0;border:1px solid #dbe4df;border-radius:15px;background:#f3f7f3;padding:21px;box-shadow:0 4px 16px #173b2b0a}
+#topik-3-2 .b3n-subtitle{display:flex;align-items:baseline;gap:10px;margin:0 0 13px;padding:0;color:#153a47;font:800 18px/1.4 system-ui,sans-serif;scroll-margin-top:120px}
+#topik-3-2 .b3n-subtitle span{flex:none;border-radius:5px;padding:6px 8px;background:#e2eee6;color:#285b46;font:800 12px/1.2 system-ui,sans-serif}
+#topik-3-2 .b3n-zone-card>p{margin:0 0 15px}
+#topik-3-2 .b3n-figure-title{border-top:1px solid #dbe4df;padding-top:15px;margin:15px 0 4px}
+#topik-3-2 .b3n-figure-title h3{font:750 14px/1.5 system-ui,sans-serif;color:#31564b;margin:0}
+#topik-3-2 .b3n-zone-layout{display:grid;grid-template-columns:minmax(200px,1fr) minmax(0,1.15fr);align-items:center;gap:24px;margin:13px 0 8px}
+#topik-3-2 .b3n-rings{position:relative;isolation:isolate;aspect-ratio:1;width:min(100%,276px);justify-self:center;margin:10px 0}
+#topik-3-2 .b3n-ring{position:absolute;display:flex;align-items:flex-start;justify-content:center;padding:11px 0 0;border:0;border-radius:50%;color:#fff;font:800 13px/1.25 system-ui,sans-serif;box-shadow:inset 0 0 0 1px #ffffffa6;cursor:pointer;transition:box-shadow .2s ease,filter .2s ease}
+#topik-3-2 .b3n-ring-peralihan{inset:0;background:#b58f40}
+#topik-3-2 .b3n-ring-penampan{inset:15%;background:#5d926a}
+#topik-3-2 .b3n-ring-teras{inset:32%;background:#245745;align-items:center;padding:0}
+#topik-3-2 .b3n-ring[aria-pressed=true]{box-shadow:0 0 0 4px #e9c653,inset 0 0 0 1px #fff}
+#topik-3-2 .b3n-ring:hover{filter:brightness(1.06)}
+#topik-3-2 .b3n-zone-info{min-width:0}
+#topik-3-2 .b3n-zone-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 13px}
+#topik-3-2 .b3n-tab{border:1px solid #cfddd4;background:#fff;color:#315f49;border-radius:7px;padding:9px 11px;font:700 12px/1.3 system-ui,sans-serif;cursor:pointer;transition:background .18s,border-color .18s}
+#topik-3-2 .b3n-tab:hover{background:#e6f0e7;border-color:#6d9b83}
+#topik-3-2 .b3n-tab[aria-pressed=true]{background:#245747;border-color:#245747;color:#fff}
+#topik-3-2 .b3n-tab:focus-visible,#topik-3-2 .b3n-ring:focus-visible{outline:3px solid #e9c653;outline-offset:3px}
+#topik-3-2 .b3n-zone-detail{min-height:156px;padding:0 2px;color:#21483d}
+#topik-3-2 .b3n-zone-detail h4{font:800 19px/1.35 system-ui,sans-serif;color:#16384b;margin:0 0 8px}
+#topik-3-2 .b3n-zone-detail h4 small{font:600 11px/1.4 system-ui,sans-serif;color:#5c746b}
+#topik-3-2 .b3n-zone-detail p{margin:0 0 8px;font-size:14px;line-height:1.65;text-align:left}
+#topik-3-2 .b3n-zone-detail .b3n-zone-focus{font-weight:800;color:#274c40}
+#topik-3-2 .b3n-zone-card .b3n-diagram-note{color:#63796c;font-size:11px;line-height:1.5;margin:8px 0 4px;text-align:left}
+#topik-3-2 .b3n-zone-card .b3g-source{margin-top:5px!important}
+#topik-3-3-3 .b3n-audit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
+#topik-3-3-3 .b3n-audit-card{display:flex;align-items:center;gap:12px;min-height:62px;padding:15px 16px;background:#edf3ec;border:1px solid #dce7dd;border-radius:10px;color:#23453c;font:700 14px/1.4 system-ui,sans-serif;transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+#topik-3-3-3 .b3n-audit-card span{font-size:19px;line-height:1;color:#28754f;flex:none}
+#topik-3-3-3 .b3n-audit-card:hover{border-color:#8ab79a;box-shadow:0 5px 15px #2c6a4615;transform:translateY(-2px)}
+@media(max-width:760px){#topik-3-2 .b3n-zone-card{padding:15px}#topik-3-2 .b3n-zone-layout{grid-template-columns:1fr;gap:13px}#topik-3-2 .b3n-rings{width:min(100%,254px)}#topik-3-2 .b3n-zone-tabs{justify-content:center}#topik-3-2 .b3n-zone-detail{min-height:0;padding:0 2px}#topik-3-2 .b3n-subtitle{font-size:16px}}
+@media(max-width:420px){#topik-3-3-3 .b3n-audit-grid{grid-template-columns:1fr;gap:8px}#topik-3-2 .b3n-tab{font-size:11px;padding:8px 9px}}
+@media(prefers-reduced-motion:reduce){#topik-3-2 .b3n-ring,#topik-3-2 .b3n-tab,#topik-3-3-3 .b3n-audit-card{transition:none}#topik-3-3-3 .b3n-audit-card:hover{transform:none}}
 </style>
 <link rel="stylesheet" href="assets/scroll-motion.css?v=20261223-reveal">
 </head>
@@ -133,13 +169,20 @@ const zones=[
  {key:"penampan",num:"2",name:"Zon Penampan",en:"Buffer Zone",short:"Pelancongan eko terkawal",body:"Aktiviti pendidikan alam, latihan, lawatan berpandu, tapak perkhemahan, aktiviti komuniti yang berimpak rendah.",tone:"b3g-low"},
  {key:"peralihan",num:"3",name:"Zon Peralihan",en:"Transition Zone",short:"Pembangunan komuniti dan produk pelancongan",body:"Aktiviti ekonomi komuniti, rekreasi terkawal, chalet penginapan, homestay, pelancongan agro.",tone:"b3g-community"}
 ];
-const zoneButton=(z,compact=false)=>'<button type="button" class="b3g-zone '+z.tone+'" data-guide-zone="'+z.key+'" aria-pressed="false" aria-controls="b3gZoneDetail"><span class="b3g-icon">'+z.num+'</span><span class="b3g-zone-label">'+escapeHtml(z.name)+'</span><small>'+escapeHtml(compact?z.en:z.short)+'</small></button>';
 const overview=window.CHAPTERS.find(c=>c.n===3)?.topics.find(t=>t[0]==="3.2")?.[3]||"";
-const zonePage=mount("topik-3-2",'<p>'+escapeHtml(overview)+'</p><h3 class="b3g-merged-subtitle" id="topik-3-2-1"><span>3.2.1</span> Pengelasan Zon Kawasan Sensitif Alam Sekitar</h3><p>Kawasan sensitif alam sekitar (KSAS) iaitu kawasan hutan simpan, tanah tinggi, lembangan sungai, gua dan pulau seperti yang dikenal pasti di dalam Rancangan Struktur (RS) Negeri Selangor 2035 (Pengubahan) dan rancangan tempatan (RT) telah dikelaskan mengikut tahap perlindungan dengan had aktiviti yang berbeza mengikut zon. Pengelasan zon kawasan sensitif mengikut teori antarabangsa menekankan <strong>tiga (3) klasifikasi</strong> dari segi tahap perlindungan dan jenis aktiviti yang dibezakan seperti berikut:</p><div class="b3g-grid" role="group" aria-label="Tiga klasifikasi zon">'+zones.map(z=>zoneButton(z)).join("")+'</div><p>Teori pengelasan zon kawasan alam semula jadi yang dirujuk ialah <strong>UNESCO <em>Man and the Biosphere Programme</em> (MAB)</strong>. Program ini menetapkan bahawa setiap <em>Biosphere Reserve</em> mesti mempunyai kaedah penentuan zon rasmi yang terdiri daripada tiga (3) zon di atas.</p><div class="b3g-panel"><h3>Rajah 3.13: Pengelasan Zon dan Aktiviti Yang Dibenarkan Mengikut Zon Kawasan Alam Semula Jadi</h3><div class="b3g-zone-strip" role="group" aria-label="Rajah zon dari peralihan ke teras dan kembali ke peralihan">'+[2,1,0,1,2].map(i=>zoneButton(zones[i],true)).join("")+'</div><div id="b3gZoneDetail" class="b3g-zone-detail b3g-eco" aria-live="polite"></div>'+src("Sumber: Olahan daripada Biosphere Reserve – Zones and Their Importance – GeeksforGeeks (dalam PPPNS).")+'</div><p class="source-line">Rujukan PPPNS · Muka surat 3-18</p>');
+const zoneRings=zones.slice().reverse().map((z,i)=>'<button type="button" class="b3n-ring b3n-ring-'+z.key+'" data-guide-zone="'+z.key+'" aria-label="'+escapeHtml(z.name)+'" aria-controls="b3gZoneDetail" aria-pressed="false" tabindex="-1"><span>'+escapeHtml(z.name.replace("Zon ",""))+'</span></button>').join("");
+const zoneTabs=zones.map(z=>'<button type="button" class="b3n-tab" data-guide-zone="'+z.key+'" aria-controls="b3gZoneDetail" aria-pressed="false">'+escapeHtml(z.name)+'</button>').join("");
+const zonePage=mount("topik-3-2",'<p>'+escapeHtml(overview)+'</p><div class="b3n-zone-card"><h3 class="b3n-subtitle" id="topik-3-2-1"><span>3.2.1</span> Pengelasan Zon Kawasan Sensitif Alam Sekitar (KSAS)</h3><p>Kawasan sensitif alam sekitar (KSAS) iaitu kawasan hutan simpan, tanah tinggi, lembangan sungai, gua dan pulau seperti yang dikenal pasti di dalam Rancangan Struktur (RS) Negeri Selangor 2035 (Pengubahan) dan rancangan tempatan (RT) telah dikelaskan mengikut tahap perlindungan dengan had aktiviti yang berbeza mengikut zon. Pengelasan zon kawasan sensitif mengikut teori antarabangsa menekankan <strong>tiga (3) klasifikasi</strong> dari segi tahap perlindungan dan jenis aktiviti yang dibezakan seperti berikut:</p><p>Teori pengelasan zon kawasan alam semula jadi yang dirujuk ialah <strong>UNESCO <em>Man and the Biosphere Programme</em> (MAB)</strong>. Program ini menetapkan bahawa setiap <em>Biosphere Reserve</em> mesti mempunyai kaedah penentuan zon rasmi yang terdiri daripada tiga (3) zon di atas.</p><div class="b3n-figure-title"><h3>Rajah 3.13: Pengelasan Zon dan Aktiviti Yang Dibenarkan Mengikut Zon Kawasan Alam Semula Jadi</h3></div><div class="b3n-zone-layout"><div class="b3n-rings" role="group" aria-label="Ilustrasi konsep tiga zon KSAS">'+zoneRings+'</div><div class="b3n-zone-info"><div class="b3n-zone-tabs" role="group" aria-label="Pilih zon kawasan sensitif">'+zoneTabs+'</div><div id="b3gZoneDetail" class="b3n-zone-detail" aria-live="polite"></div></div></div><p class="b3n-diagram-note">Ilustrasi konsep, bukan sempadan zon sebenar.</p>'+src("Sumber: Olahan daripada Biosphere Reserve – Zones and Their Importance – GeeksforGeeks (dalam PPPNS).")+'</div><p class="source-line">Rujukan PPPNS · Muka surat 3-18</p>');
 if(zonePage){
  const buttons=[...zonePage.querySelectorAll("[data-guide-zone]")],detail=el("b3gZoneDetail");
- function select(key){const z=zones.find(v=>v.key===key);if(!z)return;buttons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.guideZone===key)));detail.className="b3g-zone-detail "+z.tone;detail.innerHTML="<h4>"+escapeHtml(z.name)+" ("+escapeHtml(z.en)+")</h4><p>"+escapeHtml(z.body)+"</p>";}
+ function select(key){const z=zones.find(v=>v.key===key);if(!z)return;buttons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.guideZone===key)));detail.innerHTML='<h4>'+escapeHtml(z.name)+' <small>('+escapeHtml(z.en)+')</small></h4><p class="b3n-zone-focus">'+escapeHtml(z.short)+'</p><p>'+escapeHtml(z.body)+'</p>';}
  buttons.forEach(b=>b.addEventListener("click",()=>select(b.dataset.guideZone)));select("teras");
+}
+const auditPage=el("topik-3-3-3");
+if(auditPage&&!auditPage.querySelector(".b3n-audit-grid")){
+ const audit=document.createElement("div");audit.className="b3n-audit-grid";audit.setAttribute("role","list");audit.setAttribute("aria-label","Empat aspek minimum pemutihan tapak");
+ audit.innerHTML=["Keadaan tapak","Kemudahan","Operasi","Pematuhan peraturan"].map(t=>'<div class="b3n-audit-card" role="listitem"><span aria-hidden="true">✓</span><strong>'+escapeHtml(t)+'</strong></div>').join("");
+ const cite=auditPage.querySelector(".source-line");if(cite)cite.before(audit);else auditPage.append(audit);
 }
 const mergedLink=document.querySelector('.chapter-toc a[href="#topik-3-2"]');
 if(mergedLink){
