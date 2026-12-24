@@ -12,6 +12,14 @@ const DETAIL=window.CHAPTER_DETAILS||{};
 const chaptersNav=C.map(c=>'<a href="'+chapterUrl(c.n)+'" data-nav="'+c.n+'">Bab '+c.n+' · '+esc(c.title)+'</a>').join("");
 /* Gold navigation: native details dropdown, accessible keyboard and click dismissal. */
 const chapterMenu=$("#chapterMenu");
+if(currentChapter&&document.body.classList.contains("chapter-page")){
+ const nav=document.querySelector("header.site-header .nav");
+ if(nav&&!nav.querySelector(".chapter-brand")){
+  const brand=document.createElement("a");
+  brand.className="chapter-brand";brand.href=homeUrl;brand.setAttribute("aria-label","PLANMalaysia Selangor – Utama");
+  const image=document.createElement("img");image.src="assets/planmalaysia-original.webp";image.alt="Jabatan Perancangan Bandar dan Desa Negeri Selangor (PLANMalaysia Selangor)";image.width=400;image.height=100;brand.append(image);nav.prepend(brand);
+ }
+}
 if(chapterMenu){
  const summary=chapterMenu.querySelector("summary");
  chapterMenu.addEventListener("click",e=>{if(e.target.closest("a"))chapterMenu.open=false});
@@ -169,11 +177,18 @@ function topicHtml(c,t,i,info){
  (detail.profile?profileMarkup(detail.profile,figures):figures.length?(detail.figureDisclosure?'<details class="objective-source"><summary>'+esc(detail.figureDisclosure)+'</summary>':'')+'<div class="topic-visuals">'+figures.map(f=>figureMarkup(f)).join("")+'</div>'+(detail.figureDisclosure?'</details>':''):'')+
  '<p class="source-line">Rujukan PPPNS · '+ref(t[2])+'</p></section>';
 }
+
+function cinematicCover(f,c){
+ const caption=esc(f.caption), credit=esc(f.credit)+" · "+esc(f.page);
+ const count=c.count!=null?'<div class="cinematic-count"><strong>'+esc(c.count)+'</strong><span>'+esc(c.countNote||"Produk dalam inventori Ogos 2025")+'</span></div>':'';
+ return '<figure class="cinematic-photo"><img class="cinematic-original" src="'+esc(f.src)+'" alt="'+caption+'" width="'+f.w+'" height="'+f.h+'" fetchpriority="high">'+count+'<div class="cinematic-credit"><figcaption><strong>'+caption+'</strong><span>'+credit+'</span></figcaption><button type="button" class="zoom-figure cinematic-expand" data-src="'+esc(f.src)+'" data-alt="'+caption+'" data-caption="'+caption+' · '+credit+'" aria-label="Besarkan gambar: '+caption+'"><span aria-hidden="true">⤢</span> Besarkan</button></div></figure>';
+}
+
 function chapterHtml(c){
  const visibleTopics=c.topics.map((t,i)=>({t,i})).filter(({t})=>c.n!==2||t[0]==="2.5.2"||!(/^(2\.4\.[123]|2\.5(?:\.|$)|2\.6(?:\.|$))/.test(t[0])));
  const info=DETAIL[c.n];if(!info)return '<article class="wrap" style="padding:40px 0"><h1>Bab '+c.n+' · '+esc(c.title)+'</h1>'+visibleTopics.map(({t})=>'<section><h2>'+esc(t[1])+'</h2><p>'+esc(t[3])+'</p></section>').join("")+'</article>';
  const prev=c.n>1?C[c.n-2]:null,next=c.n<C.length?C[c.n]:null;
- return '<article class="story-section" id="bab-'+c.n+'" style="--accent:'+c.color+'"><div class="chapter-hero"><div class="wrap"><div class="breadcrumb"><a href="'+homeUrl+'">Utama</a><span>›</span><a href="'+homeUrl+'#bab-list">Terokai Bab</a><span>›</span><span>Bab '+c.n+'</span></div><div class="chapter-hero-grid"><div><span class="eyebrow">Bab '+String(c.n).padStart(2,"0")+' · PPPNS</span><h1>'+esc(c.title)+'</h1><p>'+esc(c.desc)+'</p><div class="hero-meta"><span>'+esc(ref(c.pages))+'</span><span>'+visibleTopics.length+' subtopik'+'</span></div></div>'+figureMarkup(info.cover,true,c)+'</div></div></div>'+
+ return '<article class="story-section" id="bab-'+c.n+'" style="--accent:'+c.color+'"><div class="chapter-hero hero-cinematic"><div class="wrap"><div class="chapter-hero-grid"><div class="cinematic-copy"><div class="breadcrumb"><a href="'+homeUrl+'">Utama</a><span aria-hidden="true">›</span><a href="'+homeUrl+'#bab-list">Terokai Bab</a><span aria-hidden="true">›</span><span>Bab '+c.n+'</span></div><span class="eyebrow">Bab '+String(c.n).padStart(2,"0")+' · PPPNS</span><h1>'+esc(c.title)+'</h1><p>'+esc(c.desc)+'</p><div class="hero-meta"><span>'+ref(c.pages)+'</span><span>'+visibleTopics.length+' subtopik'+'</span></div>'+ (c.n!==1&&visibleTopics.length?'<a class="chapter-scroll-link" href="#'+topicId(visibleTopics[0].t)+'">Mulakan penerokaan <span aria-hidden="true">↓</span></a>':'')+'</div>'+cinematicCover(info.cover,c)+'</div></div></div>'+
  (c.n===2?'<div class="wrap chapter2-map-wrap">'+makeDataPanel()+'</div>':'')+'<div class="wrap chapter-reading"><aside class="chapter-toc"><h2>Kandungan Bab '+c.n+'</h2><nav aria-label="Subtopik bab">'+
  (c.n===2?'<a class="toc-main map-toc" href="#peta"><span>↗</span><span>Peta interaktif Bab 2</span></a>':'')+
  (c.n!==2?c.topics.flatMap((t,i)=>{const map=(info.topics[i]?.figs||[]).map(slug=>info.figures.find(f=>f.stateMap&&f.src.endsWith("-"+slug+".webp"))).find(Boolean);return map?['<a class="toc-main map-toc" href="#peta-negeri"><span>↗</span><span>Peta Negeri Selangor</span></a>']:[]}).join(""):"")+
@@ -182,6 +197,12 @@ function chapterHtml(c){
  '<div class="wrap chapter-nav-bottom"><a href="'+(prev?chapterUrl(prev.n):homeUrl+'#bab-list')+'"><span aria-hidden="true">←</span><span><small>'+(prev?'Bab '+prev.n:'Utama')+'</small>'+esc(prev?prev.title:"Senarai semua bab")+'</span></a><a href="'+(next?chapterUrl(next.n):homeUrl+'#bab-list')+'"><span><small>'+(next?'Bab '+next.n:'Utama')+'</small>'+esc(next?next.title:"Senarai semua bab")+'</span><span aria-hidden="true">→</span></a></div></article>';
 }
 if(currentChapter&&$("#stories"))$("#stories").innerHTML=chapterHtml(C.find(c=>c.n===currentChapter));
+// Count the final visible navigation links after chapter-specific content has initialized.
+if(currentChapter)document.addEventListener("DOMContentLoaded",()=>{
+ const count=document.querySelector(".hero-cinematic .hero-meta span:last-child");
+ const links=Array.from(document.querySelectorAll(".chapter-toc nav a:not(.map-toc)")).filter(a=>a.getClientRects().length>0);
+ if(count&&links.length)count.textContent=links.length+" subtopik";
+});
 if(currentChapter===1)initProfileMap();
 if(currentChapter===2){initPolicyPopup();initServicesChart();}
 
@@ -259,7 +280,7 @@ if(stats&&"IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion
 const dlg=$("#imageDialog");
 if(dlg){
  let trigger=null;
- document.addEventListener("click",e=>{const b=e.target.closest(".zoom-figure");if(!b)return;trigger=b;$("#zoomImage").src=b.dataset.src;$("#zoomImage").alt=b.querySelector("img")?.alt||"";$("#zoomCaption").textContent=b.dataset.caption;if(typeof dlg.showModal==="function")dlg.showModal();else window.open(b.dataset.src,"_blank","noopener");});
+ document.addEventListener("click",e=>{const b=e.target.closest(".zoom-figure");if(!b)return;trigger=b;$("#zoomImage").src=b.dataset.src;$("#zoomImage").alt=b.dataset.alt||b.querySelector("img")?.alt||"";$("#zoomCaption").textContent=b.dataset.caption;if(typeof dlg.showModal==="function")dlg.showModal();else window.open(b.dataset.src,"_blank","noopener");});
  $("#imageClose").onclick=()=>dlg.close();
  dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
  dlg.addEventListener("close",()=>{if(trigger)trigger.focus({preventScroll:true});$("#zoomImage").removeAttribute("src")});
