@@ -1,69 +1,64 @@
 
-/* Rajah 3.1 — only chapter 3. */
-.m3-panel{margin:26px 0 32px;border:1px solid #d3e0e8;border-radius:20px;background:#fff;overflow:hidden;box-shadow:0 10px 32px #123d6010;scroll-margin-top:120px}
+/* Bab 3 · Rajah 3.1 — mockup atlas, independent of other chapters. */
+.m3-panel{margin:26px 0 32px;padding:22px;border-radius:16px;background:#133a3d;color:white;overflow:hidden;box-shadow:0 6px 22px #0b362c20;scroll-margin-top:110px}
 .m3-panel *{box-sizing:border-box}
-.m3-head{padding:22px 24px 19px;background:linear-gradient(120deg,#0a2e4d,#164e70);color:#fff}
-.m3-head h3{font:800 clamp(19px,2.1vw,25px)/1.3 system-ui,sans-serif;color:white;margin:0 0 15px}
-.m3-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.m3-stat{min-width:0;padding:10px 12px;border:1px solid #ffffff26;border-radius:10px;background:#ffffff0d}
-.m3-stat strong{display:block;font-size:24px;line-height:1.25;color:#f6d455;font-weight:800}
-.m3-stat small{color:#e1ecf3;display:block;font-size:11px;line-height:1.4}
-.m3-tabs{display:flex;gap:8px;padding:13px 18px 0;border-bottom:1px solid #e1e9ef;background:#f8fafc}
-.m3-tabs button{border:none;background:transparent;color:#45647d;cursor:pointer;font:700 13px/1.4 system-ui;padding:9px 13px;border-radius:9px 9px 0 0;border-bottom:3px solid transparent}
-.m3-tabs button[aria-pressed=true]{color:#123d60;background:white;border-bottom-color:#d5a627}
-.m3-workspace{padding:16px}
+.m3-panel .m3-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin:0 0 15px}
+.m3-panel .m3-head>div{min-width:0}
+.m3-panel .m3-eyebrow{display:block;font-size:11px;font-weight:800;letter-spacing:.16em;color:#e8c45b;margin-bottom:5px}
+.m3-panel .m3-head h3{font:normal clamp(21px,2.1vw,29px)/1.23 Georgia,serif;color:white;margin:0 0 5px;letter-spacing:-.02em}
+.m3-panel .m3-head p{font-size:12px;color:#dcf0e7;margin:0;line-height:1.55}
+.m3-panel .m3-source{flex:none;display:inline-flex;align-items:center;justify-content:center;padding:10px 13px;border:1px solid #dceee766;background:#ffffff0c;color:#fff;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap;line-height:1.3}
+.m3-panel .m3-source:hover{background:#ffffff24;color:#fff;border-color:#e8c45b}
 .m3-workspace[hidden],#m3PbtInventory[hidden]{display:none!important}
-.m3-toolbar{display:grid;grid-template-columns:minmax(150px,1.6fr) minmax(145px,1fr) auto;gap:8px;align-items:end;margin:0 0 12px}
-.m3-toolbar label{font-size:11px;letter-spacing:.02em;font-weight:700;color:#32546b;display:block}
-.m3-toolbar input,.m3-toolbar select{display:block;width:100%;min-width:0;margin-top:5px;border:1px solid #c9d8e4;border-radius:9px;padding:10px;background:#fcfdff;color:#123d60;font:500 12px/1.3 system-ui}
-.m3-reset,.m3-tools button{border:1px solid #c8d7e1;border-radius:8px;background:white;color:#123d60;font:700 12px/1 system-ui;padding:11px 12px;cursor:pointer}
-.m3-reset:hover,.m3-tools button:hover{background:#e5f1f9;border-color:#4890b5}
-.m3-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:12px;align-items:start}
-.m3-mapbox{overflow:hidden;position:relative;border-radius:12px;border:1px solid #c7d9e4;background:#eaf5f8}
-.m3-mapbox svg{display:block;width:100%;height:clamp(410px,43vw,540px);touch-action:none;cursor:grab}
-.m3-mapbox svg.m3-dragging{cursor:grabbing}
-.m3-tools{position:absolute;right:10px;top:10px;display:grid;gap:5px;z-index:1}
-.m3-tools button{width:35px;height:35px;padding:0;font-size:19px;box-shadow:0 2px 6px #0a2e4d1c}
-.m3-maplabel{position:absolute;left:10px;bottom:10px;padding:6px 9px;background:#fffE;border:1px solid #c7d9e4;border-radius:7px;color:#123d60;font-size:10px;pointer-events:none}
-.m3-point{cursor:pointer}
+.m3-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(230px,1fr);gap:13px;align-items:stretch}
+.m3-mapbox{position:relative;overflow:hidden;border-radius:12px;background:radial-gradient(ellipse at 62% 42%,#d8eddf,#b8dbe0);min-height:474px;display:flex;align-items:center;justify-content:center}
+.m3-mapbox svg{display:block;width:100%;height:474px;padding:12px 6px 40px;touch-action:none;cursor:grab}
+.m3-mapbox svg.m3-dragging,.m3-mapbox svg.m3-dragging .m3-district-hit,.m3-mapbox svg.m3-dragging .m3-point{cursor:grabbing}
+.m3-district-hit{fill:#95b9a0;stroke:#477864;stroke-width:1.45;vector-effect:non-scaling-stroke;cursor:pointer;pointer-events:fill;outline:none;transition:fill .2s ease,opacity .2s ease}
+.m3-district-hit:hover,.m3-district-hit:focus-visible,.m3-district-hit.is-selected{fill:#efd174;stroke:#8c712a;stroke-width:2}
+.m3-district-hit.is-muted{opacity:.44}
+.m3-point{cursor:pointer;outline:none}
 .m3-point circle.m3-hit{fill:transparent;pointer-events:all}
-.m3-point circle.m3-ring{fill:none;stroke:#fff;stroke-width:1;vector-effect:non-scaling-stroke;pointer-events:none}
-.m3-point:hover circle.m3-ring,.m3-point:focus circle.m3-ring,.m3-point.is-selected circle.m3-ring{stroke:#ffcf32;stroke-width:3;filter:drop-shadow(0 0 3px #0a2e4d);r:8}
-.m3-point.is-selected circle.m3-ring{stroke:#164e70;stroke-width:3;filter:drop-shadow(0 0 2px #fff)}
-.m3-directory{min-width:0;display:flex;flex-direction:column;gap:10px}
-.m3-detail{padding:14px;border-radius:12px;background:linear-gradient(135deg,#eaf3f9,#f5faff);border:1px solid #cfe0eb;color:#123d60;min-height:112px}
-.m3-detail strong{display:block;font-size:15px;line-height:1.4;margin:3px 0}
-.m3-detail small{display:block;font-size:11px;color:#45647d;line-height:1.6}
-.m3-code{display:inline-flex;justify-content:center;align-items:center;min-width:34px;border-radius:6px;background:#dcecf6;color:#13466b;font-size:11px;font-weight:800;padding:5px}
-.m3-listhead{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#123d60;font-size:13px;font-weight:800}
-.m3-count{color:#5e7485;font-weight:600;font-size:11px}
-.m3-list{max-height:364px;overflow:auto;border:1px solid #d6e2e9;border-radius:10px;background:#fff;scrollbar-width:thin}
-.m3-list button{width:100%;display:grid;grid-template-columns:36px minmax(0,1fr) 12px;gap:8px;align-items:center;text-align:left;border:0;border-bottom:1px solid #e7edf2;background:white;color:#123d60;padding:10px 9px;font:600 12px/1.35 system-ui;cursor:pointer}
-.m3-list button:last-child{border-bottom:0}
-.m3-list button small{display:block;color:#61778a;font-weight:400;font-size:10px;margin-top:3px}
-.m3-list button:hover,.m3-list button[aria-pressed=true]{background:#eaf4fa;box-shadow:inset 3px 0 #d6a72e}
-.m3-locdot{width:8px;height:8px;border-radius:50%;background:#ca3941;box-shadow:0 0 0 2px #fbe6e7}
-.m3-locdot.is-unlocated{background:transparent;border:1px solid #8495a1;box-shadow:none}
-.m3-empty{padding:14px;font-size:12px;color:#637b8d}
-.m3-legend{display:flex;flex-wrap:wrap;gap:8px 15px;padding:9px 2px 0;font-size:10px;color:#435f74}
+.m3-point circle.m3-ring{fill:#0d4760;stroke:#fff;stroke-width:1.3;vector-effect:non-scaling-stroke;pointer-events:none}
+.m3-point.m3-unmatched circle.m3-ring{fill:#d7eae0;stroke:#567e70;stroke-width:.9}
+.m3-point:hover circle.m3-ring,.m3-point:focus-visible circle.m3-ring,.m3-point.is-selected circle.m3-ring{fill:#efc64d;stroke:#123648;stroke-width:2.4;r:8}
+.m3-point.is-muted{display:none}
+.m3-tools{position:absolute;top:10px;right:10px;display:grid;gap:4px;z-index:1;opacity:.83}
+.m3-tools:hover,.m3-tools:focus-within{opacity:1}
+.m3-panel .m3-tools button{display:grid;place-items:center;width:29px;height:29px;border:1px solid #aacbc0;border-radius:6px;background:#fff;color:#214b43;font-family:inherit;font-weight:700;font-size:17px;line-height:1;padding:0;cursor:pointer;box-shadow:0 2px 5px #123a3d13}
+.m3-panel .m3-tools button:hover{background:#dcece3;border-color:#5a8771}
+.m3-panel .m3-legend{position:absolute;bottom:10px;left:10px;right:10px;padding:6px 9px;border-radius:7px;background:#f9fcfbee;display:flex;gap:5px 11px;flex-wrap:wrap;align-items:center;color:#234e57;font-size:10px;line-height:1.4}
 .m3-legend span{display:inline-flex;align-items:center;gap:5px}
-.m3-legend i{width:9px;height:9px;display:inline-block;border-radius:2px}
-.m3-footer{margin-top:13px;padding-top:12px;border-top:1px solid #e1e9ef;display:flex;align-items:start;justify-content:space-between;gap:12px}
-.m3-footer small{font-size:11px;color:#61778a;line-height:1.6}
-.m3-source{white-space:nowrap;color:#164e70;font-size:11px;font-weight:750;text-decoration:none}
-.m3-panel button:focus-visible,.m3-panel input:focus-visible,.m3-panel select:focus-visible,.m3-point:focus-visible{outline:3px solid #d9ac25;outline-offset:2px}
-#m3PbtInventory{margin:12px!important}
-@media(max-width:720px){.m3-head{padding:17px 14px}.m3-workspace{padding:12px}.m3-stats{gap:6px}.m3-stat{padding:8px}.m3-stat strong{font-size:21px}.m3-layout{grid-template-columns:1fr}.m3-toolbar{grid-template-columns:1fr 1fr}.m3-reset{grid-column:1/-1}.m3-mapbox svg{height:440px}.m3-list{max-height:265px}.m3-footer{flex-direction:column}.m3-tabs{padding:9px 12px 0}}
-@media(prefers-reduced-motion:no-preference){.m3-list button,.m3-tools button,.m3-reset{transition:background .18s,box-shadow .18s}.m3-point circle.m3-ring{transition:stroke .15s}}
-
-/* Clickable district overlays are projected onto the original map (reference only). */
-.m3-district-hit{fill:transparent;stroke:transparent;stroke-width:.8;vector-effect:non-scaling-stroke;cursor:pointer;pointer-events:fill;outline:none}
-.m3-district-hit:hover,.m3-district-hit:focus-visible{fill:#f7d44722;stroke:#f8d34f;stroke-width:2;filter:drop-shadow(0 0 3px #164e7080)}
-.m3-district-hit.is-selected{fill:#ffd54812;stroke:#124d74;stroke-width:2}
-.m3-point.is-muted .m3-ring{opacity:.25}
-.m3-point.is-muted:hover .m3-ring,.m3-point.is-muted:focus .m3-ring,.m3-point.is-selected .m3-ring{opacity:1}
-.m3-point .m3-ring{stroke:#fff;stroke-width:1}
-.m3-point.m3-label-point .m3-ring{stroke:#146285;stroke-dasharray:2 2;stroke-width:1.5}
-.m3-point:hover .m3-ring,.m3-point:focus-visible .m3-ring,.m3-point.is-selected .m3-ring{stroke:#ffcd35;stroke-width:3;filter:drop-shadow(0 0 4px #123d60)}
-.m3-mapbox svg.m3-dragging .m3-district-hit,.m3-mapbox svg.m3-dragging .m3-point{cursor:grabbing}
-.m3-maplabel{max-width:calc(100% - 20px);font-weight:650}
+.m3-legend i{width:9px;height:9px;display:inline-block;flex:none}
+.m3-key-dot{background:#0d4760;border:1px solid white;border-radius:50%}
+.m3-key-unmatched{background:#d7eae0;border:1px solid #567e70;border-radius:50%}
+.m3-key-district{background:#95b9a0;border:1px solid #477864}
+.m3-panel .m3-directory{min-width:0;display:flex;flex-direction:column;padding:13px;gap:0;background:#f5faf6;border-radius:12px;color:#17384a}
+.m3-panel .m3-toolbar{display:flex;flex-direction:column;gap:0;margin:0}
+.m3-panel .m3-toolbar label{font-size:11px;font-weight:800;line-height:1.5;color:#153d47;margin:0 0 4px;display:block}
+.m3-panel .m3-toolbar input,.m3-panel .m3-toolbar select{display:block;width:100%;min-width:0;border:1px solid #cddbd3;border-radius:7px;background:#fff;color:#17384a;font:inherit;font-size:12px;line-height:1.3;padding:9px 10px;height:39px;margin:0 0 9px}
+.m3-panel .m3-toolbar input:focus,.m3-panel .m3-toolbar select:focus{border-color:#426b5a;outline:2px solid #426b5a35}
+.m3-listhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 8px;color:#17384a;font-size:12px;line-height:1.4}
+.m3-count{color:#2e694e;font-size:22px;font-weight:800}
+.m3-panel .m3-reset{font:inherit;font-size:10px;font-weight:700;white-space:nowrap;border:0;border-radius:5px;background:transparent;color:#38725b;cursor:pointer;padding:4px 6px}
+.m3-panel .m3-reset:hover{background:#e2ede5}
+.m3-list{height:211px;flex:1 1 211px;min-height:155px;max-height:275px;overflow:auto;border:1px solid #d8e5dc;border-radius:7px;background:white;scrollbar-width:thin;scrollbar-color:#98b2a3 #eef3ef}
+.m3-panel .m3-list button{width:100%;display:grid;grid-template-columns:28px minmax(0,1fr);align-items:start;gap:7px;text-align:left;border:0;border-bottom:1px solid #e1e9e4;background:#fff;color:#254b44;padding:8px 8px;font:inherit;font-size:11px;line-height:1.35;cursor:pointer}
+.m3-list button:last-child{border-bottom:0}
+.m3-panel .m3-list button:hover,.m3-panel .m3-list button[aria-pressed=true]{background:#e4efe8;box-shadow:inset 3px 0 #b3a04d}
+.m3-panel .m3-code{display:inline-block;min-width:24px;font-size:11px;font-weight:800;line-height:1.3;color:#225b6b}
+.m3-empty{padding:14px;font-size:12px;color:#637b74}
+.m3-panel .m3-detail{padding:10px;background:#e4eee7;border-radius:7px;color:#28473d;min-height:55px;line-height:1.4;font-size:11px;margin-top:8px}
+.m3-panel .m3-detail strong{display:block;font-size:12px;color:#214b43;line-height:1.5}
+.m3-panel .m3-detail small{display:block;font-size:11px;color:#49675a;line-height:1.5}
+.m3-panel .m3-footer{padding:0;margin:12px 0 0;line-height:1.6}
+.m3-panel .m3-footer small{color:#d4e5dc;font-size:11px;line-height:1.6;display:block}
+.m3-panel .m3-tabs{display:flex;gap:8px;justify-content:flex-end;padding:10px 0 0;margin:0}
+.m3-panel .m3-tabs button{background:transparent;border:1px solid #ffffff36;border-radius:6px;color:#e3f0e7;padding:5px 10px;font:inherit;font-size:10px;font-weight:700;line-height:1.4;cursor:pointer}
+.m3-panel .m3-tabs button[aria-pressed=true]{color:#f3d66b;border-color:#cdb95680;background:#ffffff0c}
+.m3-panel .m3-tabs button:hover{background:#ffffff20}
+.m3-panel button:focus-visible,.m3-panel a:focus-visible,.m3-panel input:focus-visible,.m3-panel select:focus-visible{outline:3px solid #d9ac25;outline-offset:2px}
+#m3PbtInventory{margin:12px 0 0!important;background:#fff;color:#17384a;border-radius:12px}
+@media(max-width:860px){.m3-layout{grid-template-columns:minmax(0,1.25fr) minmax(205px,1fr)}.m3-panel{padding:17px}.m3-mapbox,.m3-mapbox svg{min-height:423px;height:423px}.m3-list{height:180px;flex-basis:180px;max-height:220px}.m3-panel .m3-directory{padding:11px}}
+@media(max-width:650px){.m3-panel{padding:13px;border-radius:13px}.m3-panel .m3-head{flex-direction:column;gap:10px}.m3-panel .m3-head h3{font-size:24px}.m3-layout{grid-template-columns:1fr}.m3-mapbox,.m3-mapbox svg{min-height:360px;height:360px}.m3-mapbox svg{padding-bottom:48px}.m3-panel .m3-list{height:210px;flex:0 0 210px;max-height:210px}.m3-panel .m3-toolbar input,.m3-panel .m3-toolbar select{font-size:16px}.m3-panel .m3-tabs{justify-content:flex-start;flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.m3-panel *{transition:none!important}}
