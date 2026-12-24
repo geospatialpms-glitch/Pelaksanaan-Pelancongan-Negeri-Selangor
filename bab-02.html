@@ -142,6 +142,46 @@
 </style>
 <link rel="stylesheet" href="assets/bab02-map.css?v=20261222-mapunified">
 <link rel="stylesheet" href="assets/scroll-motion.css?v=20261223-reveal">
+
+<style id="b2-category-reference">
+/* 2.3 sahaja: perbandingan dasar, penyesuaian kategori dan prinsip ekopelancongan. */
+#topik-2-3 .b23-reference{display:grid;gap:20px}
+#topik-2-3 .b23-reference h3{margin:0 0 12px;font-family:inherit;font-size:15px;font-weight:800;line-height:1.4;color:#0d3152}
+#topik-2-3 .b23-reference p{margin:0;color:#284e72;font-size:15px;line-height:1.8}
+#topik-2-3 .b23-compare{padding:clamp(15px,2.5vw,23px);border-radius:15px;background:#f1f6fa;border:1px solid #dbe7ef}
+#topik-2-3 .b23-compare h3{font-family:inherit;font-size:15px;font-weight:800}
+#topik-2-3 .b23-counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+#topik-2-3 .b23-count{min-width:0;min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:13px 8px;text-align:center;border-radius:12px;background:#fff;border:1px solid #d5e4ef;border-top:4px solid #1e5278;box-shadow:0 4px 14px #0d315209;transition:transform .2s,box-shadow .2s,border-color .2s;color:#143c60}
+#topik-2-3 .b23-count:hover{transform:translateY(-3px);box-shadow:0 8px 20px #0d315219;border-color:#e6c752}
+#topik-2-3 .b23-count .b23-reference-name{font-size:13px;font-weight:800;line-height:1.35}
+#topik-2-3 .b23-count strong{font-size:clamp(30px,4vw,40px);font-weight:850;color:#0d3152;line-height:1.05;font-variant-numeric:tabular-nums}
+#topik-2-3 .b23-count small{font-size:11px;font-weight:650;line-height:1.4;color:#526e84}
+#topik-2-3 .b23-count.b23-rsn{background:linear-gradient(150deg,#123d60,#0d3152);border-color:#0d3152;border-top-color:#f3cf4c;color:#fff}
+#topik-2-3 .b23-rsn strong{color:#f5d34e}#topik-2-3 .b23-rsn small{color:#e3edf4}
+#topik-2-3 .b23-count.b23-rt{border-top-color:#c9a948}
+#topik-2-3 .b23-explanation{display:grid;gap:12px}
+#topik-2-3 .b23-change{background:linear-gradient(125deg,#0d3152,#205779);border-radius:15px;padding:clamp(16px,2.5vw,23px);color:#fff}
+#topik-2-3 .b23-change-flow{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);gap:8px;align-items:center;text-align:center}
+#topik-2-3 .b23-change-step{display:grid;gap:4px;align-content:center;min-height:100px;background:#ffffff0f;border:1px solid #ffffff35;border-radius:10px;padding:11px 8px}
+#topik-2-3 .b23-change-step strong{font-size:clamp(35px,5vw,48px);font-weight:850;line-height:1;color:#f7d95c}
+#topik-2-3 .b23-change-step span{font-size:12px;line-height:1.4;color:#f3f8fc;font-weight:650}
+#topik-2-3 .b23-change-arrow{font-weight:800;font-size:24px;color:#f5d34e}
+#topik-2-3 .b23-change p{font-size:13px;color:#e9f4fc;line-height:1.7;margin-top:15px}
+#topik-2-3 .b23-eco{padding:clamp(15px,2.6vw,24px);background:#eef6fb;border:1px solid #d6e6f0;border-left:4px solid #e4be38;border-radius:13px}
+#topik-2-3 .b23-eco h3{font-family:inherit;font-size:17px;font-weight:800}
+#topik-2-3 .b23-eco p{font-size:13px;margin-bottom:13px}
+#topik-2-3 .b23-eco ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;list-style:none;counter-reset:b23eco;padding:0;margin:0}
+#topik-2-3 .b23-eco li{counter-increment:b23eco;display:flex;align-items:flex-start;gap:10px;background:#fff;border:1px solid #dbe8f0;border-radius:8px;padding:11px 10px;color:#284e72;font-size:13px;line-height:1.55}
+#topik-2-3 .b23-eco li::before{content:counter(b23eco,lower-alpha) ")";min-width:19px;font-weight:800;color:#194a70}
+#topik-2-3 .b23-inventory{border:1px solid #dbe6ef;border-radius:10px;background:#f6f9fc;overflow:hidden}
+#topik-2-3 .b23-inventory summary{cursor:pointer;display:list-item;padding:13px 15px;font-size:13px;font-weight:800;color:#0d3152}
+#topik-2-3 .b23-inventory summary:hover{background:#ebf3fa}
+#topik-2-3 .b23-inventory-content{padding:0 15px 13px}
+#topik-2-3 .b23-inventory-content p{font-size:13px;line-height:1.7}
+#topik-2-3 .b23-inventory-content ul{margin:10px 0 0}
+@media(max-width:600px){#topik-2-3 .b23-counts{grid-template-columns:repeat(2,minmax(0,1fr))}#topik-2-3 .b23-eco ol{grid-template-columns:1fr}#topik-2-3 .b23-reference p{font-size:14px}#topik-2-3 .b23-reference{gap:15px}#topik-2-3 .b23-count{min-height:115px}}
+@media(prefers-reduced-motion:reduce){#topik-2-3 .b23-count{transition:none}#topik-2-3 .b23-count:hover{transform:none}}
+</style>
 </head>
 <body class="chapter-page" data-chapter="2">
 <a href="#bab-2" class="skip">Langkau ke kandungan bab</a>
@@ -155,6 +195,25 @@
 <script src="assets/chapters.js?v=20261223-tenchapters"></script><script src="assets/chapter-details.js?v=20261223-tenchapters"></script><script src="assets/boundaries.js"></script><script src="assets/story.js?v=20261223-goldnav"></script>
 <script src="assets/interactive-visuals.js?v=20261222-livevisuals"></script>
 <script src="assets/bab02-map.js?v=20261222-mapunifiedfix"></script>
+
+<script id="b2-category-reference-content">
+(() => {
+  const section = document.getElementById("topik-2-3");
+  if (!section || section.querySelector(".b23-reference")) return;
+  const heading = section.querySelector(".topic-heading");
+  const source = section.querySelector(".source-line");
+  const priorLead = section.querySelector(":scope > p:not(.source-line)");
+  const priorItems = section.querySelector(":scope > .detail-items");
+  if (!heading || !source) return;
+  const tpl = document.createElement("template");
+  tpl.innerHTML = "\n<div class=\"b23-reference\">\n  <div class=\"b23-compare\" aria-label=\"Bilangan kategori pelancongan berdasarkan rangka kerja perancangan\">\n    <h3>Perbandingan rangka kerja perancangan pelancongan</h3>\n    <ul class=\"b23-counts\">\n      <li class=\"b23-count\"><span class=\"b23-reference-name\">UNWTO</span><strong>14</strong><small>kategori</small></li>\n      <li class=\"b23-count\"><span class=\"b23-reference-name\">DPN 2020–2030</span><strong>17</strong><small>kategori</small></li>\n      <li class=\"b23-count\"><span class=\"b23-reference-name\">RFN4</span><strong>12</strong><small>kategori</small></li>\n      <li class=\"b23-count\"><span class=\"b23-reference-name\">Kajian RFN5</span><strong>7</strong><small>kategori</small></li>\n      <li class=\"b23-count b23-rsn\"><span class=\"b23-reference-name\">RS Negeri Selangor 2035<br>(Pengubahan)</span><strong>11</strong><small>kategori</small></li>\n      <li class=\"b23-count b23-rt\"><span class=\"b23-reference-name\">Rancangan Tempatan (RT)</span><strong>12</strong><small>RT dalam Negeri Selangor</small></li>\n    </ul>\n  </div>\n  <div class=\"b23-explanation\">\n    <p>Daripada hasil penelitian ke atas rangka kerja perancangan pelancongan daripada UNWTO, DPN 2020–2030 dan RFN, terdapat pelbagai istilah serta bilangan kategori pelancongan telah diperkenal dan dipasarkan.</p>\n    <p>Namun, dari segi konsep dan prinsip kategori pelancongan yang diberi penekanan di bawah istilah-istilah baharu tersebut adalah selaras dengan <strong>11 kategori pelancongan yang dirancangkan dalam RS Negeri Selangor 2035 (Pengubahan).</strong></p>\n    <p>Berpandukan inventori produk pelancongan di Negeri Selangor dan dapatan daripada sesi libat urus bersama PBT dan pihak berkepentingan, PPPNS mencadangkan penyesuaian semula kategori pelancongan ini. Antaranya termasuk merangkumkan kategori “Pelancongan Makanan”, “Pelancongan Membeli-Belah”, “Pelancongan MICE” dan “Pelancongan Air (Taman Tema)” di bawah kategori <strong>“Pelancongan Bandar dan Gaya Hidup”.</strong></p>\n    <p>Manakala kategori “Pelancongan Eko” dirangkumkan bersama dengan tarikan alam semula jadi yang lain seperti air terjun dan sungai di bawah kategori <strong>“Pelancongan Alam Semula Jadi”.</strong> Ini kerana secara amnya bukan semua tarikan atau produk pelancongan berteraskan alam semula jadi adalah menepati prinsip pelancongan eko.</p>\n  </div>\n  <div class=\"b23-change\">\n    <div class=\"b23-change-flow\">\n      <div class=\"b23-change-step\"><strong>11</strong><span>Kategori RS Negeri Selangor 2035 (Pengubahan)</span></div>\n      <span class=\"b23-change-arrow\" aria-hidden=\"true\">→</span>\n      <div class=\"b23-change-step\"><strong>8</strong><span>Kategori penawaran produk pelancongan</span></div>\n    </div>\n    <p>Merujuk kepada Rajah 2.4, kategori pelancongan disesuaikan semula daripada 11 kategori kepada lapan (8) kategori pelancongan bagi tujuan menggambarkan senario penawaran produk pelancongan semasa di Negeri Selangor.</p>\n  </div>\n  <div class=\"b23-eco\">\n    <h3>Tujuh Prinsip Pelancongan Eko</h3>\n    <p>Menurut <em>Ecotourism and Sustainable Development</em> (M. Honey, 1990, sebagaimana dinyatakan dalam PPPNS), tujuh (7) prinsip pelancongan eko adalah:</p>\n    <ol type=\"a\">\n      <li>Melancong ke kawasan semula jadi.</li>\n      <li>Mengurangkan kesan.</li>\n      <li>Membina dan meningkatkan kesedaran alam sekitar.</li>\n      <li>Membawa faedah kewangan secara langsung untuk pemuliharaan.</li>\n      <li>Memberi faedah ekonomi kepada masyarakat setempat.</li>\n      <li>Menghormati budaya tempatan.</li>\n      <li>Menyokong hak asasi manusia.</li>\n    </ol>\n  </div>\n  <details class=\"b23-inventory\"><summary>Ringkasan inventori selepas penyesuaian PPPNS (711 produk)</summary><div class=\"b23-inventory-content\"></div></details>\n</div>\n";
+  const panel = tpl.content.querySelector(".b23-reference");
+  const retained = panel.querySelector(".b23-inventory-content");
+  if (priorLead) retained.append(priorLead);
+  if (priorItems) retained.append(priorItems);
+  section.replaceChildren(heading, panel, source);
+})();
+</script>
 <script src="assets/scroll-motion.js?v=20261223-reveal" defer></script>
 </body></html>
 
